@@ -239,70 +239,43 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      {/* Walpurgisnacht Approaching Alert Banner */}
-      <AnimatePresence>
-        {showWalpurgisBanner && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, height: 0, marginBottom: 0 }}
-            className="mb-6 p-4 rounded-2xl bg-gradient-to-r from-purple-950/80 via-[#180d28]/90 to-purple-950/80 border border-purple-500/50 shadow-[0_0_30px_rgba(168,85,247,0.25)] relative overflow-hidden"
-          >
-            {/* Pulsing Backlight */}
-            <div className="absolute top-0 right-0 w-64 h-full bg-purple-500/10 blur-2xl pointer-events-none" />
-
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
-              <div className="flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-xl bg-purple-500/20 border border-purple-400 flex items-center justify-center text-purple-300 shrink-0">
-                  <Moon size={22} className="text-purple-300 animate-pulse" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-black font-limbus text-white tracking-wide flex items-center gap-1.5">
-                      WALPURGISNACHT IS APPROACHING
-                    </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-purple-500/30 text-purple-200 border border-purple-400/40 font-mono">
-                      Target Extraction Soon
-                    </span>
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-mono">
-                      Conserve Crates & Lunacy
-                    </span>
-                  </div>
-                  <p className="text-xs text-purple-200/90 mt-0.5 max-w-3xl leading-relaxed">
-                    The 7th Walpurgis Night limited crossover extraction opens soon! Walpurgis Identities & E.G.O are <strong className="text-amber-300 font-semibold">only craftable in the Dispenser</strong> while the event runs. Prepare 400 shards per target!
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
-                <button
-                  onClick={() => navigate('/identities')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 border border-purple-400/40 transition-colors flex items-center gap-1 cursor-pointer"
-                >
-                  <span>Review Pool</span>
-                  <ArrowRight size={13} />
-                </button>
-                <button
-                  onClick={() => navigate('/schedule')}
-                  className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition-colors cursor-pointer"
-                >
-                  <span>Plan Grind</span>
-                </button>
-                <button
-                  onClick={() => {
-                    setShowWalpurgisBanner(false);
-                    try { sessionStorage.setItem('lt_walpurgis_banner_hidden', 'true'); } catch (e) {}
-                  }}
-                  className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-                  title="Dismiss alert"
-                >
-                  <X size={16} />
-                </button>
-              </div>
+      {/* Active Target Extraction Notice (Nov 26 - Dec 10, 2026) */}
+      {showWalpurgisBanner && (
+        <div className="mb-6 p-3.5 bg-limbus-card border-2 border-limbus-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="space-y-0.5">
+            <div className="flex items-center gap-2 flex-wrap">
+              <span className="text-xs font-bold uppercase tracking-wider text-limbus-accent">
+                Active Target Extraction [Nov 26 - Dec 10]
+              </span>
+              <span className="text-[10px] font-mono px-1.5 py-0.5 border border-limbus-border text-limbus-muted">
+                Season 8: Punctum
+              </span>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            <p className="text-xs text-limbus-text">
+              [000] Haute Couture::Le Rouge B2F Skein Nest Gregor &amp; [000] Le Noir B3F Drying Room Yi Sang (+ The Overseer Announcer). Next up: Spring Cultivation Rerun &amp; Christmas Event.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              onClick={() => navigate('/identities')}
+              className="px-3 py-1.5 text-xs font-bold uppercase bg-limbus-surface border-2 border-limbus-border text-limbus-text hover:border-limbus-accent cursor-pointer flex items-center gap-1"
+            >
+              <span>View IDs</span>
+              <ArrowRight size={13} />
+            </button>
+            <button
+              onClick={() => {
+                setShowWalpurgisBanner(false);
+                try { sessionStorage.setItem('lt_walpurgis_banner_hidden', 'true'); } catch (e) {}
+              }}
+              className="p-1.5 text-limbus-muted hover:text-limbus-text cursor-pointer"
+              title="Dismiss"
+            >
+              <X size={15} />
+            </button>
+          </div>
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8 items-start">
         {/* Daily Cycle Tracker (Unified) */}
@@ -323,7 +296,7 @@ export default function DashboardPage() {
                   Season 8
                 </span>
                 <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/60 text-gray-300 border border-white/10">
-                  {bpState?.isPremium ? '★ Limbus Pass' : 'Standard'}
+                  {bpState?.isPremium ? 'Limbus Pass' : 'Standard'}
                 </span>
               </div>
             </div>
@@ -514,7 +487,7 @@ export default function DashboardPage() {
                     }}
                     className="text-[11px] px-2.5 py-1 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/60 font-bold transition-all cursor-pointer shadow-[0_0_10px_rgba(16,185,129,0.2)]"
                   >
-                    ✓ Mark as Done / Clear Missed
+                    Mark as Done / Clear Missed
                   </button>
                 </div>
                 <div className="p-3 bg-red-950/30 border border-red-900 rounded">
@@ -556,8 +529,8 @@ export default function DashboardPage() {
                     : 'bg-amber-100 text-amber-950 border-amber-400 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-500/50'
                 }`}>
                   {activeCycle.isAfterResetToday 
-                    ? `⚡ Active Cycle: ${localDayName} Evening (Post-Reset: 5:00 PM – 11:59 PM | Resets ${activeCycle.resetLocalTime} Tomorrow)`
-                    : `⚡ Active Cycle: ${localDayName} (Pre-Reset: 12:00 AM – ${activeCycle.resetLocalTime} | Resets Today)`}
+                    ? `Active Cycle: ${localDayName} Evening (Post-Reset: 5:00 PM – 11:59 PM | Resets ${activeCycle.resetLocalTime} Tomorrow)`
+                    : `Active Cycle: ${localDayName} (Pre-Reset: 12:00 AM – ${activeCycle.resetLocalTime} | Resets Today)`}
                 </span>
                 <button
                   type="button"
@@ -569,16 +542,16 @@ export default function DashboardPage() {
                   className="btn-inline text-[10px] text-limbus-muted hover:text-amber-500 bg-limbus-surface hover:bg-limbus-card border border-limbus-border hover:border-amber-500/50 px-2.5 py-1 rounded-md font-bold transition-all flex items-center gap-1 cursor-pointer shadow-sm"
                   title="Clear all daily status marks for this week"
                 >
-                  🔄 Reset Calendar
+                  Reset Calendar
                 </button>
                 {bpState.asapMode && (
                   <span className="text-[10px] px-2 py-0.5 rounded font-black bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    🚀 ASAP Mode Active
+                    ASAP Mode Active
                   </span>
                 )}
               </div>
               <span className="text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 w-fit bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/40">
-                🔄 Resets every {resetDayName} ({resetTimeStr} Local / 06:00 KST)
+                Resets every {resetDayName} ({resetTimeStr} Local / 06:00 KST)
               </span>
             </div>
             <div className="grid grid-cols-7 gap-2">
@@ -622,7 +595,7 @@ export default function DashboardPage() {
                         }}
                         className="btn-inline text-[9px] text-emerald-600 dark:text-emerald-400 hover:underline mt-1 cursor-pointer font-bold"
                       >
-                        ✓ Mark Done
+                        Mark Done
                       </button>
                     </div>
                   );
@@ -649,7 +622,7 @@ export default function DashboardPage() {
                     {icon}
                     {mdDoneToday && (
                       <div className="mt-1.5 text-[9px] bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold px-1 py-0.5 rounded border border-emerald-500/30">
-                        ⚔️ MD Done
+                        MD Done
                       </div>
                     )}
                     {mdInProgressToday && (
@@ -659,7 +632,7 @@ export default function DashboardPage() {
                     )}
                     {isResetDay && scheduleState.weekliesDone && (
                       <div className="mt-1.5 text-[9px] bg-amber-500/20 text-amber-700 dark:text-amber-300 font-bold px-1 py-0.5 rounded border border-amber-500/30">
-                        📜 Weeklies
+                        Weeklies
                       </div>
                     )}
                   </div>
@@ -736,7 +709,7 @@ export default function DashboardPage() {
             <div className="bg-gradient-to-r from-black/80 via-[#14120c] to-black/80 border border-[#c9a84c]/30 rounded-xl p-4 mb-6">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#c9a84c] animate-pulse" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#c9a84c]" />
                   <span className="text-xs font-bold uppercase tracking-wider text-[#c9a84c]">Active Weekly Cycle (In Progress)</span>
                 </div>
                 <span className="text-[10px] text-gray-500 font-mono">Auto-resets Wed 5:00 PM EST</span>
@@ -787,7 +760,7 @@ export default function DashboardPage() {
                           <span className="font-bold text-limbus-text text-sm">{entry.weekLabel}</span>
                           {entry.weekliesCompleted && (
                             <span className="text-[9px] bg-yellow-500/20 text-yellow-300 font-bold px-1.5 py-0.5 rounded border border-yellow-500/30">
-                              👑 Weeklies Completed
+                              Weeklies Completed
                             </span>
                           )}
                         </div>

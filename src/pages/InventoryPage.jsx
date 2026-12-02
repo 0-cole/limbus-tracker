@@ -86,7 +86,7 @@ function SinnerShardCalculatorInput({ sinner, value, onCommit }) {
         } rounded text-center w-full py-2 text-xl font-bold font-mono focus:border-white focus:outline-none transition-colors`}
       />
       {hasOperator && evaluated !== null && (
-        <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-[#1c1917] border border-[#c9a84c] text-[#c9a84c] text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shadow-xl whitespace-nowrap z-20 pointer-events-none animate-pulse">
+        <div className="absolute -bottom-2.5 left-1/2 -translate-x-1/2 bg-[#1c1917] border border-[#c9a84c] text-[#c9a84c] text-[10px] font-mono font-bold px-1.5 py-0.5 rounded shadow-xl whitespace-nowrap z-20 pointer-events-none">
           = {evaluated} {isCapped ? '(max 1500)' : ''}
         </div>
       )}
@@ -218,7 +218,7 @@ export default function InventoryPage() {
                   <p>
                     <span className="text-[#c9a84c] font-bold">{modulesNeeded}</span> modules needed for roadmap{' '}
                     {(inventory.modules || 0) >= modulesNeeded ? (
-                      <span className="text-green-400 font-bold">✅ Ready</span>
+                      <span className="text-green-400 font-bold">Ready</span>
                     ) : (
                       <span className="text-red-400">({modulesNeeded - (inventory.modules || 0)} more needed)</span>
                     )}
@@ -301,7 +301,7 @@ export default function InventoryPage() {
           </div>
 
           <div className="text-xs text-gray-500 italic relative z-10 pt-4 border-t border-[#222]">
-            💡 <span className="text-gray-400 font-bold">Manual Crate Freedom:</span> Egoshard crates are tracked dynamically in the Quick Log / Battle Pass so you can log any quantity freely without artificial limits.
+            <span className="text-gray-400 font-bold">Manual Crate Freedom:</span> Egoshard crates are tracked dynamically in the Quick Log / Battle Pass so you can log any quantity freely without artificial limits.
           </div>
         </motion.div>
 

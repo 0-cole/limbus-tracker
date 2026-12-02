@@ -321,12 +321,12 @@ export default function WantListPage() {
                         }`}>
                           {shardStatus.reason === 'walpurgis' ? (
                             <>
-                              <span>🌙</span>
+                              <span></span>
                               <span>Walpurgisnacht Exclusive: Approaching soon! Dispenser exchange opens during Walpurgis event (Save 400 Shards)</span>
                             </>
                           ) : (
                             <>
-                              <span>🔒</span>
+                              <span></span>
                               <span>Season 7 Locked: Unshardable in Dispenser during Season 8 (Extraction Only)</span>
                             </>
                           )}
@@ -355,7 +355,7 @@ export default function WantListPage() {
             )}
             
             {filteredUnowned.some(i => i.type === 'id') && (
-              <div className="sticky top-0 bg-[#0a0a0a]/90 backdrop-blur-sm z-10 py-2 border-b border-[#333] mb-2">
+              <div className="sticky top-0 bg-[#0a0a0a]/90 z-10 py-2 border-b border-[#333] mb-2">
                 <h3 className="text-[#c9a84c] font-bold text-sm tracking-widest uppercase">Identities</h3>
               </div>
             )}
@@ -376,10 +376,10 @@ export default function WantListPage() {
                           ? 'bg-amber-950/80 text-amber-300 border border-amber-600'
                           : 'bg-[#222] text-gray-400 border border-gray-700'
                       }`}>
-                        {item.season === null ? '🌙 Walpurgis' : item.season === 7 ? 'S7 (Locked)' : item.season === 8 ? 'Season 8' : item.season === 0 ? 'Standard' : `Season ${item.season}`}
+                        {item.season === null ? 'Walpurgis' : item.season === 7 ? 'S7 (Locked)' : item.season === 8 ? 'Season 8' : item.season === 0 ? 'Standard' : `Season ${item.season}`}
                       </span>
                     </div>
-                    <p className="text-xs text-[#737373] capitalize">{item.sinner} • {'★'.repeat(item.rarity)}</p>
+                    <p className="text-xs text-[#737373] capitalize">{item.sinner} • {''.repeat(item.rarity)}</p>
                   </div>
                   <button onClick={() => toggleWantList(item.name)} className="p-2 bg-[#c9a84c] text-black rounded hover:bg-white transition-colors">
                     <Plus size={16} />
@@ -389,7 +389,7 @@ export default function WantListPage() {
             </AnimatePresence>
 
             {filteredUnowned.some(i => i.type === 'ego') && (
-              <div className="sticky top-0 bg-[#0a0a0a]/90 backdrop-blur-sm z-10 py-2 border-b border-[#333] mb-2 mt-4">
+              <div className="sticky top-0 bg-[#0a0a0a]/90 z-10 py-2 border-b border-[#333] mb-2 mt-4">
                 <h3 className="text-[#c9a84c] font-bold text-sm tracking-widest uppercase">E.G.O</h3>
               </div>
             )}
@@ -410,7 +410,7 @@ export default function WantListPage() {
                           ? 'bg-amber-950/80 text-amber-300 border border-amber-600'
                           : 'bg-[#222] text-gray-400 border border-gray-700'
                       }`}>
-                        {item.season === null ? '🌙 Walpurgis' : item.season === 7 ? 'S7 (Locked)' : item.season === 8 ? 'Season 8' : item.season === 0 ? 'Standard' : `Season ${item.season}`}
+                        {item.season === null ? 'Walpurgis' : item.season === 7 ? 'S7 (Locked)' : item.season === 8 ? 'Season 8' : item.season === 0 ? 'Standard' : `Season ${item.season}`}
                       </span>
                     </div>
                     <p className="text-xs text-[#737373] capitalize">{item.sinner} • {item.grade}</p>

@@ -258,19 +258,18 @@ export default function SettingsPage() {
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
+    <div
       className="p-4 sm:p-6 md:p-8 text-[#e5e5e5] max-w-[1600px] w-full mx-auto min-h-full pb-24"
     >
       {/* Toast Notification */}
       <AnimatePresence>
         {saveToast && (
           <motion.div
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -20, scale: 0.95 }}
-            className="fixed top-6 right-8 z-50 px-5 py-3 rounded-xl bg-[#0f1d14] border border-emerald-500 text-emerald-300 font-bold text-sm shadow-[0_0_30px_rgba(16,185,129,0.4)] flex items-center gap-2.5"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.15 }}
+            className="fixed top-6 right-8 z-50 px-5 py-3 rounded-xl bg-[#0f1d14] border border-emerald-500 text-emerald-300 font-bold text-sm flex items-center gap-2.5"
           >
             <Check size={18} className="text-emerald-400" />
             {saveToast}
@@ -281,40 +280,27 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-neutral-800">
         <div>
-          <div className="flex items-center gap-3">
-            <div 
-              className="w-10 h-10 rounded-xl flex items-center justify-center text-black font-black text-lg transition-all duration-300"
-              style={{
-                background: 'linear-gradient(135deg, var(--theme-primary, #c9a84c), var(--theme-accent, #8a7030))',
-                boxShadow: '0 0 15px var(--theme-glow, rgba(201,168,76,0.3))',
-              }}
-            >
-              ⚙️
-            </div>
-            <div>
-              <h1 className="text-3xl font-black font-limbus text-[#c9a84c] tracking-wide">
-                System Calibration Console
-              </h1>
-              <p className="text-xs text-neutral-400 font-mono">
-                Executive Manager Preferences & Facility Customization
-              </p>
-            </div>
-          </div>
+          <h1 className="text-3xl font-black font-limbus text-[#c9a84c] tracking-wide">
+            System Calibration Console
+          </h1>
+          <p className="text-xs text-neutral-400 font-mono">
+            Executive Manager Preferences & Facility Customization
+          </p>
         </div>
 
         {/* Quick Save Indicator */}
         <div className="flex items-center gap-2">
           <span className="text-xs font-mono text-neutral-400">Status: Nominal</span>
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
         </div>
       </div>
 
       {/* Navigation Tabs */}
-      <div className="flex flex-wrap gap-2 mb-8 bg-black/40 p-1.5 rounded-2xl border border-neutral-800">
+      <div className="flex flex-wrap gap-2 mb-8 bg-black/40 p-1.5 rounded-xl border border-neutral-800">
         {[
           { id: 'profile', label: 'Manager Profile', icon: User, desc: 'Call-sign & Avatar' },
           { id: 'audio', label: 'Mephistopheles & Audio', icon: Volume2, desc: 'Bus Track & Radio' },
-          { id: 'display', label: 'Themes & Visuals', icon: Palette, desc: 'Themes & Scanlines' },
+          { id: 'display', label: 'Appearance', icon: Palette, desc: 'Dark / Light Mode' },
           { id: 'desktop', label: 'Desktop Integration', icon: Monitor, desc: 'Tray & Game Hook' },
           { id: 'vault', label: 'Data Vault', icon: Database, desc: 'Backups & Cloud' },
         ].map((tab) => {
@@ -324,9 +310,9 @@ export default function SettingsPage() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex-1 min-w-[170px] flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-semibold text-xs text-left cursor-pointer border ${
+              className={`flex-1 min-w-[170px] flex items-center gap-3 px-4 py-3 rounded-lg transition-colors font-semibold text-xs text-left cursor-pointer border ${
                 isActive
-                  ? 'bg-neutral-900 border-[#c9a84c] text-[#c9a84c] shadow-[0_0_15px_rgba(201,168,76,0.15)]'
+                  ? 'bg-neutral-900 border-[#c9a84c] text-[#c9a84c]'
                   : 'bg-transparent border-transparent text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900/50'
               }`}
             >
@@ -754,9 +740,9 @@ export default function SettingsPage() {
                   <button
                     type="button"
                     onClick={() => playMephiHorn(appSettings?.busHornVolume ?? 0.8)}
-                    className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-600 to-yellow-600 text-black font-black text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(234,179,8,0.4)] hover:scale-105 active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+                    className="px-4 py-2 rounded-lg bg-[#c9a84c] hover:bg-[#d8b85c] text-black font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center gap-1.5"
                   >
-                    🔊 Test Horn
+                    <Volume2 size={14} /> Test Horn
                   </button>
                 </div>
                 <p className="text-[11px] text-neutral-400 font-mono">
@@ -861,131 +847,79 @@ export default function SettingsPage() {
       )}
 
       {/* ─────────────────────────────────────────────────────────────
-          TAB 3: THEMES & VISUALS
+          TAB 3: APPEARANCE (DARK / LIGHT MODE)
       ───────────────────────────────────────────────────────────── */}
       {activeTab === 'display' && (
-        <div className="space-y-8 animate-fadeIn">
-          {/* Theme Selector */}
-          <div className="p-6 rounded-2xl bg-[#141414] border border-neutral-800 space-y-6">
+        <div className="space-y-6 animate-fadeIn">
+          {/* Dark / Light Mode Selector */}
+          <div className="p-6 rounded-xl bg-[#141414] border border-neutral-800 space-y-5">
             <div>
               <h3 className="text-base font-bold font-limbus text-[#c9a84c] flex items-center gap-2">
-                <Palette size={18} /> Project Moon Aesthetic Themes
+                <Palette size={18} /> Appearance Mode
               </h3>
               <p className="text-xs text-neutral-400 mt-1">
-                Select your preferred in-universe color palette and visual accents.
+                Switch between Dark Mode and Light Mode.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4">
-              {Object.values(THEMES).map((theme) => {
-                const isActive = (appSettings?.activeTheme || 'gold') === theme.id;
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl">
+              {Object.values(THEMES).map((mode) => {
+                const currentMode = appSettings?.activeTheme === 'light' ? 'light' : 'dark';
+                const isActive = currentMode === mode.id;
                 return (
                   <button
-                    key={theme.id}
+                    key={mode.id}
                     type="button"
                     onClick={() => {
-                      updateAppSettings({ activeTheme: theme.id });
-                      triggerToast(`Switched theme to ${theme.name}!`);
+                      updateAppSettings({ activeTheme: mode.id });
+                      triggerToast(`Switched to ${mode.name}`);
                     }}
-                    style={
+                    className={`p-5 rounded-xl border text-left transition-colors relative cursor-pointer ${
                       isActive
-                        ? {
-                            boxShadow:
-                              theme.id === 'neo_brutalism'
-                                ? '5px 5px 0px #111111'
-                                : `0 0 25px ${theme.glow}`,
-                          }
-                        : undefined
-                    }
-                    className={`p-5 rounded-2xl border text-left transition-all relative overflow-hidden cursor-pointer group ${
-                      isActive
-                        ? `bg-gradient-to-br ${theme.swatch} ${theme.border} ${
-                            theme.id === 'neo_brutalism' ? 'border-2 !rounded-md' : ''
-                          }`
+                        ? 'bg-neutral-900 border-[#c9a84c]'
                         : 'bg-black/40 border-neutral-800 hover:border-neutral-700'
                     }`}
                   >
-                    {/* Active Ribbon */}
                     {isActive && (
-                      <span
-                        className={`absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 rounded-full font-bold border ${
-                          theme.isLight
-                            ? 'bg-black/10 text-white border-black/20'
-                            : 'bg-white/10 text-white border-white/20'
-                        }`}
-                      >
+                      <span className="absolute top-3 right-3 text-[10px] font-mono px-2 py-0.5 rounded font-bold border border-[#c9a84c]/50 text-[#c9a84c]">
                         ACTIVE
                       </span>
                     )}
-
-                    {/* Color Swatch Bar */}
                     <div className="flex items-center gap-2 mb-3">
                       <span
-                        className="w-4 h-4 rounded-full border border-white/20 shadow-md"
-                        style={{ backgroundColor: theme.primary }}
+                        className="w-5 h-5 rounded border border-neutral-600"
+                        style={{ backgroundColor: mode.isLight ? '#f5f5f7' : '#101012' }}
                       />
                       <span
-                        className="w-4 h-4 rounded-full border border-white/20 shadow-md"
-                        style={{ backgroundColor: theme.accent }}
+                        className="w-5 h-5 rounded border border-neutral-600"
+                        style={{ backgroundColor: mode.primary }}
                       />
-                      <div className="h-1 flex-1 rounded-full bg-neutral-800/40 overflow-hidden ml-2">
-                        <div
-                          className="h-full rounded-full"
-                          style={{
-                            backgroundColor: theme.primary,
-                            width: isActive ? '100%' : '40%',
-                          }}
-                        />
-                      </div>
                     </div>
-
-                    <div className="font-bold text-sm text-white font-limbus">{theme.name}</div>
-                    <div className="text-xs text-neutral-400 mt-1 leading-snug">{theme.subtitle}</div>
+                    <div className="font-bold text-sm text-white font-limbus">{mode.name}</div>
+                    <div className="text-xs text-neutral-400 mt-1 leading-snug">{mode.subtitle}</div>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Aesthetic Filters: Scanlines & Compact Density */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* CRT Scanlines */}
-            <div className="p-6 rounded-2xl bg-[#141414] border border-neutral-800 flex items-center justify-between">
-              <div>
-                <div className="text-sm font-bold text-white">Retro CRT Terminal Scanlines</div>
-                <div className="text-xs text-neutral-400 mt-1 max-w-sm">
-                  Overlays a subtle cathode-ray tube phosphor scanline grid across the window.
-                </div>
+          {/* Compact Density Mode */}
+          <div className="p-6 rounded-xl bg-[#141414] border border-neutral-800 flex items-center justify-between max-w-2xl">
+            <div>
+              <div className="text-sm font-bold text-white">Compact Density Mode</div>
+              <div className="text-xs text-neutral-400 mt-1 max-w-sm">
+                Tightens padding and table row heights for denser data viewing.
               </div>
-              <label className="relative inline-flex items-center cursor-pointer ml-4">
-                <input
-                  type="checkbox"
-                  checked={Boolean(appSettings?.crtScanlines)}
-                  onChange={(e) => updateAppSettings({ crtScanlines: e.target.checked })}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-neutral-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#c9a84c]"></div>
-              </label>
             </div>
-
-            {/* Compact Density Mode */}
-            <div className="p-6 rounded-2xl bg-[#141414] border border-neutral-800 flex items-center justify-between">
-              <div>
-                <div className="text-sm font-bold text-white">Compact Density Mode</div>
-                <div className="text-xs text-neutral-400 mt-1 max-w-sm">
-                  Tightens padding and table row heights for dense, multi-monitor data viewing.
-                </div>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer ml-4">
-                <input
-                  type="checkbox"
-                  checked={Boolean(appSettings?.compactMode)}
-                  onChange={(e) => updateAppSettings({ compactMode: e.target.checked })}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-neutral-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#c9a84c]"></div>
-              </label>
-            </div>
+            <label className="relative inline-flex items-center cursor-pointer ml-4">
+              <input
+                type="checkbox"
+                checked={Boolean(appSettings?.compactMode)}
+                onChange={(e) => updateAppSettings({ compactMode: e.target.checked })}
+                className="sr-only peer"
+              />
+              <div className="w-11 h-6 bg-neutral-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#c9a84c]"></div>
+            </label>
           </div>
         </div>
       )}
@@ -1230,8 +1164,8 @@ export default function SettingsPage() {
 
       {/* Confirmation Modal for Data Wipe */}
       {wipeModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-          <div className="w-full max-w-md p-6 rounded-2xl bg-[#140a0a] border-2 border-red-600 shadow-[0_0_50px_rgba(239,68,68,0.5)] space-y-5 text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 animate-fadeIn">
+          <div className="w-full max-w-md p-6 rounded-2xl bg-[#140a0a] border border-red-600 space-y-5 text-white">
             <div className="flex items-center gap-3 text-red-400">
               <AlertTriangle size={28} />
               <h2 className="text-lg font-bold font-limbus tracking-wider">Confirm Total System Wipe</h2>
@@ -1274,6 +1208,6 @@ export default function SettingsPage() {
 
       {/* Cloud Auth Modal */}
       <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
-    </motion.div>
+    </div>
   );
 }

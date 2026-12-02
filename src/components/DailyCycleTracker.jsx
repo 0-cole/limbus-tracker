@@ -233,7 +233,7 @@ export default function DailyCycleTracker() {
               ? 'bg-purple-950/40 text-purple-300 border-purple-500/40' 
               : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
           }`}>
-            {cycleInfo.isAfterResetToday ? "⚡ Tomorrow's Cycle Active" : "⚡ Today's Cycle Active"}
+            {cycleInfo.isAfterResetToday ? "Tomorrow's Cycle Active" : "Today's Cycle Active"}
           </span>
           <span className="text-white font-bold">
             Cycle: <span className="text-[#c9a84c]">{cycleInfo.cycleDateLabel}</span>
@@ -308,7 +308,7 @@ export default function DailyCycleTracker() {
                     <div className="flex flex-wrap gap-2">
                       {todayRuns.map((r, i) => (
                         <span key={i} className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                          <span>✓ {r.label || r.type}</span>
+                          <span>{r.label || r.type}</span>
                           <span className="text-[10px] text-emerald-400/80">({r.exp} EXP)</span>
                         </span>
                       ))}
@@ -320,7 +320,7 @@ export default function DailyCycleTracker() {
                           <span className="text-[10px] text-emerald-400 font-bold uppercase">Logged:</span>
                           {todayRuns.map((r, i) => (
                             <span key={i} className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                              <span>✓ {r.label || r.type}</span>
+                              <span>{r.label || r.type}</span>
                               <span className="text-[10px] text-emerald-400/80">({r.exp} EXP)</span>
                             </span>
                           ))}
@@ -489,8 +489,7 @@ export default function DailyCycleTracker() {
                       className="text-gray-500 hover:text-red-400 ml-1 transition-colors"
                       title="Undo this run"
                     >
-                      ✕
-                    </button>
+                                          </button>
                   </div>
                 ))}
               </div>
@@ -553,7 +552,7 @@ export default function DailyCycleTracker() {
                       : 'border-transparent text-limbus-muted hover:text-limbus-text'
                   }`}
                 >
-                  ➕ Direct Log (Drops / Gacha)
+                  Direct Log (Drops / Gacha)
                 </button>
               </div>
 
@@ -636,7 +635,7 @@ export default function DailyCycleTracker() {
                       }}
                       className="px-4 py-2 bg-[#c9a84c] hover:bg-[#d4b96a] disabled:bg-[#333] disabled:text-gray-500 disabled:cursor-not-allowed text-black font-bold text-xs rounded transition-colors flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(201,168,76,0.3)]"
                     >
-                      <PackagePlus size={14} /> Open {cratesToOpen} Choice Crates ➔ +{cratesShardsResult} Shards
+                      <PackagePlus size={14} /> Open {cratesToOpen} Choice Crates +{cratesShardsResult} Shards
                     </button>
                   </div>
                 </div>
@@ -721,7 +720,7 @@ export default function DailyCycleTracker() {
                       }}
                       className="px-4 py-2 bg-purple-600 hover:bg-purple-500 disabled:bg-[#333] disabled:text-gray-500 disabled:cursor-not-allowed text-white font-bold text-xs rounded transition-colors flex items-center gap-1.5 cursor-pointer shadow-[0_0_12px_rgba(168,85,247,0.3)]"
                     >
-                      <Shuffle size={14} /> Log Random Batch ({randomCratesToOpen} Crates) ➔ +{randomShardsResult} Shards
+                      <Shuffle size={14} /> Log Random Batch ({randomCratesToOpen} Crates) +{randomShardsResult} Shards
                     </button>
                   </div>
                 </div>
@@ -822,8 +821,7 @@ export default function DailyCycleTracker() {
                       className="text-gray-500 hover:text-red-400 ml-1 transition-colors"
                       title="Undo this shard entry"
                     >
-                      ✕
-                    </button>
+                                          </button>
                   </div>
                 ))}
               </div>
@@ -873,28 +871,28 @@ export default function DailyCycleTracker() {
                   name: 'Assemble 1 Module', 
                   desc: 'Assemble 1 Enkephalin module', 
                   cost: '20 Enk → +1 Mod', 
-                  icon: '🔋' 
+                  icon: '' 
                 },
                 { 
                   step: 2, 
                   name: 'Clear Any Stage 2x', 
                   desc: 'Clear any stage 2 time(s)', 
                   cost: 'Free', 
-                  icon: '⚔️' 
+                  icon: '' 
                 },
                 { 
                   step: 3, 
                   name: 'Defeat 10 Enemies', 
                   desc: 'Defeat 10 enemies in combat', 
                   cost: 'Free', 
-                  icon: '💀' 
+                  icon: '' 
                 },
                 { 
                   step: 4, 
                   name: 'EXP Luxcavation 1x', 
                   desc: expLuxCost === 3 ? 'Clear EXP Lux (Canto 4+)' : 'Clear EXP Lux (Canto 1-3)', 
                   cost: `${expLuxCost} Mod (${expLuxCost * 20} Enk)`, 
-                  icon: '🧪',
+                  icon: '',
                   isExpLux: true 
                 },
                 { 
@@ -902,7 +900,7 @@ export default function DailyCycleTracker() {
                   name: 'Thread Luxcavation 1x', 
                   desc: 'Clear thread luxcavation 1x', 
                   cost: '2 Mod (40 Enk)', 
-                  icon: '🧵' 
+                  icon: '' 
                 }
               ].map(m => {
                 const isDone = !!(scheduleState.dailyMissionSteps?.[m.step] ?? (scheduleState.dailiesProgress >= m.step));
@@ -931,7 +929,7 @@ export default function DailyCycleTracker() {
                           ? 'bg-[#c9a84c] text-black font-extrabold' 
                           : 'bg-limbus-surface text-limbus-muted border border-limbus-border/60 font-semibold'
                       }`}>
-                        {isDone ? '✓ DONE' : '+2 EXP'}
+                        {isDone ? 'DONE' : '+2 EXP'}
                       </span>
                     </div>
                     <div>
@@ -1020,11 +1018,11 @@ export default function DailyCycleTracker() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-3">
             {[
-              { step: 1, name: 'Clear Any Stage 10x', desc: 'Clear any stage 10 time(s)', icon: '⚔️' },
-              { step: 2, name: 'Enter Mirror Dungeon 1x', desc: 'Enter mirror dungeon 1 time(s)', icon: '🪞' },
-              { step: 3, name: 'Defeat 100 Enemies', desc: 'Defeat 100 enemies in combat', icon: '💀' },
-              { step: 4, name: 'Thread Luxcavation 5x', desc: 'Clear thread luxcavation 5x', icon: '🧵' },
-              { step: 5, name: 'EXP Luxcavation 5x', desc: 'Clear exp luxcavation 5x', icon: '🧪' },
+              { step: 1, name: 'Clear Any Stage 10x', desc: 'Clear any stage 10 time(s)', icon: '' },
+              { step: 2, name: 'Enter Mirror Dungeon 1x', desc: 'Enter mirror dungeon 1 time(s)', icon: '' },
+              { step: 3, name: 'Defeat 100 Enemies', desc: 'Defeat 100 enemies in combat', icon: '' },
+              { step: 4, name: 'Thread Luxcavation 5x', desc: 'Clear thread luxcavation 5x', icon: '' },
+              { step: 5, name: 'EXP Luxcavation 5x', desc: 'Clear exp luxcavation 5x', icon: '' },
             ].map(m => {
               const isDone = !!(scheduleState.weeklyMissionSteps?.[m.step] ?? scheduleState.weekliesDone);
               return (
@@ -1048,7 +1046,7 @@ export default function DailyCycleTracker() {
                         ? 'bg-[#c9a84c] text-black font-extrabold' 
                         : 'bg-limbus-surface text-limbus-muted border border-limbus-border/60 font-semibold'
                     }`}>
-                      {isDone ? '✓ DONE' : '+4 EXP'}
+                      {isDone ? 'DONE' : '+4 EXP'}
                     </span>
                   </div>
                   <div>
@@ -1057,7 +1055,7 @@ export default function DailyCycleTracker() {
                   </div>
                   <div className="mt-2 pt-1.5 border-t border-limbus-border/30 flex items-center justify-between text-[10px]">
                     <span className={`font-mono font-bold ${isDone ? 'text-amber-500 dark:text-amber-300' : 'text-limbus-muted'}`}>
-                      {isDone ? '✓ Claimed' : 'Weekly Rota'}
+                      {isDone ? 'Claimed' : 'Weekly Rota'}
                     </span>
                   </div>
                 </button>
@@ -1070,7 +1068,7 @@ export default function DailyCycleTracker() {
 
       {/* ENKEPHALIN & COMPANY LEVEL PROMPT MODAL */}
       {showEnkephalinModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 animate-in fade-in duration-200">
           <div className="bg-[#141414] border border-[#c9a84c]/50 rounded-2xl max-w-md w-full p-6 shadow-[0_0_35px_rgba(201,168,76,0.25)] flex flex-col space-y-4">
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2 text-[#c9a84c]">

@@ -14266,12 +14266,10 @@
       }
     ],
     "keywords": [
-      "Sinking",
-      "Tremor"
+      "Sinking"
     ],
     "ldKeywords": [
-      "sinking",
-      "tremor"
+      "sinking"
     ],
     "traits": [
       "technology-liberation-alliance"
@@ -40761,7 +40759,8 @@
       "tremor"
     ],
     "traits": [
-      "technology-liberation-alliance"
+      "technology-liberation-alliance",
+      "ego-gear"
     ],
     "metaTier": "D",
     "statuses": []
@@ -90966,8 +90965,8 @@
             "keywords": [],
             "targetCount": 0,
             "offenseLevel": 2,
-            "conditionKo": "자신을 제외한 르누아르 소속 아군 인격이 적에게 공격 시작 전, 메인 타겟을 일방 공격 (턴당 1회, 패시브 '신의 뜻과 가치가 우리와 함께하리…')",
-            "conditionEn": "Via passive trigger — Unopposed Attack on the main target before another Le Noir ally attacks (The Lord's Will and Values Be With Us…)"
+            "conditionKo": "자신을 제외한 르누아르 소속 아군 인격이 적에게 공격 스킬 또는 반격 스킬 사용 전, 메인 타겟을 일방 공격 (턴당 1회, 패시브 '신의 뜻과 가치가 우리와 함께하리…')",
+            "conditionEn": "Via passive trigger — Unopposed Attack on the main target before another Le Noir ally uses an Attack or Counter Skill on an enemy (The Lord's Will and Values Be With Us…)"
           }
         ],
         "effects": []
@@ -91362,8 +91361,8 @@
             "keywords": [],
             "targetCount": 0,
             "offenseLevel": 2,
-            "conditionKo": "자신을 제외한 르누아르 소속 아군 인격이 적에게 공격 시작 전, 메인 타겟을 일방 공격 (턴당 1회, 패시브 '신의 뜻과 가치가 우리와 함께하리…')",
-            "conditionEn": "Via passive trigger — Unopposed Attack on the main target before another Le Noir ally attacks (The Lord's Will and Values Be With Us…)"
+            "conditionKo": "자신을 제외한 르누아르 소속 아군 인격이 적에게 공격 스킬 또는 반격 스킬 사용 전, 메인 타겟을 일방 공격 (턴당 1회, 패시브 '신의 뜻과 가치가 우리와 함께하리…')",
+            "conditionEn": "Via passive trigger — Unopposed Attack on the main target before another Le Noir ally uses an Attack or Counter Skill on an enemy (The Lord's Will and Values Be With Us…)"
           }
         ]
       },
@@ -92373,44 +92372,6 @@
         "unique": false
       }
     ]
-  },
-  {
-    "name": "A Moonlit Farewell to Home Meursault",
-    "sinner": "Meursault",
-    "rarity": 3,
-    "season": 8,
-    "gameId": 40501,
-    "clientTitle": "A Moonlit Farewell to Home",
-    "clientName": "Meursault",
-    "hp": 168,
-    "speed": "3~7",
-    "defense": null,
-    "slug": "a-moonlit-farewell-to-home-meursault",
-    "passives": [],
-    "skills": [],
-    "clientSkills": [],
-    "clientPassives": [],
-    "nameEn": "A Moonlit Farewell to Home Meursault",
-    "sinnerId": 5,
-    "isDummy": true,
-    "hpBase": 70,
-    "hpGrowth": 2,
-    "minSpeed": 3,
-    "maxSpeed": 7,
-    "defenseLevel": 0,
-    "resistances": {
-      "slash": "normal",
-      "pierce": "normal",
-      "blunt": "normal"
-    },
-    "staggerThresholds": [
-      65,
-      35
-    ],
-    "ldSkills": [],
-    "ldDefenseSkills": [],
-    "ldPassives": [],
-    "statuses": []
   },
   {
     "name": "Haute Couture::The Crimson God of Le Rouge Sinclair",
@@ -93932,6 +93893,2734 @@
             "value": 2
           }
         ]
+      }
+    ],
+    "keywords": [
+      "Bleed",
+      "Charge"
+    ],
+    "ldKeywords": [
+      "bleed",
+      "charge"
+    ],
+    "traits": [
+      "sisyphe",
+      "le-rouge"
+    ],
+    "metaTier": "B",
+    "statuses": []
+  },
+  {
+    "name": "Haute Couture::Le Noir B3F Drying Room Yi Sang",
+    "nameEn": "Haute Couture::Le Noir B3F Drying Room Yi Sang",
+    "nameKo": "오트쿠튀르::르누아르 B3F 건조장 이상",
+    "nameJa": "オートクチュール::ル・ノワール B3F 乾燥場 イサン",
+    "sinner": "Yi Sang",
+    "sinnerId": 1,
+    "ldId": 197,
+    "slug": "haute-couture-le-noir-b3f-drying-room-yi-sang",
+    "rarity": 3,
+    "season": 8,
+    "ldSeason": 8,
+    "isStandard": false,
+    "isWalpurgis": false,
+    "releaseDate": "2026-11-26",
+    "hp": 248,
+    "hpBase": 82,
+    "hpGrowth": 2.82,
+    "speed": "3~7",
+    "minSpeed": 3,
+    "maxSpeed": 7,
+    "defenseLevel": 2,
+    "resistances": {
+      "slash": "fatal",
+      "pierce": "normal",
+      "blunt": "ineffective"
+    },
+    "staggerThresholds": [
+      60,
+      30
+    ],
+    "skills": [
+      {
+        "name": "Flaying",
+        "nameKo": "가죽 뜯기",
+        "affinity": "Gluttony",
+        "sin": "gluttony",
+        "type": "Blunt",
+        "attackType": "blunt",
+        "basePower": 3,
+        "coinPower": 4,
+        "coins": 2,
+        "coinCount": 2,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Splitting",
+        "nameKo": "스플리팅",
+        "affinity": "Gloom",
+        "sin": "gloom",
+        "type": "Blunt",
+        "attackType": "blunt",
+        "basePower": 4,
+        "coinPower": 4,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 3,
+        "atkWeight": 1,
+        "targetCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 8,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Leather Tumbling in Brain Fat: Original Sin Style",
+        "nameKo": "원죄적 뇌유 텀블링",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "type": "Blunt",
+        "attackType": "blunt",
+        "basePower": 5,
+        "coinPower": 4,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 4,
+        "atkWeight": 1,
+        "targetCount": 1,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 4,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "퍼니싱 버니싱 피니싱",
+            "nameEn": "Punishing Burnishing Finishing",
+            "sin": "sloth",
+            "attackType": "blunt",
+            "basePower": 12,
+            "coinCount": 1,
+            "coinPower": 14,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 4,
+                "count": 1
+              },
+              {
+                "keyword": "charge",
+                "role": "boost",
+                "potency": 4,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 1,
+            "offenseLevel": 5,
+            "conditionKo": "자신의 규칙위반에의하는벌칙이 3 이상이면 기본 공격 스킬 종료 시 태너리 규칙 위반이 가장 많은 대상에게 일방 공격 (턴당 1회, 패시브 '태너리 규칙')",
+            "conditionEn": "Via passive trigger — at 3+ ViolenceForRulesViolated, Unopposed Attack at Base Attack Skill End against the target with the most Tannery Rule Violation (Rules of the Tannery, once per turn)"
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "가죽 뜯기",
+        "nameEn": "Flaying",
+        "sin": "gluttony",
+        "attackType": "blunt",
+        "basePower": 3,
+        "coinCount": 2,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "targetCount": 3,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "스플리팅",
+        "nameEn": "Splitting",
+        "sin": "gloom",
+        "attackType": "blunt",
+        "basePower": 4,
+        "coinCount": 3,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 8,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 2,
+        "offenseLevel": 3
+      },
+      {
+        "nameKo": "원죄적 뇌유 텀블링",
+        "nameEn": "Leather Tumbling in Brain Fat: Original Sin Style",
+        "sin": "sloth",
+        "attackType": "blunt",
+        "basePower": 5,
+        "coinCount": 3,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 4,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 1,
+        "offenseLevel": 4,
+        "variants": [
+          {
+            "nameKo": "퍼니싱 버니싱 피니싱",
+            "nameEn": "Punishing Burnishing Finishing",
+            "sin": "sloth",
+            "attackType": "blunt",
+            "basePower": 12,
+            "coinCount": 1,
+            "coinPower": 14,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 4,
+                "count": 1
+              },
+              {
+                "keyword": "charge",
+                "role": "boost",
+                "potency": 4,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 1,
+            "offenseLevel": 5,
+            "conditionKo": "자신의 규칙위반에의하는벌칙이 3 이상이면 기본 공격 스킬 종료 시 태너리 규칙 위반이 가장 많은 대상에게 일방 공격 (턴당 1회, 패시브 '태너리 규칙')",
+            "conditionEn": "Via passive trigger — at 3+ ViolenceForRulesViolated, Unopposed Attack at Base Attack Skill End against the target with the most Tannery Rule Violation (Rules of the Tannery, once per turn)"
+          }
+        ]
+      }
+    ],
+    "defense": {
+      "name": "CONTROLLINGOVERSIGHTFORCONTROL",
+      "nameKo": "통제를위한통제",
+      "affinity": "Sloth",
+      "sin": "sloth",
+      "type": "Guard",
+      "attackType": "guard",
+      "basePower": 3,
+      "coinPower": 10,
+      "coins": 1,
+      "coinCount": 1,
+      "coinEffects": [],
+      "coinEffectsKo": [],
+      "keywords": [
+        {
+          "keyword": "charge",
+          "role": "boost",
+          "potency": 4,
+          "count": 1
+        }
+      ],
+      "variants": [],
+      "effects": []
+    },
+    "ldDefenseSkills": [
+      {
+        "nameKo": "통제를위한통제",
+        "nameEn": "CONTROLLINGOVERSIGHTFORCONTROL",
+        "sin": "sloth",
+        "attackType": "guard",
+        "basePower": 3,
+        "coinCount": 1,
+        "coinPower": 10,
+        "keywords": [
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "targetCount": 0
+      }
+    ],
+    "passives": [
+      {
+        "name": "Reaping Raw Hide: Original Sin Style",
+        "nameKo": "원죄적 원피수급",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Rules of the Tannery",
+        "nameKo": "태너리 규칙",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Expiatory Embossing",
+        "nameKo": "속죄적 엠보싱",
+        "type": "combat",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "requiredResonance": 5,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "5 Owned",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "The Difference Between a Rule and a Law",
+        "nameKo": "규칙과 법칙의 차이",
+        "type": "support",
+        "affinity": "Envy",
+        "sin": "envy",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "3 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "self",
+            "effectType": "keyword_count",
+            "keyword": "charge",
+            "value": 1
+          },
+          {
+            "target": "self",
+            "effectType": "keyword_count",
+            "keyword": "charge",
+            "value": 2
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldPassives": [
+      {
+        "type": "combat",
+        "nameKo": "원죄적 원피수급",
+        "nameEn": "Reaping Raw Hide: Original Sin Style",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "태너리 규칙",
+        "nameEn": "Rules of the Tannery",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "속죄적 엠보싱",
+        "nameEn": "Expiatory Embossing",
+        "sin": "sloth",
+        "requiredResonance": 5,
+        "conditionType": "owned",
+        "effects": []
+      },
+      {
+        "type": "support",
+        "nameKo": "규칙과 법칙의 차이",
+        "nameEn": "The Difference Between a Rule and a Law",
+        "sin": "envy",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "effects": [
+          {
+            "target": "self",
+            "effectType": "keyword_count",
+            "keyword": "charge",
+            "value": 1
+          },
+          {
+            "target": "self",
+            "effectType": "keyword_count",
+            "keyword": "charge",
+            "value": 2
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Tremor",
+      "Charge"
+    ],
+    "ldKeywords": [
+      "tremor",
+      "charge"
+    ],
+    "traits": [
+      "sisyphe",
+      "le-noir"
+    ],
+    "metaTier": "B",
+    "statuses": []
+  },
+  {
+    "name": "Wedge Office Fixer Don Quixote",
+    "nameEn": "Wedge Office Fixer Don Quixote",
+    "nameKo": "쐐기 사무소 해결사 돈키호테",
+    "nameJa": "楔事務所フィクサー ドンキホーテ",
+    "sinner": "Don Quixote",
+    "sinnerId": 3,
+    "ldId": 194,
+    "slug": "wedge-office-fixer-don-quixote",
+    "rarity": 3,
+    "season": null,
+    "ldSeason": 10,
+    "isStandard": false,
+    "isWalpurgis": true,
+    "releaseDate": "2026-11-12",
+    "hp": 220,
+    "hpBase": 72,
+    "hpGrowth": 2.52,
+    "speed": "4~6",
+    "minSpeed": 4,
+    "maxSpeed": 6,
+    "defenseLevel": 0,
+    "resistances": {
+      "slash": "normal",
+      "pierce": "ineffective",
+      "blunt": "fatal"
+    },
+    "staggerThresholds": [
+      60,
+      30
+    ],
+    "skills": [
+      {
+        "name": "Collision",
+        "nameKo": "격돌",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 6,
+        "coinPower": 7,
+        "coins": 1,
+        "coinCount": 1,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Gap Strike",
+        "nameKo": "빈틈 노리기",
+        "affinity": "Gluttony",
+        "sin": "gluttony",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 5,
+        "coinPower": 6,
+        "coins": 2,
+        "coinCount": 2,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 1,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Speared Sweep",
+        "nameKo": "창 휩쓸기",
+        "affinity": "Pride",
+        "sin": "pride",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinPower": 5,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 3,
+        "atkWeight": 1,
+        "targetCount": 1,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 3
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "빈틈 없이 확실하게 꿰뚫어주지",
+            "nameEn": "My Spear Shall Puncture Thee True!",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 5,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 4,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 2,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 4,
+            "conditionKo": "대상의 쐐기 - 싱클레어가 4 이상이면 수비 스킬 '숨 고르기' 대신 발동 (턴당 1회, 일방 공격에도 발동)",
+            "conditionEn": "Via Defense Skill when the target has 4+ Wedge - Sinclair (Catch Breath, once per turn)"
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "격돌",
+        "nameEn": "Collision",
+        "sin": "sloth",
+        "attackType": "pierce",
+        "basePower": 6,
+        "coinCount": 1,
+        "coinPower": 7,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "targetCount": 3,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "빈틈 노리기",
+        "nameEn": "Gap Strike",
+        "sin": "gluttony",
+        "attackType": "pierce",
+        "basePower": 5,
+        "coinCount": 2,
+        "coinPower": 6,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 1,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 2,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "창 휩쓸기",
+        "nameEn": "Speared Sweep",
+        "sin": "pride",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinCount": 3,
+        "coinPower": 5,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 3
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 1,
+        "offenseLevel": 3,
+        "variants": [
+          {
+            "nameKo": "빈틈 없이 확실하게 꿰뚫어주지",
+            "nameEn": "My Spear Shall Puncture Thee True!",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 5,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 4,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 2,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 4,
+            "conditionKo": "대상의 쐐기 - 싱클레어가 4 이상이면 수비 스킬 '숨 고르기' 대신 발동 (턴당 1회, 일방 공격에도 발동)",
+            "conditionEn": "Via Defense Skill when the target has 4+ Wedge - Sinclair (Catch Breath, once per turn)"
+          }
+        ]
+      }
+    ],
+    "defense": {
+      "name": "Catch Breath",
+      "nameKo": "숨 고르기",
+      "affinity": "Pride",
+      "sin": "pride",
+      "type": "Evade",
+      "attackType": "evade",
+      "basePower": 4,
+      "coinPower": 10,
+      "coins": 1,
+      "coinCount": 1,
+      "coinEffects": [],
+      "coinEffectsKo": [],
+      "keywords": [
+        {
+          "keyword": "poise",
+          "role": "boost",
+          "potency": 2,
+          "count": 1
+        }
+      ],
+      "variants": [],
+      "effects": []
+    },
+    "ldDefenseSkills": [
+      {
+        "nameKo": "숨 고르기",
+        "nameEn": "Catch Breath",
+        "sin": "pride",
+        "attackType": "evade",
+        "basePower": 4,
+        "coinCount": 1,
+        "coinPower": 10,
+        "keywords": [
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 0
+      }
+    ],
+    "passives": [
+      {
+        "name": "Ho, Young Sinclair! Thou Must Keep Apace!!",
+        "nameKo": "싱클레어 군! 내 움직임에 맞추시게!!",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Wedge Drive",
+        "nameKo": "쐐기 박기",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Back-to-back in Dawnbreak's Light",
+        "nameKo": "새벽에 등을 맞대고",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "burn",
+            "value": 2
+          },
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 2
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Hunters of the City",
+        "nameKo": "도시의 사냥꾼",
+        "type": "combat",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "owned",
+        "extraConditions": [
+          {
+            "sin": "pride",
+            "requiredResonance": 2
+          }
+        ],
+        "req": "2 Owned",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "self",
+            "effectType": "other",
+            "keyword": "haste",
+            "value": 1
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Reconnaissance",
+        "nameKo": "사전 정찰",
+        "type": "support",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "2 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 3
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldPassives": [
+      {
+        "type": "combat",
+        "nameKo": "싱클레어 군! 내 움직임에 맞추시게!!",
+        "nameEn": "Ho, Young Sinclair! Thou Must Keep Apace!!",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "쐐기 박기",
+        "nameEn": "Wedge Drive",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "새벽에 등을 맞대고",
+        "nameEn": "Back-to-back in Dawnbreak's Light",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "burn",
+            "value": 2
+          },
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "type": "combat",
+        "nameKo": "도시의 사냥꾼",
+        "nameEn": "Hunters of the City",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "owned",
+        "extraConditions": [
+          {
+            "sin": "pride",
+            "requiredResonance": 2
+          }
+        ],
+        "effects": [
+          {
+            "target": "self",
+            "effectType": "other",
+            "keyword": "haste",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "type": "support",
+        "nameKo": "사전 정찰",
+        "nameEn": "Reconnaissance",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "resonance",
+        "effects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 3
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Tremor",
+      "Poise"
+    ],
+    "ldKeywords": [
+      "tremor",
+      "poise"
+    ],
+    "traits": [
+      "fixer",
+      "wedge-office"
+    ],
+    "metaTier": "B",
+    "statuses": []
+  },
+  {
+    "name": "Wedge Office Fixer Sinclair",
+    "nameEn": "Wedge Office Fixer Sinclair",
+    "nameKo": "쐐기 사무소 해결사 싱클레어",
+    "nameJa": "楔事務所フィクサー シンクレア",
+    "sinner": "Sinclair",
+    "sinnerId": 10,
+    "ldId": 195,
+    "slug": "wedge-office-fixer-sinclair",
+    "rarity": 3,
+    "season": null,
+    "ldSeason": 10,
+    "isStandard": false,
+    "isWalpurgis": true,
+    "releaseDate": "2026-11-12",
+    "hp": 220,
+    "hpBase": 72,
+    "hpGrowth": 2.52,
+    "speed": "4~6",
+    "minSpeed": 4,
+    "maxSpeed": 6,
+    "defenseLevel": 0,
+    "resistances": {
+      "slash": "normal",
+      "pierce": "ineffective",
+      "blunt": "fatal"
+    },
+    "staggerThresholds": [
+      60,
+      30
+    ],
+    "skills": [
+      {
+        "name": "Collision",
+        "nameKo": "격돌",
+        "affinity": "Gluttony",
+        "sin": "gluttony",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 3,
+        "coinPower": 4,
+        "coins": 2,
+        "coinCount": 2,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Riding the Tide of the Offensive",
+        "nameKo": "여세를 몰아",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinPower": 4,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 0,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Speared Sweep",
+        "nameKo": "창 휩쓸기",
+        "affinity": "Pride",
+        "sin": "pride",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinPower": 3,
+        "coins": 4,
+        "coinCount": 4,
+        "offenseLevel": 3,
+        "atkWeight": 1,
+        "targetCount": 1,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 0,
+            "count": 3
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "빠르고 확실하게 꿰뚫어주마",
+            "nameEn": "I'll Run You Through Quick & True",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 5,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 0,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 2,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 4,
+            "conditionKo": "대상의 쐐기 - 돈키호테가 4 이상이면 수비 스킬 '숨 고르기' 대신 발동 (턴당 1회, 일방 공격에도 발동)",
+            "conditionEn": "Via Defense Skill when the target has 4+ Wedge - Don Quixote (Catch Breath, once per turn)"
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "격돌",
+        "nameEn": "Collision",
+        "sin": "gluttony",
+        "attackType": "pierce",
+        "basePower": 3,
+        "coinCount": 2,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 3,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "여세를 몰아",
+        "nameEn": "Riding the Tide of the Offensive",
+        "sin": "sloth",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinCount": 3,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 0,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          }
+        ],
+        "targetCount": 2,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "창 휩쓸기",
+        "nameEn": "Speared Sweep",
+        "sin": "pride",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinCount": 4,
+        "coinPower": 3,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 0,
+            "count": 3
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 1,
+        "offenseLevel": 3,
+        "variants": [
+          {
+            "nameKo": "빠르고 확실하게 꿰뚫어주마",
+            "nameEn": "I'll Run You Through Quick & True",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 5,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 0,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 2,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 4,
+            "conditionKo": "대상의 쐐기 - 돈키호테가 4 이상이면 수비 스킬 '숨 고르기' 대신 발동 (턴당 1회, 일방 공격에도 발동)",
+            "conditionEn": "Via Defense Skill when the target has 4+ Wedge - Don Quixote (Catch Breath, once per turn)"
+          }
+        ]
+      }
+    ],
+    "defense": {
+      "name": "Catch Breath",
+      "nameKo": "숨 고르기",
+      "affinity": "Pride",
+      "sin": "pride",
+      "type": "Evade",
+      "attackType": "evade",
+      "basePower": 4,
+      "coinPower": 10,
+      "coins": 1,
+      "coinCount": 1,
+      "coinEffects": [],
+      "coinEffectsKo": [],
+      "keywords": [
+        {
+          "keyword": "poise",
+          "role": "boost",
+          "potency": 2,
+          "count": 1
+        }
+      ],
+      "variants": [],
+      "effects": []
+    },
+    "ldDefenseSkills": [
+      {
+        "nameKo": "숨 고르기",
+        "nameEn": "Catch Breath",
+        "sin": "pride",
+        "attackType": "evade",
+        "basePower": 4,
+        "coinCount": 1,
+        "coinPower": 10,
+        "keywords": [
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 0
+      }
+    ],
+    "passives": [
+      {
+        "name": "Don Quixote... Please focus on the task at hand.",
+        "nameKo": "돈키호테 씨… 집중 좀 해요.",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Wedge Drive",
+        "nameKo": "쐐기 박기",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Back-to-back in Dawnbreak's Light",
+        "nameKo": "새벽에 등을 맞대고",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "burn",
+            "value": 2
+          },
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 2
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Hunters of the City",
+        "nameKo": "도시의 사냥꾼",
+        "type": "combat",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "owned",
+        "extraConditions": [
+          {
+            "sin": "pride",
+            "requiredResonance": 2
+          }
+        ],
+        "req": "2 Owned",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "self",
+            "effectType": "other",
+            "keyword": "haste",
+            "value": 1
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Keeping Pace",
+        "nameKo": "보조 맞추기",
+        "type": "support",
+        "affinity": "Pride",
+        "sin": "pride",
+        "requiredResonance": 4,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "4 Owned",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      }
+    ],
+    "ldPassives": [
+      {
+        "type": "combat",
+        "nameKo": "돈키호테 씨… 집중 좀 해요.",
+        "nameEn": "Don Quixote... Please focus on the task at hand.",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "쐐기 박기",
+        "nameEn": "Wedge Drive",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "새벽에 등을 맞대고",
+        "nameEn": "Back-to-back in Dawnbreak's Light",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": [
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "burn",
+            "value": 2
+          },
+          {
+            "target": "enemy",
+            "effectType": "keyword_potency",
+            "keyword": "tremor",
+            "value": 2
+          }
+        ]
+      },
+      {
+        "type": "combat",
+        "nameKo": "도시의 사냥꾼",
+        "nameEn": "Hunters of the City",
+        "sin": "sloth",
+        "requiredResonance": 2,
+        "conditionType": "owned",
+        "extraConditions": [
+          {
+            "sin": "pride",
+            "requiredResonance": 2
+          }
+        ],
+        "effects": [
+          {
+            "target": "self",
+            "effectType": "other",
+            "keyword": "haste",
+            "value": 1
+          }
+        ]
+      },
+      {
+        "type": "support",
+        "nameKo": "보조 맞추기",
+        "nameEn": "Keeping Pace",
+        "sin": "pride",
+        "requiredResonance": 4,
+        "conditionType": "owned",
+        "effects": []
+      }
+    ],
+    "keywords": [
+      "Tremor",
+      "Poise"
+    ],
+    "ldKeywords": [
+      "tremor",
+      "poise"
+    ],
+    "traits": [
+      "fixer",
+      "wedge-office"
+    ],
+    "metaTier": "B",
+    "statuses": []
+  },
+  {
+    "name": "Wedge Office Rep Outis",
+    "nameEn": "Wedge Office Rep Outis",
+    "nameKo": "쐐기 사무소 대표 오티스",
+    "nameJa": "楔事務所代表 ウーティス",
+    "sinner": "Outis",
+    "sinnerId": 11,
+    "ldId": 193,
+    "slug": "wedge-office-rep-outis",
+    "rarity": 3,
+    "season": null,
+    "ldSeason": 10,
+    "isStandard": false,
+    "isWalpurgis": true,
+    "releaseDate": "2026-11-12",
+    "hp": 267,
+    "hpBase": 85,
+    "hpGrowth": 3.1,
+    "speed": "4~8",
+    "minSpeed": 4,
+    "maxSpeed": 8,
+    "defenseLevel": 3,
+    "resistances": {
+      "slash": "normal",
+      "pierce": "ineffective",
+      "blunt": "fatal"
+    },
+    "staggerThresholds": [
+      55
+    ],
+    "skills": [
+      {
+        "name": "High-speed Stabbing",
+        "nameKo": "쾌속 찌르기",
+        "affinity": "Lust",
+        "sin": "lust",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 2,
+        "coinPower": 3,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 2,
+        "atkWeight": 1,
+        "targetCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Sparking Spear",
+        "nameKo": "섬광의 창",
+        "affinity": "Sloth",
+        "sin": "sloth",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinPower": 6,
+        "coins": 2,
+        "coinCount": 2,
+        "offenseLevel": 3,
+        "atkWeight": 1,
+        "targetCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      },
+      {
+        "name": "Transpierce",
+        "nameKo": "꿰뚫기",
+        "affinity": "Pride",
+        "sin": "pride",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 10,
+        "coinPower": 12,
+        "coins": 1,
+        "coinCount": 1,
+        "offenseLevel": 4,
+        "atkWeight": 1,
+        "targetCount": 1,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "쐐기 대형 전개",
+            "nameEn": "Assume Wedge Formation",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 3,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 2,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 5,
+            "conditionKo": "공격 종료 시 승기 25 이상이면 발동 (턴당 1회, 패시브 '쐐기 원호')",
+            "conditionEn": "At Attack End with 25+ Momentum (once per turn, passive 'Assistance of the Wedge')"
+          },
+          {
+            "nameKo": "...전원 격돌 준비.",
+            "nameEn": "... All units, engage for collision.",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 8,
+            "coinCount": 3,
+            "coinPower": 4,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 1,
+                "count": 3
+              },
+              {
+                "keyword": "burn",
+                "role": "inflict",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 6,
+            "conditionKo": "새벽의 유대 4면 기본 스킬 하나가 이 스킬로 바뀜 (패시브 '새벽 쐐기')",
+            "conditionEn": "At 4 Dawn's Camaraderie, converts one Base Skill into this (passive 'Dawn - Wedge')"
+          },
+          {
+            "nameKo": "새벽 뒤 꿰뚫어 오는 쐐기",
+            "nameEn": "The Wedge in the Wake of Dawnbreak",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 8,
+            "coinCount": 3,
+            "coinPower": 4,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 1,
+                "count": 3
+              },
+              {
+                "keyword": "burn",
+                "role": "inflict",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 6,
+            "conditionKo": "새벽의 유대 5면 기본 스킬 하나가 이 스킬로 바뀜 (패시브 '새벽 쐐기')",
+            "conditionEn": "At 5 Dawn's Camaraderie, converts one Base Skill into this (passive 'Dawn - Wedge')"
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "쾌속 찌르기",
+        "nameEn": "High-speed Stabbing",
+        "sin": "lust",
+        "attackType": "pierce",
+        "basePower": 2,
+        "coinCount": 3,
+        "coinPower": 3,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 3,
+        "offenseLevel": 2
+      },
+      {
+        "nameKo": "섬광의 창",
+        "nameEn": "Sparking Spear",
+        "sin": "sloth",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinCount": 2,
+        "coinPower": 6,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 2,
+        "offenseLevel": 3
+      },
+      {
+        "nameKo": "꿰뚫기",
+        "nameEn": "Transpierce",
+        "sin": "pride",
+        "attackType": "pierce",
+        "basePower": 10,
+        "coinCount": 1,
+        "coinPower": 12,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 2,
+            "count": 2
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          },
+          {
+            "keyword": "tremor",
+            "role": "consume",
+            "potency": 1,
+            "count": 1
+          }
+        ],
+        "targetCount": 1,
+        "offenseLevel": 4,
+        "variants": [
+          {
+            "nameKo": "쐐기 대형 전개",
+            "nameEn": "Assume Wedge Formation",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 5,
+            "coinCount": 3,
+            "coinPower": 3,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 2,
+                "count": 3
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 5,
+            "conditionKo": "공격 종료 시 승기 25 이상이면 발동 (턴당 1회, 패시브 '쐐기 원호')",
+            "conditionEn": "At Attack End with 25+ Momentum (once per turn, passive 'Assistance of the Wedge')"
+          },
+          {
+            "nameKo": "...전원 격돌 준비.",
+            "nameEn": "... All units, engage for collision.",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 8,
+            "coinCount": 3,
+            "coinPower": 4,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 1,
+                "count": 3
+              },
+              {
+                "keyword": "burn",
+                "role": "inflict",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 6,
+            "conditionKo": "새벽의 유대 4면 기본 스킬 하나가 이 스킬로 바뀜 (패시브 '새벽 쐐기')",
+            "conditionEn": "At 4 Dawn's Camaraderie, converts one Base Skill into this (passive 'Dawn - Wedge')"
+          },
+          {
+            "nameKo": "새벽 뒤 꿰뚫어 오는 쐐기",
+            "nameEn": "The Wedge in the Wake of Dawnbreak",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 8,
+            "coinCount": 3,
+            "coinPower": 4,
+            "keywords": [
+              {
+                "keyword": "tremor",
+                "role": "inflict",
+                "potency": 1,
+                "count": 3
+              },
+              {
+                "keyword": "burn",
+                "role": "inflict",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "poise",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              },
+              {
+                "keyword": "tremor",
+                "role": "consume",
+                "potency": 1,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 6,
+            "conditionKo": "새벽의 유대 5면 기본 스킬 하나가 이 스킬로 바뀜 (패시브 '새벽 쐐기')",
+            "conditionEn": "At 5 Dawn's Camaraderie, converts one Base Skill into this (passive 'Dawn - Wedge')"
+          }
+        ]
+      }
+    ],
+    "defense": {
+      "name": "Catch Breath",
+      "nameKo": "숨 고르기",
+      "affinity": "Pride",
+      "sin": "pride",
+      "type": "Evade",
+      "attackType": "evade",
+      "basePower": 4,
+      "coinPower": 10,
+      "coins": 1,
+      "coinCount": 1,
+      "coinEffects": [],
+      "coinEffectsKo": [],
+      "keywords": [
+        {
+          "keyword": "poise",
+          "role": "boost",
+          "potency": 2,
+          "count": 1
+        }
+      ],
+      "variants": [],
+      "effects": []
+    },
+    "ldDefenseSkills": [
+      {
+        "nameKo": "숨 고르기",
+        "nameEn": "Catch Breath",
+        "sin": "pride",
+        "attackType": "evade",
+        "basePower": 4,
+        "coinCount": 1,
+        "coinPower": 10,
+        "keywords": [
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 0
+      },
+      {
+        "nameKo": "물러서도록",
+        "nameEn": "Step Aside.",
+        "sin": "envy",
+        "attackType": "counter",
+        "basePower": 5,
+        "coinCount": 2,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "tremor",
+            "role": "inflict",
+            "potency": 1,
+            "count": 1
+          },
+          {
+            "keyword": "poise",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 0,
+        "offenseLevel": 3
+      }
+    ],
+    "passives": [
+      {
+        "name": "Unrelenting",
+        "nameKo": "불굴",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "self",
+            "effectType": "defense",
+            "value": 20
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Wedge Office",
+        "nameKo": "쐐기 사무소",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Assistance of the Wedge",
+        "nameKo": "쐐기 원호",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Dawn - Wedge",
+        "nameKo": "새벽 쐐기",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "self",
+            "effectType": "damage_up",
+            "value": 30
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Wedge-style Spearmanship",
+        "nameKo": "쐐기식 창술",
+        "type": "combat",
+        "affinity": "Pride",
+        "sin": "pride",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "3 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Acceleration Lance",
+        "nameKo": "가속랜스",
+        "type": "support",
+        "affinity": "Pride",
+        "sin": "pride",
+        "requiredResonance": 4,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "4 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [
+          {
+            "target": "ally",
+            "effectType": "damage_up",
+            "value": 5
+          }
+        ],
+        "effects": []
+      }
+    ],
+    "ldPassives": [
+      {
+        "type": "combat",
+        "nameKo": "불굴",
+        "nameEn": "Unrelenting",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": [
+          {
+            "target": "self",
+            "effectType": "defense",
+            "value": 20
+          }
+        ]
+      },
+      {
+        "type": "combat",
+        "nameKo": "쐐기 사무소",
+        "nameEn": "Wedge Office",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "쐐기 원호",
+        "nameEn": "Assistance of the Wedge",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "새벽 쐐기",
+        "nameEn": "Dawn - Wedge",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": [
+          {
+            "target": "self",
+            "effectType": "damage_up",
+            "value": 30
+          }
+        ]
+      },
+      {
+        "type": "combat",
+        "nameKo": "쐐기식 창술",
+        "nameEn": "Wedge-style Spearmanship",
+        "sin": "pride",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "effects": []
+      },
+      {
+        "type": "support",
+        "nameKo": "가속랜스",
+        "nameEn": "Acceleration Lance",
+        "sin": "pride",
+        "requiredResonance": 4,
+        "conditionType": "resonance",
+        "effects": [
+          {
+            "target": "ally",
+            "effectType": "damage_up",
+            "value": 5
+          }
+        ]
+      }
+    ],
+    "keywords": [
+      "Tremor",
+      "Poise"
+    ],
+    "ldKeywords": [
+      "tremor",
+      "poise"
+    ],
+    "traits": [
+      "fixer",
+      "wedge-office"
+    ],
+    "metaTier": "B",
+    "statuses": []
+  },
+  {
+    "name": "Haute Couture::Le Rouge B2F Skein Nest Gregor",
+    "nameEn": "Haute Couture::Le Rouge B2F Skein Nest Gregor",
+    "nameKo": "오트쿠튀르::르루주 B2F 타래둥지 그레고르",
+    "nameJa": "オートクチュール::ル・ルージュ B2F 糸玉の巣 グレゴール",
+    "sinner": "Gregor",
+    "sinnerId": 12,
+    "ldId": 196,
+    "slug": "haute-couture-le-rouge-b2f-skein-nest-gregor",
+    "rarity": 3,
+    "season": 8,
+    "ldSeason": 8,
+    "isStandard": false,
+    "isWalpurgis": false,
+    "releaseDate": "2026-11-26",
+    "hp": 268,
+    "hpBase": 80,
+    "hpGrowth": 3.2,
+    "speed": "3~7",
+    "minSpeed": 3,
+    "maxSpeed": 7,
+    "defenseLevel": 3,
+    "resistances": {
+      "slash": "fatal",
+      "pierce": "ineffective",
+      "blunt": "normal"
+    },
+    "staggerThresholds": [
+      50,
+      30
+    ],
+    "skills": [
+      {
+        "name": "Pulsating Thread",
+        "nameKo": "맥동하는 실",
+        "affinity": "Gluttony",
+        "sin": "gluttony",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 2,
+        "coinPower": 3,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 3,
+        "atkWeight": 1,
+        "targetCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "매듭 짓기",
+            "nameEn": "Tying Up Loose Ends",
+            "sin": "envy",
+            "attackType": "pierce",
+            "basePower": 4,
+            "coinCount": 1,
+            "coinPower": 4,
+            "keywords": [],
+            "targetCount": 0,
+            "offenseLevel": 0,
+            "conditionKo": "수비 스킬 '실 엮기'로 아군을 지정하면 전투 시작 시 그 아군에게 사용 (턴당 1회)",
+            "conditionEn": "Via Defense Skill — used on the targeted ally at Combat Start when Where the Thread Entwines targets an ally (once per turn)"
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "Yearning and Desire into a Single Strand",
+        "nameKo": "원망과 욕망을 한 가닥에",
+        "affinity": "Lust",
+        "sin": "lust",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinPower": 6,
+        "coins": 2,
+        "coinCount": 2,
+        "offenseLevel": 4,
+        "atkWeight": 1,
+        "targetCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          }
+        ],
+        "variants": [
+          {
+            "nameKo": "자아내기",
+            "nameEn": "Draw Forth the Thread",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 6,
+            "coinCount": 2,
+            "coinPower": 2,
+            "keywords": [
+              {
+                "keyword": "bleed",
+                "role": "inflict",
+                "potency": 1,
+                "count": 2
+              },
+              {
+                "keyword": "charge",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 3,
+            "conditionKo": "이어진 실을 보유한 아군이 적에게 사용한 색욕 스킬의 공격 종료 시 그 메인 타겟에게 사용 (턴당 1회, 패시브 '번잡하게 얽힌 타래')",
+            "conditionEn": "Via passive trigger — used on the main target at Attack End of a Lust Skill an ally with Thread Tether uses against an enemy (Skein in a Snarl, once per turn)"
+          }
+        ],
+        "effects": []
+      },
+      {
+        "name": "A Radiant Tangle of Thread",
+        "nameKo": "찬란하게 엉킨 실",
+        "affinity": "Lust",
+        "sin": "lust",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 5,
+        "coinPower": 4,
+        "coins": 3,
+        "coinCount": 3,
+        "offenseLevel": 5,
+        "atkWeight": 1,
+        "targetCount": 1,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 8,
+            "count": 1
+          }
+        ],
+        "variants": [],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "맥동하는 실",
+        "nameEn": "Pulsating Thread",
+        "sin": "gluttony",
+        "attackType": "pierce",
+        "basePower": 2,
+        "coinCount": 3,
+        "coinPower": 3,
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 2,
+            "count": 1
+          }
+        ],
+        "targetCount": 3,
+        "offenseLevel": 3,
+        "variants": [
+          {
+            "nameKo": "매듭 짓기",
+            "nameEn": "Tying Up Loose Ends",
+            "sin": "envy",
+            "attackType": "pierce",
+            "basePower": 4,
+            "coinCount": 1,
+            "coinPower": 4,
+            "keywords": [],
+            "targetCount": 0,
+            "offenseLevel": 0,
+            "conditionKo": "수비 스킬 '실 엮기'로 아군을 지정하면 전투 시작 시 그 아군에게 사용 (턴당 1회)",
+            "conditionEn": "Via Defense Skill — used on the targeted ally at Combat Start when Where the Thread Entwines targets an ally (once per turn)"
+          }
+        ]
+      },
+      {
+        "nameKo": "원망과 욕망을 한 가닥에",
+        "nameEn": "Yearning and Desire into a Single Strand",
+        "sin": "lust",
+        "attackType": "pierce",
+        "basePower": 4,
+        "coinCount": 2,
+        "coinPower": 6,
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 2
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 3,
+            "count": 1
+          }
+        ],
+        "targetCount": 2,
+        "offenseLevel": 4,
+        "variants": [
+          {
+            "nameKo": "자아내기",
+            "nameEn": "Draw Forth the Thread",
+            "sin": "pride",
+            "attackType": "pierce",
+            "basePower": 6,
+            "coinCount": 2,
+            "coinPower": 2,
+            "keywords": [
+              {
+                "keyword": "bleed",
+                "role": "inflict",
+                "potency": 1,
+                "count": 2
+              },
+              {
+                "keyword": "charge",
+                "role": "boost",
+                "potency": 3,
+                "count": 1
+              }
+            ],
+            "targetCount": 0,
+            "offenseLevel": 3,
+            "conditionKo": "이어진 실을 보유한 아군이 적에게 사용한 색욕 스킬의 공격 종료 시 그 메인 타겟에게 사용 (턴당 1회, 패시브 '번잡하게 얽힌 타래')",
+            "conditionEn": "Via passive trigger — used on the main target at Attack End of a Lust Skill an ally with Thread Tether uses against an enemy (Skein in a Snarl, once per turn)"
+          }
+        ]
+      },
+      {
+        "nameKo": "찬란하게 엉킨 실",
+        "nameEn": "A Radiant Tangle of Thread",
+        "sin": "lust",
+        "attackType": "pierce",
+        "basePower": 5,
+        "coinCount": 3,
+        "coinPower": 4,
+        "keywords": [
+          {
+            "keyword": "bleed",
+            "role": "inflict",
+            "potency": 3,
+            "count": 1
+          },
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 8,
+            "count": 1
+          }
+        ],
+        "targetCount": 1,
+        "offenseLevel": 5
+      }
+    ],
+    "defense": {
+      "name": "Where the Thread Entwines",
+      "nameKo": "실 엮기",
+      "affinity": "Lust",
+      "sin": "lust",
+      "type": "Guard",
+      "attackType": "guard",
+      "basePower": 3,
+      "coinPower": 10,
+      "coins": 1,
+      "coinCount": 1,
+      "coinEffects": [],
+      "coinEffectsKo": [],
+      "keywords": [
+        {
+          "keyword": "charge",
+          "role": "boost",
+          "potency": 4,
+          "count": 1
+        }
+      ],
+      "variants": [],
+      "effects": []
+    },
+    "ldDefenseSkills": [
+      {
+        "nameKo": "실 엮기",
+        "nameEn": "Where the Thread Entwines",
+        "sin": "lust",
+        "attackType": "guard",
+        "basePower": 3,
+        "coinCount": 1,
+        "coinPower": 10,
+        "keywords": [
+          {
+            "keyword": "charge",
+            "role": "boost",
+            "potency": 4,
+            "count": 1
+          }
+        ],
+        "targetCount": 0
+      }
+    ],
+    "passives": [
+      {
+        "name": "A new Voice... A new, Crimson Voice",
+        "nameKo": "새롭게 들려오는 붉은 목소리",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Skein in a Snarl",
+        "nameKo": "번잡하게 얽힌 타래",
+        "type": "combat",
+        "affinity": "None",
+        "sin": "",
+        "requiredResonance": 0,
+        "conditionType": "owned",
+        "extraConditions": [],
+        "req": "None",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "All right, suppose I'll get wheeling then, huh?",
+        "nameKo": "물레를 돌려주도록 할까",
+        "type": "combat",
+        "affinity": "Lust",
+        "sin": "lust",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "3 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      },
+      {
+        "name": "Darning",
+        "nameKo": "덧바느질",
+        "type": "support",
+        "affinity": "Lust",
+        "sin": "lust",
+        "requiredResonance": 4,
+        "conditionType": "resonance",
+        "extraConditions": [],
+        "req": "4 Reson",
+        "descriptionEn": "",
+        "descriptionKo": "",
+        "structuredEffects": [],
+        "effects": []
+      }
+    ],
+    "ldPassives": [
+      {
+        "type": "combat",
+        "nameKo": "새롭게 들려오는 붉은 목소리",
+        "nameEn": "A new Voice... A new, Crimson Voice",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "번잡하게 얽힌 타래",
+        "nameEn": "Skein in a Snarl",
+        "sin": "",
+        "requiredResonance": 0,
+        "effects": []
+      },
+      {
+        "type": "combat",
+        "nameKo": "물레를 돌려주도록 할까",
+        "nameEn": "All right, suppose I'll get wheeling then, huh?",
+        "sin": "lust",
+        "requiredResonance": 3,
+        "conditionType": "resonance",
+        "effects": []
+      },
+      {
+        "type": "support",
+        "nameKo": "덧바느질",
+        "nameEn": "Darning",
+        "sin": "lust",
+        "requiredResonance": 4,
+        "conditionType": "resonance",
+        "effects": []
       }
     ],
     "keywords": [

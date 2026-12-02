@@ -124,14 +124,15 @@ export default function UpdateNotification() {
   return (
     <AnimatePresence>
       <motion.div
-        initial={{ y: -50, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        exit={{ y: -50, opacity: 0 }}
-        className="bg-gradient-to-r from-[#1a1505] via-[#241c08] to-[#1a1505] border-b border-[#c9a84c]/50 px-6 py-2.5 flex items-center justify-between shadow-[0_4px_20px_rgba(201,168,76,0.15)] z-[90] relative"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.16 }}
+        className="bg-[#1a160c] border-b border-[#c9a84c]/40 px-6 py-2.5 flex items-center justify-between z-[90] relative"
       >
         <div className="flex items-center gap-3 flex-1">
-          <div className="w-7 h-7 rounded-full bg-[#c9a84c]/20 border border-[#c9a84c] flex items-center justify-center text-[#c9a84c] flex-shrink-0">
-            <Sparkles size={14} className="animate-pulse" />
+          <div className="w-7 h-7 rounded-full bg-[#c9a84c]/15 border border-[#c9a84c]/60 flex items-center justify-center text-[#c9a84c] flex-shrink-0">
+            <Sparkles size={14} />
           </div>
           <div className="flex-1 min-w-0">
             <span className="font-bold text-[#c9a84c] mr-2 text-sm">

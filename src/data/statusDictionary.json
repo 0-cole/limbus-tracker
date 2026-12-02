@@ -3324,6 +3324,30 @@
     "unique": true
   },
   {
+    "tag": "PersonalityCombustion",
+    "name": "Burn Identity",
+    "desc": "Identities that have Base Attack Skills that inflict Burn Potency, Burn Count, or Unique Burn",
+    "unique": true
+  },
+  {
+    "tag": "PersonalityLaceration",
+    "name": "Bleed Identity",
+    "desc": "Identities that have Base Attack Skills that inflict Bleed Potency, Bleed Count, or Unique Bleed",
+    "unique": true
+  },
+  {
+    "tag": "PersonalityBurst",
+    "name": "Rupture Identity",
+    "desc": "Identities that have Base Attack Skills that inflict Rupture Potency, Rupture Count, or Unique Rupture",
+    "unique": true
+  },
+  {
+    "tag": "PersonalitySinking",
+    "name": "Sinking Identity",
+    "desc": "Identities that have Base Attack Skills that inflict Sinking Potency, Sinking Count, or Unique Sinking",
+    "unique": true
+  },
+  {
     "tag": "Tiphereth_Heads",
     "name": "Tiphereth's Expectation",
     "desc": "- All of this unit's Skill Coins have a 100% chance to flip Heads (this effect takes precedence over the Skills, Passives, and other effects of this unit)\n- Expires at Turn End",
@@ -3386,7 +3410,133 @@
   {
     "tag": "RougeFamilySinclair",
     "name": "Crimson Cradle",
-    "desc": "When conditions are met by other \"Le Rouge\" allies, activate corresponding effects for Haute Couture::The Crimson God of Le Rouge Sinclair\n- Effects remain active even if the corresponding ally is defeated\n\nLe Rouge Ishmael\n- If Ishmael is in \"Full Makeover\" state, Sinclair's max HP +10%; Sinclair heals 5% max HP On Base Attack Hit (rounded up, 5 times per turn)",
+    "desc": "When conditions are met by other \"Le Rouge\" allies, activate corresponding effects for Haute Couture::The Crimson God of Le Rouge Sinclair\n- Effects remain active even if the corresponding ally is defeated\n\nHaute Couture::Boutique du Rouge Ishmael\n- If Ishmael is in \"Full Makeover\" state, Sinclair's max HP +10%; Sinclair heals 5% max HP On Base Attack Hit (rounded up, 5 times per turn)\n\nHaute Couture::Le Rouge King of Needleworks Heathcliff\n- On Hit using the \"La Demande\" Skill's Coins, gain +1 Pulsation Count and heal 5% HP",
+    "unique": true
+  },
+  {
+    "tag": "NiddlePinGather",
+    "name": "Tiny and Sharp Nails",
+    "desc": "- Max Stack: 30",
+    "unique": true
+  },
+  {
+    "tag": "NiddlePinAlly",
+    "name": "Naildle",
+    "desc": "- Unique Bleed\n- Max Stack: 10\n- Turn End: Lose 1 Stack\n\n- When losing this effect's Stack, gain 1 Bleed Potency and take 3 Lust damage for every Stack lost\n\n- Turn End: If enemy Haute Couture::The Crimson God of Le Rouge Sinclair is on the field and this unit has this effect, this unit gains 1 L'Abject",
+    "unique": true
+  },
+  {
+    "tag": "NiddlePinnedAlly",
+    "name": "Taxidermized",
+    "desc": "- Max Stack: 1\n- Skill Final Power -1\n- On Attack Skill Use, activate Bleed on self and lose 1 Bleed Count (once per Skill)\n- Turn End: Gain +2 Bleed Count, 1 Power Down, and 2 Bind next turn\n- Turn End: This effect expires",
+    "unique": true
+  },
+  {
+    "tag": "NeedlekinAlly",
+    "name": "Needlekin",
+    "desc": "- Max Stack: 3\n- Offense Level +1 for every Stack",
+    "unique": true
+  },
+  {
+    "tag": "HowlingCocoonAlly",
+    "name": "Cry of the Cocoon - Frail",
+    "desc": "- Max Stack: 5\n- Base Skill Final Power +1\n- On Hit using Base Skills, heal 3% HP (5 times per turn)\n\n- Turn Start: If allied Haute Couture::The Crimson God of Le Rouge Sinclair is not on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "HowlingCocoonTwoAlly",
+    "name": "Cry of the Cocoon - Vicious",
+    "desc": "- Max Stack: 1\n- Base Skill Final Power +1\n- Deal +10% damage using Base Skills\n- On Hit using Base Skills, heal 6% HP (5 times per turn)\n\n- Turn Start: If allied Haute Couture::The Crimson God of Le Rouge Sinclair is not on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "NoirBindArmorAlly",
+    "name": "Le Noir: Worsted Overcoat",
+    "desc": "- Max Stack: 15\n- Offense Level +1, Defense Level +1 for every 5 Stack\n- When hit while this unit has Shield, gain 1 Stack (5 Stacks per turn)\n- Turn End: Next turn, gain (Stack x 5) Shield and lose 1 Stack",
+    "unique": true
+  },
+  {
+    "tag": "ReadyToListenHonglu",
+    "name": "Ready to Narrate",
+    "desc": "- Max Stack: 2\n- Turn End: Gain (Stack) Protection next turn\n- Turn End: At max Stack, consume all Stacks to gain 2 Time to Listen next turn\n- Can gain up to 1 Stack per turn\n- If this unit has Time to Listen, it cannot gain Ready to Narrate",
+    "unique": true
+  },
+  {
+    "tag": "TimeToListenHonglu",
+    "name": "Time to Listen",
+    "desc": "- Max Stack: 2\n- Base Skill Base Power +1\n- Combat Start (once per turn per Sinner):\n  · Identities that equipped Plus Coin Skills in their leftmost Slots heal 4 SP\n  · Identities that equipped Minus Coin Skills in their leftmost Slots lose 4 SP (this effect cannot reduce the unit's SP below -40)\n- Combat Start: Apply 1 Sloth DMG Up on the following Identities (once per turn per Sinner):\n  · Identities that equipped Plus Coin Skills and have 40 or higher SP; Le Noir Identities additionally gain 1 Base Power Up\n  · Identities that equipped Minus Coin Skills and have -40 or lower SP; Le Noir Identities additionally gain 1 Base Power Up\n- Turn End: Lose 1 Stack",
+    "unique": true
+  },
+  {
+    "tag": "WarinessHonglu",
+    "name": "Auditive Punishment",
+    "desc": "- Max Stack: 2\n- Lose Offense Level equal to Stack\n- If there is an Identity that has Time to Listen, take +(Stack x 10)% damage from \"Le Noir\" Identities\n- Turn End: If there is an Identity that has Time to Listen, lose 1 Stack (if the Identity that inflicted this effect has been defeated or Retreated, expires)",
+    "unique": true
+  },
+  {
+    "tag": "ComboWedge",
+    "name": "Momentum",
+    "desc": "- Max Stack: 30\n- Can gain up to 20 Stacks per turn\nTurn Start: If this unit is Staggered, recover from Stagger (once per Encounter; excluding forced Staggers)",
+    "unique": true
+  },
+  {
+    "tag": "ComboWedgeDawn",
+    "name": "Dawn's Camaraderie",
+    "desc": "- Max Stack: 5",
+    "unique": true
+  },
+  {
+    "tag": "WedgeOffice",
+    "name": "Wedge Office",
+    "desc": "- Max Stack: 3\n- Offense Level +1 for every Stack\n- Combat Start: At 3 Stacks, gain 1 Pierce DMG Up\n- Expires at Turn End",
+    "unique": true
+  },
+  {
+    "tag": "DespairKnightEGOProtect",
+    "name": "The Knight's Loyal Protection",
+    "desc": "Base Stack: 3\nThis unit's Attack Type Resist. that are higher than 1.5 are adjusted to 1.5 (except while Staggered)\nIf this unit is Staggered, take -30% damage (including forced Staggers)\n\nTurn End: Lose 1 Stack\nExpires when the character that applied this effect retreats, is defeated, or applies this effect to a different target; replaced when another character applies an equivalent effect\n\nIf this unit is defeated by an enemy, inflict 2 Fragile against the attacker next turn, and the unit that applied this effect gains 2 Attack Power Up and 3 Damage Up next turn (once per turn)",
+    "unique": true
+  },
+  {
+    "tag": "DespairKnightEGOSword",
+    "name": "Sword Sharpened with Tears",
+    "desc": "- Max Stack: 3\n- Skills that gain or consume Charge deal +(Charge Potency x 2)% damage (max 10%)\n- Pierce Skills and Pride Skills deal +(Stack x 5)% damage\n- On Hit using this unit's Pierce or Pride Skills, deal Pride damage equal to ((Stack x 2) + (5% of the Coin's final damage))\n- Attack End: If the main target is an enemy, inflict Sinking Potency equal to Stack",
+    "unique": true
+  },
+  {
+    "tag": "DespairKnightEGOMind",
+    "name": "Weathered Pride",
+    "desc": "- Max Stack: 999\n- Can gain up to 500 Stacks per turn",
+    "unique": true
+  },
+  {
+    "tag": "DespairKnightEGOAlly",
+    "name": "Sword of a Forgotten Knight",
+    "desc": "- Max Stack: 3\n- When hit by Pierce or Pride Skills, gain 1 Stack (once per Skill)\n · At max Stack, take 50 Pride damage; then, this effect expires. Gain 1 Pierce Fragility this turn and next turn\n- Only 1 character can have this effect at any given time (existing effect expires when this effect is inflicted on another target)",
+    "unique": true
+  },
+  {
+    "tag": "BattleFieldKnow",
+    "name": "Field Analysis",
+    "desc": "- Max Stack: 5\n- Gain +1 Poise Count when gaining Stacks of this effect\n- Turn End: Gain +(Stack) Poise Count\n- Turn Start: If this unit is Staggered at Turn Start, recover from Stagger (2 times per Encounter; excluding forced Staggers)\n- Base Attack Skills gain the following effects based on Stack:\n  · 2+: On Skill Use, deal +(30 / # of Coins)% damage on enemies (rounded down)\n  · 3+: Coin Power +1; On Skill Use, convert the final Coin to Unbreakable Coin\n  · 4+: On Skill Use, deal +(30 / # of Coins)% damage on enemies (rounded down)\n  · 5+: Target's Pierce Resist. +0.1 from Attack Start to Attack End\n- The Stack immediately before Skill Use is used to determine whether the damage-boosting and Unbreakable Coin conversion effects are activated",
+    "unique": true
+  },
+  {
+    "tag": "WedgeMarkYellow",
+    "name": "Wedge - Don Quixote",
+    "desc": "- Max Stack: 8\n- At sufficient Stacks, empower a certain Skill of Wedge Office Fixer Sinclair\n- Turn End: Gain +1 Tremor Count\n- Turn Start: If there are no enemy \"Wedge Office\" characters on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "WedgeMarkGreen",
+    "name": "Wedge - Sinclair",
+    "desc": "- Max Stack: 8\n- At sufficient Stacks, empower a certain Skill of Wedge Office Fixer Don Quixote\n- Turn End: Gain +1 Tremor Count\n- Turn Start: If there are no enemy \"Wedge Office\" characters on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "ComboSkill",
+    "name": "Joint Combo",
+    "desc": "If the pertinent Identity is on the field, alive, and isn't immobilized, activate the linked effects (does not activate if the pertinent Identity is in any of the following states: all types of immobilized states, E.G.O Corrosions, and Staggers)",
     "unique": true
   },
   {
@@ -4692,6 +4842,12 @@
     "unique": true
   },
   {
+    "tag": "SoundOfStorm",
+    "name": "Thundercrack",
+    "desc": "- Max Stack: 3\n- For every Stack:\n  · Coin Power +1\n  · Base Skills deal +15% damage against enemies\n- If Wild Hunt Heathcliff has been defeated or Retreated, expires",
+    "unique": true
+  },
+  {
     "tag": "PassedPortal_Red",
     "name": "Hemorrhaging Dimension",
     "desc": "Damage Up +10%",
@@ -5508,27 +5664,9 @@
     "unique": true
   },
   {
-    "tag": "NiddlePinned",
-    "name": "Taxidermized",
-    "desc": "- Max Stack: 2\n\n- When hit, gain +1 Bleed Count (3 times per turn)\n- Becomes Immobilized while this unit has this effect\n\n- Turn End: Lose 15 HP and 5 Naildle on self\n- Turn End: Lose 1 Stack",
-    "unique": true
-  },
-  {
     "tag": "NiddleExpected",
     "name": "Tongue-pinning Needle",
     "desc": "- If this unit equipped Defense Skills:\n· Lose 1 Naildle on self\n· This effect expires\n\n- Turn End: Gain 3 Naildle; then, this effect expires",
-    "unique": true
-  },
-  {
-    "tag": "HowlingCocoon",
-    "name": "Cry of the Cocoon - Frail",
-    "desc": "- The Cocoon is crying intermittently.\n- Skill Final Power +2",
-    "unique": true
-  },
-  {
-    "tag": "HowlingCocoonTwo",
-    "name": "Cry of the Cocoon - Vicious",
-    "desc": "- The Cocoon does not cease its cries.\n- Skill Final Power +3",
     "unique": true
   },
   {
@@ -5625,12 +5763,6 @@
     "tag": "WeakWithering_LowMorale",
     "name": "Messy Sewing",
     "desc": "- Low Morale\n- Turn Start: Gain 1 Offense Level Down",
-    "unique": true
-  },
-  {
-    "tag": "NiddlePin",
-    "name": "Naildle",
-    "desc": "- Unique Bleed\n- When taking Pierce damage, gain +1 Bleed Count and reduce this effect's Stack by 1\n- Turn End: Gain 1 Bleed and reduce this effect's Stack by 1",
     "unique": true
   },
   {
@@ -8343,6 +8475,138 @@
     "tag": "FauvismDocent_Lowmorale",
     "name": "Coloriage Impulsif",
     "desc": "- Low Morale\n- Deal +2.5% damage for every type of negative effect on target this unit attacks (max 15%)\n- Gain 1 Fragile",
+    "unique": true
+  },
+  {
+    "tag": "Emulation",
+    "name": "Learning by Example",
+    "desc": "Max Stack: 30\nGain Stacks based on the following conditions:\n- On Clash Win, gain 2 Stacks; On Hit using Base Attack Skills, gain 1 Stack; At Attack End, if the enemy was defeated, gain 3 Stacks\n- On Clash Win using Base Attack Skills by other allies, gain 2 Stacks\n · On Clash Win using Base Attack Skills by other allies in the same faction as this unit, gain 4 Stacks instead\n\nGain the following effects cumulatively based on Stacks:\n- Base Attack Skills deal +1% damage for every Stack (max 30%)\n- 10+: Base Attack Skills Clash Power +1\n- 20+: Base Attack Skills Coin Power +1",
+    "unique": true
+  },
+  {
+    "tag": "CursedBlessing",
+    "name": "A Test of Despair",
+    "desc": "- All Slots gain +20 Aggro\n- On Attack Skill Use, lose 20 SP\n- On Death, all other allies lose 20 SP",
+    "unique": true
+  },
+  {
+    "tag": "BeyondDespair",
+    "name": "The One Beyond Despair",
+    "desc": "- Turn Start: Gain 2 Protection and 1 Attack Power Up\n- On Defense Skill Use, gain 3 Defense Power Up (once per turn)\n- On Clash Win, heal 5 SP (2 times per turn)\n · At max SP, remove 1 removable negative effect applied to self\n- At Base Skill End, deal Pride damage equal to 10% of damage the said Skill dealt to each enemy\n\n- When this unit takes damage that brings its HP down to 0, it does not take damage for the turn (once per Encounter)\n · After the above effect activates, heal all HP next turn; then, deal +10% damage for every Protection on self until Combat End (max 80%)",
+    "unique": true
+  },
+  {
+    "tag": "EmbeddedSpearhead",
+    "name": "Embedded Spearhead",
+    "desc": "- Max Stack: 1\n- On Crit using Pierce Base Attack Skills by targets other than the target that inflicted this effect, take +15% damage\n- When hit by Skills that have the \"Joint Combo\" effect, take an additional +20% damage\n- At Skill End of the Skill that hit, expires",
+    "unique": true
+  },
+  {
+    "tag": "WalpuTenWedgeMarkSilver",
+    "name": "Silver Mark [Wedge]",
+    "desc": "- Max Stack: 5\n- Turn End: Gain +1 Tremor Count\n- Turn Start: If there are no \"Wedge Office\" enemies on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "WalpuTenWedgeMarkGold",
+    "name": "Golden Mark [Wedge]",
+    "desc": "- Max Stack: 5\n- Turn End: Gain +1 Tremor Count\n- Turn Start: If there are no \"Wedge Office\" enemies on the field, this effect expires",
+    "unique": true
+  },
+  {
+    "tag": "LoneFixer",
+    "name": "The Lone Fixer",
+    "desc": "- Final Power +3\n- Offense Level +3\n- Defense Level +3",
+    "unique": true
+  },
+  {
+    "tag": "PhilipReady",
+    "name": "Readying Blazing Strike",
+    "desc": "Use \"Blazing Strike\" after a certain number of turns",
+    "unique": true
+  },
+  {
+    "tag": "PhilipShield",
+    "name": "Feather Shield",
+    "desc": "- When hit, inflict 2 Burn on the attacker\n- Take -5% damage from Attack Skills",
+    "unique": true
+  },
+  {
+    "tag": "PhilipSword",
+    "name": "Searing Sword",
+    "desc": "On Hit, inflict 2 Burn",
+    "unique": true
+  },
+  {
+    "tag": "PhilipPower",
+    "name": "Getting Back on One's Feet Amid Sadness",
+    "desc": "- At Skill End, heal 5 SP\n- Deal +20% damage to enemies that have Tremor\n- Turn Start: When Staggered, recover from Stagger; then, all Resist. on self are fixed to 1.5 for the turn",
+    "unique": true
+  },
+  {
+    "tag": "PhilipWax",
+    "name": "Emotion of Uncertain Sorrow",
+    "desc": "- Max Stack: 5\n- Burn Potency Cap +10 for every Stack\n · When this effect expires or is reduced, the surplus Burn Potency expires\n- Take +10% damage from Burn activation for every Stack\n- When Burn activates, lose 1 Stack",
+    "unique": true
+  },
+  {
+    "tag": "PatronLibrarianofHistorysPage",
+    "name": "Patron Librarian [Floor of History]",
+    "desc": "- Skill Slot +1, lose 1 use of Skill 1, gain 1 use of Skill 3\n- Increase the amount of Burn, Bleed, Rupture, Sinking, or Tremor inflicted using Skills by +1 (including Unique Status Effects)\n- Increase the amount of Poise or Charge (including Unique Charge) gained from Skills by +1\n- Pierce Skills deal +30% damage On Use\n- On Hit using Skills, gain 1 random least-owned E.G.O resource (2 times per Skill)",
+    "unique": true
+  },
+  {
+    "tag": "EmotionLevelZero",
+    "name": "Emotion Level 0",
+    "desc": "- Max Stack: 30\n- Does not increase beyond 9 Stacks until all allies are at 9 Emotion Level Stacks\n- Gain 3 Stacks On Clash Win, On Heads Hit, and On Kill\n- Gain 1 Stack On Clash Lose, On Tails Hit, and on Ally Death\n- Turn End: If all allies are at 9 Emotion Level Stacks, gain 1 more Stack and increase Emotion Level stage",
+    "unique": true
+  },
+  {
+    "tag": "EmotionLevelOne",
+    "name": "Emotion Level 1",
+    "desc": "- Max Stack: 30\n- Final Power +1\n- Does not increase beyond 19 Stacks until all allies are at 19 Emotion Level Stacks\n- Gain 3 Stacks On Clash Win, On Heads Hit, and On Kill\n- Gain 1 Stack On Clash Lose, On Tails Hit, and on Ally Death\n- Turn End: If all allies are at 19 Emotion Level Stacks, gain 1 more Stack and increase Emotion Level stage\n\n[Patron Librarian Exclusive Effect]\n- Ashes: When hit, inflict 1~3 Burn on the attacker and 40% chance to gain the \"On Hit using Skills, inflict 1 Burn\" effect for the next turn (does not Stack)",
+    "unique": true
+  },
+  {
+    "tag": "EmotionLevelTwo",
+    "name": "Emotion Level 2",
+    "desc": "- Max Stack: 30\n- Final Power +2\n- Does not increase beyond 29 Stacks until all allies are at 29 Emotion Level Stacks\n- Gain 3 Stacks On Clash Win, On Heads Hit, and On Kill\n- Gain 1 Stack On Clash Lose, On Tails Hit, and on Ally Death\n- Turn End: If all allies are at 29 Emotion Level Stacks, gain 1 more Stack and increase Emotion Level stage\n\n[Patron Librarian Exclusive Effect]\n- Ashes: When hit, inflict 1~3 Burn on the attacker and 40% chance to gain the \"On Hit using Skills, inflict 1 Burn\" effect for the next turn (does not Stack)\n- Nostalgic Embrace of the Old Days: On Clash Win, 20% chance to trigger Tremor Burst on target; chance increases with every Clash against the same target (2% for every Clash, max 50%)",
+    "unique": true
+  },
+  {
+    "tag": "EmotionLevelThree",
+    "name": "Emotion Level 3",
+    "desc": "- Max Stack: 30\n- Final Power +3\n\n[Patron Librarian Exclusive Effect]\n- Ashes: When hit, inflict 1~3 Burn on the attacker and 40% chance to gain the \"On Hit using Skills, inflict 1 Burn\" effect for the next turn (does not Stack)\n- Nostalgic Embrace of the Old Days: On Clash Win, 20% chance to trigger Tremor Burst on target; chance increases with every Clash against the same target (2% for every Clash, max 50%)\n- Gluttony: If this unit's attack target has taken damage this turn, deal 1-3 additional damage On Hit and heal 2-5 HP",
+    "unique": true
+  },
+  {
+    "tag": "WalpuTenHard",
+    "name": "Hard Difficulty",
+    "desc": "- Max HP +50%\n- Remove the first Stagger Threshold\n- Offense Level +3\n- Max Potency cap for Burn, Bleed, Tremor, Rupture, Sinking: 30\n- Max Count cap for Burn, Bleed, Tremor, Rupture, Sinking: 10\n- Take -30% damage from Bleed, Tremor, Rupture, Sinking",
+    "unique": true
+  },
+  {
+    "tag": "HistoryAshes",
+    "name": "Pages of the Library - Ashes",
+    "desc": "When hit, inflict 1~3 Burn on the attacker and 40% chance to gain the \"On Hit using Skills, inflict 1 Burn\" effect for the next turn (does not Stack)",
+    "unique": true
+  },
+  {
+    "tag": "HistoryNostalgicEmbraceOfTheOldDays",
+    "name": "Pages of the Library - Nostalgic Embrace of the Old Days",
+    "desc": "On Clash Win, 20% chance to trigger Tremor Burst on target; chance increases with every Clash against the same target (2% for every Clash, max 50%)",
+    "unique": true
+  },
+  {
+    "tag": "HistoryGluttony",
+    "name": "Pages of the Library - Gluttony",
+    "desc": "If this unit's attack target has taken damage this turn, deal 1-3 additional damage On Hit and heal 2-5 HP",
+    "unique": true
+  },
+  {
+    "tag": "WaxWing_LowMorale",
+    "name": "Waxen Pinion",
+    "desc": "- Low Morale\n- Gain 1 Fragile\n- Deal +10% damage to enemies that have Burn",
     "unique": true
   },
   {

@@ -53,11 +53,18 @@ const KW_CAP = {
   charge: 'Charge'
 };
 
-// 1. Extract LimbusDeck IDENTITIES (192) & EGOS (116)
+// 1. Extract LimbusDeck IDENTITIES (197) & EGOS (117)
 let ldIdentities, ldEgos;
+const DEC_2026_CHUNKS = 'C:/Users/cdbla/.gemini/antigravity/brain/f177862a-f1fb-4c4a-a214-b5daf2f58148/scratch/limbusdeck_dec2026';
 const BRAIN_CHUNKS = 'C:/Users/cdbla/.gemini/antigravity/brain/9beca90b-f2da-4618-bde8-a9209f8a8a44/scratch/latest_chunks';
+const decIdChunkPath = path.join(DEC_2026_CHUNKS, '2-7djurz4yuec.js');
 const newIdChunkPath = path.join(BRAIN_CHUNKS, '0n7k8ctcu1zi7.js');
-if (fs.existsSync(newIdChunkPath)) {
+if (fs.existsSync(decIdChunkPath)) {
+  const idChunk = fs.readFileSync(decIdChunkPath, 'utf8');
+  const start = idChunk.indexOf('let n=[');
+  const end = idChunk.indexOf(';e.s(["IDENTITIES",0,n', start);
+  ldIdentities = eval(idChunk.slice(start + 6, end));
+} else if (fs.existsSync(newIdChunkPath)) {
   const idChunk = fs.readFileSync(newIdChunkPath, 'utf8');
   const start = idChunk.indexOf('let n=[');
   const end = idChunk.indexOf(';e.s(["IDENTITIES",0,n', start);
@@ -69,8 +76,14 @@ if (fs.existsSync(newIdChunkPath)) {
   ldIdentities = eval(idMatch[1]);
 }
 
+const decEgoChunkPath = path.join(DEC_2026_CHUNKS, '1tz0sfjldx89j.js');
 const newEgoChunkPath = path.join(BRAIN_CHUNKS, '0akfwzoof2v4-.js');
-if (fs.existsSync(newEgoChunkPath)) {
+if (fs.existsSync(decEgoChunkPath)) {
+  const egoChunk = fs.readFileSync(decEgoChunkPath, 'utf8');
+  const start = egoChunk.indexOf('let n=[');
+  const end = egoChunk.indexOf(';e.s(["EGOS",0,n', start);
+  ldEgos = eval(egoChunk.slice(start + 6, end));
+} else if (fs.existsSync(newEgoChunkPath)) {
   const egoChunk = fs.readFileSync(newEgoChunkPath, 'utf8');
   const start = egoChunk.indexOf('let n=[');
   const end = egoChunk.indexOf(';e.s(["EGOS",0,n', start);

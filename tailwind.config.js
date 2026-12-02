@@ -44,34 +44,16 @@ export default {
       },
       fontFamily: {
         limbus: ['Limbus', 'sans-serif'],
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Cascadia Mono', 'Consolas', 'Segoe UI', 'monospace'],
       },
       animation: {
-        'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
-        'float': 'float 3s ease-in-out infinite',
-        'shimmer': 'shimmer 2s linear infinite',
-        'bubble-in': 'bubble-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'fadeIn': 'fadeIn 0.18s ease-out',
       },
       keyframes: {
-        'glow-pulse': {
-          '0%, 100%': { boxShadow: '0 0 5px rgba(201, 168, 76, 0.3)' },
-          '50%': { boxShadow: '0 0 20px rgba(201, 168, 76, 0.6)' },
+        'fadeIn': {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' },
         },
-        'float': {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-5px)' },
-        },
-        'shimmer': {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-        'bubble-in': {
-          '0%': { transform: 'scale(0.8)', opacity: '0' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
-        },
-      },
-      backdropBlur: {
-        xs: '2px',
       },
     },
   },

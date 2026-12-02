@@ -279,7 +279,7 @@ export default function EgoDetailsModal({ egoData, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-3 md:p-5 backdrop-blur-md"
+      className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-3 md:p-5"
       onClick={onClose}
     >
       <motion.div
@@ -295,7 +295,7 @@ export default function EgoDetailsModal({ egoData, onClose }) {
         />
 
         {/* Top Header */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-[#333] bg-[#0d0d12]/95 backdrop-blur-md">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-[#333] bg-[#0d0d12]/95">
           <div className="flex items-center gap-1.5 text-xs text-gray-400 min-w-0">
             <span className="font-bold text-gray-300">E.G.O</span>
             <ChevronRight size={14} className="shrink-0 text-gray-600" />
@@ -334,7 +334,7 @@ export default function EgoDetailsModal({ egoData, onClose }) {
                     : 'border-[#333] bg-[#16161d] text-gray-300 hover:text-white'
                 }`}
               >
-                {showKo ? '🇰🇷 한국어' : '🌐 EN / KO'}
+                {showKo ? '🇰🇷 한국어' : 'EN / KO'}
               </button>
             )}
             <button
@@ -742,7 +742,7 @@ export default function EgoDetailsModal({ egoData, onClose }) {
                   onClick={() => setLightboxOpen(false)}
                   className="btn-inline px-3 py-1.5 rounded-lg bg-red-500/80 text-xs font-bold text-white cursor-pointer"
                 >
-                  ✕ Close
+                  Close
                 </button>
               </div>
               <img

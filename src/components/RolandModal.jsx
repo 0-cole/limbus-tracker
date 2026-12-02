@@ -156,7 +156,7 @@ export default function RolandModal({ onClose }) {
               <ShieldAlert size={12} className="text-slate-300" /> Patron Librarian • General Works
             </div>
             <h2 className="text-xl font-black text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.4)] leading-tight mb-0.5">
-              The Black Silence — Roland
+              The Black Silence : Roland
             </h2>
             <p className="text-xs text-slate-400 mb-2">Grade 1 Fixer / Former Charles' Office Fixer</p>
             <div className="text-xs italic text-slate-300 font-serif bg-slate-950/60 border border-slate-800 rounded p-2 leading-relaxed relative">
@@ -271,8 +271,8 @@ export default function RolandModal({ onClose }) {
                   <div className="bg-black/60 border border-amber-900/40 rounded-lg p-4 mb-4">
                     <div className="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Current Order:</div>
                     <div className="text-base font-black text-white mb-2">{currentSandwich.name}</div>
-                    <div className="text-xs italic text-slate-300 font-serif leading-relaxed pl-3 border-l-2 border-amber-500">
-                      {currentSandwich.review}
+                    <div className="text-xs italic text-slate-300 font-serif leading-relaxed p-3 bg-amber-950/30 border border-amber-600/40 rounded">
+                      "{currentSandwich.review}"
                     </div>
                   </div>
 

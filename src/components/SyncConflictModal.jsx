@@ -55,7 +55,7 @@ export default function SyncConflictModal() {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+      <div className="fixed inset-0 z-[1200] flex items-center justify-center p-4 bg-black/90">
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -63,7 +63,7 @@ export default function SyncConflictModal() {
           className="w-full max-w-2xl bg-[#0f0f13] border-2 border-amber-500/80 rounded-2xl overflow-hidden shadow-[0_0_60px_rgba(245,158,11,0.25)] flex flex-col max-h-[92vh]"
         >
           {/* Top Warning Accent */}
-          <div className="h-2 w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600 animate-pulse" />
+          <div className="h-2 w-full bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-600" />
 
           {/* Header */}
           <div className="p-5 bg-gradient-to-b from-[#1a140b] to-[#0f0f13] border-b border-amber-900/40 flex items-center gap-3.5">
@@ -150,7 +150,7 @@ export default function SyncConflictModal() {
                         <Flame size={13} className="text-amber-400" /> MD Pace:
                       </span>
                       <span className={`font-bold uppercase font-mono ${localDev.paceMode === 'rush' ? 'text-amber-400' : 'text-gray-300'}`}>
-                        {localDev.paceMode === 'rush' ? '⚡ Rush Pace' : 'Relaxed Pace'}
+                        {localDev.paceMode === 'rush' ? 'Rush Pace' : 'Relaxed Pace'}
                       </span>
                     </div>
 
@@ -215,7 +215,7 @@ export default function SyncConflictModal() {
                         <Flame size={13} className="text-amber-400" /> MD Pace:
                       </span>
                       <span className={`font-bold uppercase font-mono ${remoteDev.paceMode === 'rush' ? 'text-amber-400' : 'text-gray-300'}`}>
-                        {remoteDev.paceMode === 'rush' ? '⚡ Rush Pace' : 'Relaxed Pace'}
+                        {remoteDev.paceMode === 'rush' ? 'Rush Pace' : 'Relaxed Pace'}
                       </span>
                     </div>
 
@@ -258,7 +258,7 @@ export default function SyncConflictModal() {
           {/* Footer note */}
           <div className="p-4 bg-[#0a0a0e] border-t border-[#222] text-center text-[11px] text-gray-500 font-mono">
             {isResolving ? (
-              <span className="text-amber-400 animate-pulse font-bold">
+              <span className="text-amber-400 font-bold">
                 Synchronizing chosen data across both devices...
               </span>
             ) : (

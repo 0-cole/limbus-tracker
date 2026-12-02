@@ -1,6 +1,6 @@
 {
   "name": "limbus-tracker",
-  "version": "1.0.108",
+  "version": "1.0.109",
   "description": "Limbus Company Companion App — Track IDs, EGOs, Schedules, Shards & Weeklies",
   "type": "module",
   "main": "electron/main.cjs",
@@ -8,7 +8,10 @@
     "dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
     "build": "vite build",
     "preview": "vite preview",
-    "package": "electron-builder --win --publish never"
+    "package": "electron-builder --win --publish never",
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.116.0",
@@ -23,6 +26,8 @@
     "zustand": "^5.0.0"
   },
   "devDependencies": {
+    "@tauri-apps/api": "^2.12.4",
+    "@tauri-apps/cli": "^2.12.4",
     "@vitejs/plugin-react": "^4.5.0",
     "autoprefixer": "^10.4.0",
     "concurrently": "^9.0.0",

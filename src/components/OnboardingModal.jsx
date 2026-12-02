@@ -236,11 +236,11 @@ export default function OnboardingModal() {
                 </div>
                 <div className="space-y-3 pt-2">
                   {[
-                    { emoji: '🏠', name: 'Dashboard', desc: 'High-level overview of your progress, daily checklist, and a snapshot of today\'s grind plan.' },
-                    { emoji: '📅', name: 'Schedule', desc: 'The heart of the app. Configure your BP level and Canto — it calculates exactly how many Mirror Dungeons you need to reach your Wishlist goals.' },
-                    { emoji: '🎒', name: 'Inventory', desc: 'Track your Enkephalin (with live regen timer), Shards, Crates, and Enkephalin Modules.' },
+                    { emoji: '', name: 'Dashboard', desc: 'High-level overview of your progress, daily checklist, and a snapshot of today\'s grind plan.' },
+                    { emoji: '', name: 'Schedule', desc: 'The heart of the app. Configure your BP level and Canto — it calculates exactly how many Mirror Dungeons you need to reach your Wishlist goals.' },
+                    { emoji: '', name: 'Inventory', desc: 'Track your Enkephalin (with live regen timer), Shards, Crates, and Enkephalin Modules.' },
                     { emoji: '⭐', name: 'Wishlist', desc: 'Add Identities and E.G.O you want — they automatically feed into the Schedule calculator.' },
-                    { emoji: '📖', name: 'Databases', desc: 'Browse every Identity and E.G.O. Mark them as Acquired to keep your collection up to date.' },
+                    { emoji: '', name: 'Databases', desc: 'Browse every Identity and E.G.O. Mark them as Acquired to keep your collection up to date.' },
                   ].map(({ emoji, name, desc }) => (
                     <div key={name} className="flex gap-3 bg-black/50 p-3 border border-[#333] rounded-lg">
                       <div className="text-2xl w-8 flex-shrink-0 text-center">{emoji}</div>

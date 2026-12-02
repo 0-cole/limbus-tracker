@@ -127,7 +127,7 @@ export default function SchedulePage() {
         {activeBanner && (
           <div className="sm:text-right">
             <div className="text-xs text-gray-400 font-bold uppercase tracking-wider mb-2 flex items-center sm:justify-end gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span className="w-2 h-2 rounded-full bg-emerald-400"></span>
               Active Banner Detected
             </div>
             <div className="relative group rounded overflow-hidden border border-[#c9a84c] shadow-[0_0_12px_rgba(201,168,76,0.25)] bg-black/60 inline-block" title={activeBanner.title || activeBanner.text}>
@@ -215,7 +215,7 @@ export default function SchedulePage() {
                   </div>
                 </div>
                 <div className="pt-2 border-t border-[#333]/60 flex flex-wrap items-center justify-between text-[10px] text-gray-400 gap-2">
-                  <span>🌐 Local: <strong className="text-gray-200">{formatLocalDateTime(seasonEndDate)}</strong></span>
+                  <span>Local: <strong className="text-gray-200">{formatLocalDateTime(seasonEndDate)}</strong></span>
                   <span>🇰🇷 KST Maintenance: <strong className="text-amber-400/90">{formatKstDateTime(seasonEndDate)}</strong></span>
                 </div>
               </div>
@@ -293,7 +293,7 @@ export default function SchedulePage() {
               <label className="flex justify-between items-center bg-black/50 p-3 rounded cursor-pointer group hover:border-[#c9a84c]/50 transition-colors border border-transparent">
                 <div>
                   <span className="text-white font-bold text-sm group-hover:text-[#c9a84c] transition-colors flex items-center gap-1.5">
-                    🚀 ASAP Mode (Rely on MDs over Dailies)
+                    ASAP Mode (Rely on MDs over Dailies)
                   </span>
                   <span className="text-[10px] text-gray-400 block mt-0.5">
                     Grind MDs to craft goals directly without waiting on future daily logins. Reaches targets days earlier.
@@ -318,7 +318,7 @@ export default function SchedulePage() {
                 <Target size={20} className="text-[#c9a84c]" /> Calculation Summary
               </h2>
               <span className="text-xs font-mono font-bold px-2.5 py-1 rounded bg-[#c9a84c]/10 text-[#c9a84c] border border-[#c9a84c]/30">
-                {bpState.isPremium ? '★ Premium Pass' : 'Standard Pass'}
+                {bpState.isPremium ? 'Premium Pass' : 'Standard Pass'}
               </span>
             </div>
 
@@ -362,7 +362,7 @@ export default function SchedulePage() {
           <div className="pt-4 border-t border-[#333] text-center bg-black/30 -mx-6 -mb-6 p-4">
             {bpState.asapMode ? (
               <p className="text-amber-400 text-xs sm:text-sm font-medium">
-                🚀 <strong>ASAP Mode Active:</strong> Grinding purely via Mirror Dungeons (<strong className="text-white">{calcResult.rawMdsNeeded} MDs</strong>) to hit your shard goals directly without waiting on future daily logins!
+                <strong>ASAP Mode Active:</strong> Grinding purely via Mirror Dungeons (<strong className="text-white">{calcResult.rawMdsNeeded} MDs</strong>) to hit your shard goals directly without waiting on future daily logins!
               </p>
             ) : (
               <p className="text-gray-400 text-xs sm:text-sm">
@@ -380,7 +380,7 @@ export default function SchedulePage() {
       </div>
 
       {/* Burnout Meter & Pacing Selector */}
-      <div className={`border-2 rounded-xl p-6 md:p-8 mb-8 shadow-lg bg-black/40 backdrop-blur transition-all ${
+      <div className={`border-2 rounded-xl p-6 md:p-8 mb-8 shadow-lg bg-black/40 transition-all ${
         effectivePace > 4.5 ? 'border-red-600 bg-red-950/30 shadow-[0_0_30px_rgba(220,38,38,0.3)]' :
         effectivePace > 3.0 ? 'border-red-900/60 bg-red-950/20' :
         effectivePace > 1.5 ? 'border-amber-900/50 bg-amber-950/10' : 'border-[#333]'
@@ -405,7 +405,7 @@ export default function SchedulePage() {
             <p className={`text-xs mt-1.5 font-medium ${burnoutColor}`}>{burnoutDescription}</p>
             {bpState.asapMode && (
               <div className="mt-2.5 inline-flex items-center gap-2 px-2.5 py-1 rounded bg-amber-950/40 border border-amber-500/40 text-amber-300 text-xs font-semibold">
-                <span>🚀</span>
+                <span></span>
                 <span>ASAP Mode Active: Mirror Dungeons scheduled directly to finish goals without waiting on future daily logins!</span>
               </div>
             )}
@@ -422,7 +422,7 @@ export default function SchedulePage() {
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                ☕ Relaxed Pace
+                Relaxed Pace
               </button>
               <button
                 onClick={() => updateBpState({ paceMode: 'rush' })}
@@ -432,7 +432,7 @@ export default function SchedulePage() {
                     : 'text-gray-400 hover:text-white'
                 }`}
               >
-                ⚡ Rush Pace
+                Rush Pace
               </button>
             </div>
 
@@ -446,7 +446,7 @@ export default function SchedulePage() {
                   : 'bg-[#111] text-gray-400 border-[#333] hover:text-white hover:border-[#555]'
               }`}
             >
-              <span>🚀 ASAP Mode</span>
+              <span>ASAP Mode</span>
               <span className={`text-[10px] px-1.5 py-0.5 rounded font-black font-mono ${
                 bpState.asapMode ? 'bg-black text-amber-400' : 'bg-[#222] text-gray-400'
               }`}>
@@ -500,7 +500,7 @@ export default function SchedulePage() {
                         : 'bg-[#1a1a1a] text-gray-400 hover:text-white hover:bg-[#2a2a2a] border border-[#333]'
                     }`}
                   >
-                    {num >= 5 ? `${num} 🔥` : num}
+                    {num >= 5 ? `${num} ` : num}
                   </button>
                 ))}
               </div>
@@ -600,9 +600,9 @@ export default function SchedulePage() {
                             : 'text-gray-500'
                       }`}>
                         {target.shardStatus && !target.shardStatus.shardable
-                          ? (isAlreadyCraftable ? `⚠️ Shards Ready (${target.shardStatus.badge})` : willCraftInRoadmap ? `${target.completedDate || `Day ${target.completedDay}`} (${target.shardStatus.badge})` : `In Progress (${target.shardStatus.badge})`)
+                          ? (isAlreadyCraftable ? `Shards Ready (${target.shardStatus.badge})` : willCraftInRoadmap ? `${target.completedDate || `Day ${target.completedDay}`} (${target.shardStatus.badge})` : `In Progress (${target.shardStatus.badge})`)
                           : (isAlreadyCraftable 
-                            ? '✅ Ready to Craft Now' 
+                            ? 'Ready to Craft Now' 
                             : willCraftInRoadmap 
                               ? `${target.completedDate || `Day ${target.completedDay}`}` 
                               : `In Progress (+${target.cost - currentOwned} needed)`)}
@@ -651,7 +651,7 @@ export default function SchedulePage() {
           }`}>
             <div className="flex items-center justify-between mb-1">
               <span className="font-bold text-cyan-300 flex items-center gap-1.5">
-                <span>☀️</span> Phase 1: 12:00 AM – {cycleInfo.resetLocalTime} (Pre-Reset)
+                <span></span> Phase 1: 12:00 AM – {cycleInfo.resetLocalTime} (Pre-Reset)
               </span>
               {cycleInfo.isPreResetWindow && (
                 <span className="text-[9px] bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
@@ -672,7 +672,7 @@ export default function SchedulePage() {
           }`}>
             <div className="flex items-center justify-between mb-1">
               <span className="font-bold text-indigo-300 flex items-center gap-1.5">
-                <span>🌙</span> Phase 2: {cycleInfo.startLocalTime} – 11:59 PM (Post-Reset)
+                <span></span> Phase 2: {cycleInfo.startLocalTime} – 11:59 PM (Post-Reset)
               </span>
               {!cycleInfo.isPreResetWindow && (
                 <span className="text-[9px] bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
@@ -766,12 +766,12 @@ export default function SchedulePage() {
                                )}
                                {row.isWeeklyReset && (
                                  <span className="text-[9px] uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 font-bold px-1.5 py-0.5 rounded">
-                                   🔄 Weekly Reset
+                                   Weekly Reset
                                  </span>
                                )}
                                {row.isSeasonEndDay && (
                                  <span className="text-[9px] uppercase tracking-wider bg-red-600 text-white font-black px-1.5 py-0.5 rounded shadow-[0_0_10px_rgba(239,68,68,0.7)]">
-                                   🏁 Season Finale ({row.seasonEndLocalTime || 'Cutoff'})
+                                   Season Finale ({row.seasonEndLocalTime || 'Cutoff'})
                                  </span>
                                )}
                                {isGoal && !hasMilestone && (
@@ -812,7 +812,7 @@ export default function SchedulePage() {
                                  </span>
                                  {todayRuns.map((r, i) => (
                                    <span key={i} className="text-[10px] text-emerald-400/90 flex items-center gap-1 font-medium break-words">
-                                     ✓ {formatRunType(r.label || r.type)} (+{r.exp} EXP)
+                                     {formatRunType(r.label || r.type)} (+{r.exp} EXP)
                                    </span>
                                  ))}
                                </div>
@@ -823,7 +823,7 @@ export default function SchedulePage() {
                                  </span>
                                  {todayRuns.map((r, i) => (
                                    <span key={i} className="text-[10px] text-emerald-400/90 flex items-center gap-1 font-medium break-words">
-                                     ✓ {formatRunType(r.label || r.type)} (+{r.exp} EXP)
+                                     {formatRunType(r.label || r.type)} (+{r.exp} EXP)
                                    </span>
                                  ))}
                                  <div className="text-[10px] text-amber-400/90 font-bold mt-0.5">Remaining:</div>
@@ -890,7 +890,7 @@ export default function SchedulePage() {
                                  )}
                                  {!weekliesDone && canClaimWeeklies && (
                                    <div className="text-xs text-amber-400 font-bold break-words">
-                                     🎁 +20 EXP from Weeklies -- [Claimable]
+                                     +20 EXP from Weeklies -- [Claimable]
                                    </div>
                                  )}
                                </>
@@ -922,9 +922,9 @@ export default function SchedulePage() {
                                    <Check size={12} className="shrink-0" /> {todayRuns.reduce((acc, r) => acc + r.modules, 0) + (dailiesDone ? 5 : 0)} <span className="text-[10px] text-emerald-300/80 font-normal">mod spent</span>
                                  </span>
                                  <div className="flex flex-col gap-0.5 text-[10px] text-gray-400">
-                                   {dailiesDone && <span>✓ 5 Dailies</span>}
+                                   {dailiesDone && <span>5 Dailies</span>}
                                    {todayRuns.map((r, i) => (
-                                     <span key={i} className="break-words">✓ {r.modules} mod ({formatRunType(r.label || r.type)})</span>
+                                     <span key={i} className="break-words">{r.modules} mod ({formatRunType(r.label || r.type)})</span>
                                    ))}
                                  </div>
                                </div>
@@ -962,7 +962,7 @@ export default function SchedulePage() {
                                        ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black border border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.5)]' 
                                        : 'bg-[#c9a84c] text-black'
                                    } font-black text-[10px] px-2 py-1 rounded shadow flex items-center gap-1.5 break-words`} title={m.name}>
-                                     <span className="shrink-0">{m.isInventoryCraft ? '✨' : (m.shardStatus && !m.shardStatus.shardable ? '⏳' : '🏆')}</span>
+                                     <span className="shrink-0">{m.isInventoryCraft ? '' : (m.shardStatus && !m.shardStatus.shardable ? '⏳' : '')}</span>
                                      <span className="break-words">
                                        {m.priority && (
                                          <span className="bg-black/40 text-black px-1 py-0.5 rounded font-mono mr-1 text-[9px] font-bold">
@@ -993,7 +993,7 @@ export default function SchedulePage() {
                                    </div>
                                  )}
                                  <span className="text-[11px] text-[#c9a84c] font-bold flex items-center gap-1 break-words">
-                                   <span className="shrink-0">🎯</span>
+                                   <span className="shrink-0"></span>
                                    {row.activeFarmingTarget.priority && (
                                      <span className="bg-black/60 text-[#c9a84c] border border-[#c9a84c]/40 text-[9px] px-1 py-0.2 rounded font-mono font-bold">
                                        #{row.activeFarmingTarget.priority}
@@ -1007,7 +1007,7 @@ export default function SchedulePage() {
                                  </span>
                                  {row.isSeasonEndDay && (
                                    <span className="text-[10px] text-red-300 font-bold bg-red-950/80 border border-red-500/60 px-1.5 py-0.5 rounded w-fit mt-1 shadow-sm">
-                                     ⚠️ Incomplete by Season End (Shortfall: {row.activeFarmingTarget.targetCost - row.activeFarmingTarget.currentShards} Shards)
+                                     Incomplete by Season End (Shortfall: {row.activeFarmingTarget.targetCost - row.activeFarmingTarget.currentShards} Shards)
                                    </span>
                                  )}
                                </div>

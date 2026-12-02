@@ -576,7 +576,7 @@ export default function DeckBuilderPage() {
                         }}
                       />
                       <div className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-amber-400">
-                        {'★'.repeat(assignedIdentity.rarity || 1)}
+                        {''.repeat(assignedIdentity.rarity || 1)}
                       </div>
                     </div>
 
@@ -592,7 +592,7 @@ export default function DeckBuilderPage() {
                       <div className="flex items-center gap-1 mt-1">
                         {skills.slice(0, 3).map((s, sIdx) => {
                           const sinCol = SIN_COLORS[s.affinity] || '#888';
-                          const atkIcon = s.type === 'Slash' ? '🗡️' : s.type === 'Pierce' ? '🏹' : '🔨';
+                          const atkIcon = s.type === 'Slash' ? '' : s.type === 'Pierce' ? '' : '';
                           return (
                             <span 
                               key={sIdx} 
@@ -844,9 +844,9 @@ export default function DeckBuilderPage() {
                     {/* Attack Types Balance */}
                     <div className="grid grid-cols-3 gap-2 pb-2 border-b border-border/60">
                       {[
-                        { label: 'Slash', count: synergyData.attackCounts.Slash, icon: '🗡️', col: 'text-red-400' },
-                        { label: 'Pierce', count: synergyData.attackCounts.Pierce, icon: '🏹', col: 'text-amber-400' },
-                        { label: 'Blunt', count: synergyData.attackCounts.Blunt, icon: '🔨', col: 'text-blue-400' }
+                        { label: 'Slash', count: synergyData.attackCounts.Slash, icon: '', col: 'text-red-400' },
+                        { label: 'Pierce', count: synergyData.attackCounts.Pierce, icon: '', col: 'text-amber-400' },
+                        { label: 'Blunt', count: synergyData.attackCounts.Blunt, icon: '', col: 'text-blue-400' }
                       ].map(atk => (
                         <div key={atk.label} className="text-center p-2 rounded-lg bg-muted/30 border border-border/50">
                           <div className="text-sm">{atk.icon}</div>
@@ -963,7 +963,7 @@ export default function DeckBuilderPage() {
                         <span className="font-mono font-bold">{count}</span>
                         {isHighRes && (
                           <span className="text-[8px] font-bold uppercase bg-amber-500/30 text-amber-300 px-1 rounded">
-                            ⚡ A-Res
+                            A-Res
                           </span>
                         )}
                       </div>
@@ -980,7 +980,7 @@ export default function DeckBuilderPage() {
       {/* Identity Picker Modal with Full Affiliation & Rarity Filters */}
       <AnimatePresence>
         {selectorSinner && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80">
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -1146,7 +1146,7 @@ export default function DeckBuilderPage() {
                               }}
                             />
                             <div className="absolute top-0.5 left-0.5 px-1 rounded bg-black/80 text-[8px] font-bold text-amber-400">
-                              {'★'.repeat(id.rarity || 1)}
+                              {''.repeat(id.rarity || 1)}
                             </div>
                           </div>
 
@@ -1189,7 +1189,7 @@ export default function DeckBuilderPage() {
                         <div className="flex items-center gap-1.5 bg-muted/30 px-2 py-1 rounded-lg border border-border/40">
                           {skills.map((s, sIdx) => {
                             const sinCol = SIN_COLORS[s.affinity] || '#888';
-                            const atkIcon = s.type === 'Slash' ? '🗡️' : s.type === 'Pierce' ? '🏹' : '🔨';
+                            const atkIcon = s.type === 'Slash' ? '' : s.type === 'Pierce' ? '' : '';
                             return (
                               <div key={sIdx} className="flex items-center gap-1 text-[10px] text-muted-foreground mr-2 font-mono">
                                 <span className="w-2 h-2 rounded-full inline-block" style={{ backgroundColor: sinCol }} />

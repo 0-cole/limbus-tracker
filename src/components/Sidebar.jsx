@@ -109,7 +109,7 @@ export default function Sidebar() {
     } else if (next === 17) {
       setEasterEgg({
         icon: '🥪',
-        title: 'The Black Silence — Roland',
+        title: 'The Black Silence : Roland',
         msg: '"That\'s that, and this is this. ...Say clockhead, all that frantic clicking is making me hungry. Know any good sandwich spots in this District?"',
         bg: 'from-slate-900 via-slate-700 to-slate-900',
         border: 'border-slate-400',
@@ -121,7 +121,7 @@ export default function Sidebar() {
     } else if (next >= 21) {
       setEasterEgg({
         icon: '📖',
-        title: 'Head Librarian — Angela',
+        title: 'Head Librarian : Angela',
         msg: '"Welcome to the Library of Ruina, Manager Dante. May you find your book in this place. Please do not disturb the patrons."',
         bg: 'from-teal-950 via-cyan-800 to-teal-950',
         border: 'border-cyan-400',

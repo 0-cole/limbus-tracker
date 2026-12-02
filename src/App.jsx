@@ -146,14 +146,14 @@ class ErrorBoundary extends React.Component {
 }
 
 const pageVariants = {
-  initial: { opacity: 0, y: 15, scale: 0.99 },
-  animate: { opacity: 1, y: 0, scale: 1 },
-  exit: { opacity: 0, y: -10, scale: 0.99 },
+  initial: { opacity: 0 },
+  animate: { opacity: 1 },
+  exit: { opacity: 0 },
 };
 
 const pageTransition = {
-  duration: 0.3,
-  ease: [0.34, 1.56, 0.64, 1],
+  duration: 0.16,
+  ease: 'easeOut',
 };
 
 export default function App() {
@@ -189,10 +189,11 @@ export default function App() {
     initStore();
   }, [initStore]);
 
+  const activeMode = appSettings?.activeTheme === 'light' ? 'light' : 'dark';
+
   useEffect(() => {
-    const theme = appSettings?.activeTheme || 'gold';
-    document.documentElement.setAttribute('data-theme', theme);
-  }, [appSettings?.activeTheme]);
+    document.documentElement.setAttribute('data-theme', activeMode);
+  }, [activeMode]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -227,7 +228,7 @@ export default function App() {
       <SyncConflictModal />
       {showTrumpetAlert && <SecondTrumpetModal onClose={() => setShowTrumpetAlert(false)} />}
       <div 
-        data-theme={appSettings?.activeTheme || 'gold'}
+        data-theme={activeMode}
         data-compact={Boolean(appSettings?.compactMode)}
         className={`flex h-screen bg-limbus-bg text-limbus-text overflow-hidden ${appSettings?.compactMode ? 'compact-density' : ''}`}
       >
@@ -264,9 +265,6 @@ export default function App() {
           </main>
         </div>
       </div>
-      {appSettings?.crtScanlines && (
-        <div className="fixed inset-0 crt-overlay pointer-events-none z-[9999]" />
-      )}
     </>
   );
 }

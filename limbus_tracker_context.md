@@ -9,11 +9,27 @@
   - Dedicated **Walpth Charge Grinder Tribute Hub** (`/mirror-grinder`): A hilarious, over-the-top, late-night BTV infomercial celebrating Walpth's [Charge-Grinder](https://github.com/Walpth/Charge-Grinder/) repository.
   - **Spamton / Tenna Style TV Broadcast**: Unskippable retro CRT variety show presentation locking onto the screen, featuring Toby Fox's *Tenna Introduction* theme, 8 sliced equal-proportion animated GIFs from the official Tenna sprite sheet (`tenna_anim1.gif` through `tenna_anim8.gif`), dancing animations, and 10 extended, comfortably-paced comedy scenes.
 - **Repository**: [0-cole/limbus-tracker](https://github.com/0-cole/limbus-tracker)
-- **Current Deployed Release**: `v1.0.108`
+- **Current Deployed Release**: `v1.0.109` (Tauri v2 Rust + Brutalist UI + Dec 2026 Roster Sync)
 
 ---
 
-## 2. Recent Updates (v1.0.108 & v1.0.107)
+## 2. Recent Updates (v1.0.109, v1.0.108 & v1.0.107)
+
+### 2.0 Tauri v2 Rust Port, Brutalist Redesign & Dec 2026 Roster Sync (v1.0.109)
+- **Native Rust / Tauri v2 Packaging (`src-tauri/`)**:
+  - Migrated desktop shell to **Tauri v2** (`rustc 1.99.1`, VS 2026 MSVC 14.52 + Windows 11 SDK), slashing installer size from ~111 MB (Electron) down to **29.23 MiB** NSIS setup (`Limbus Tracker_1.0.109_x64-setup.exe`).
+  - Added native Rust commands in `src-tauri/src/lib.rs` (`load_data`, `save_data`, `wipe_data`, `get_data_path`, `load_dynamic_data`, `get_app_version`, `get_system_username`, `open_external_url`, `log_error`) bridged via `src/utils/tauriBridge.js` to read/write the exact `Documents/LimbusTrackerSave.json` file alongside full Supabase Cloud Sync support.
+- **Brutalist UI Overhaul & Special-Effects Strip**:
+  - Replaced all 20+ extra themes and CRT scanline overlay with stark **Dark Mode** and **Light Mode** in `src/styles/globals.css` (`0px` square borders, `2px` structural strokes, zero-blur hard offset shadows, `Cascadia Mono` / `Consolas` monospace typography, high-contrast active inversion).
+  - Preserved **curved-corner modals**, **simple opacity fades**, the **Mephistopheles border bus**, and **all Easter eggs**.
+  - Stripped `backdrop-blur`, `animate-pulse`/`animate-bounce`, and decorative UI emojis across 14 core UI pages/modals.
+  - Simplified `MirrorGrinderPage.jsx` to a clean flat advertisement for Walpth's Charge-Grinder with Tenna dancing (`tennadancing.gif`) in the top-right corner (dropping ~3.5 MB of unused audio/assets).
+- **December 2026 LimbusDeck + Client Roster Sync**:
+  - Added **5 new `[000]` Identities** + **1 new `[HE]` E.G.O** (total: **197 playable Identities**, **117 E.G.O**, **1,488 status effects**):
+    - 10th Walpurgis Night (Nov 12–26, 2026): *Wedge Office Rep Outis*, *Wedge Office Fixer Don Quixote*, *Wedge Office Fixer Sinclair*, and `[HE]` *The Sword Sharpened with Tears* (Hong Lu).
+    - Active Season 8 Extraction (Nov 26–Dec 10, 2026): *Haute Couture::Le Rouge B2F Skein Nest Gregor* & *Haute Couture::Le Noir B3F Drying Room Yi Sang*.
+  - Purged story-only NPC dummy entry `A Moonlit Farewell to Home Meursault` (`gameId: 40501`, `isDummy: true`).
+  - Retired outdated Walpurgis Approaching alerts and updated the Dashboard banner to the live Nov 26–Dec 10 Extraction.
 
 ### 2.1 Canto 10 Identities (v1.0.108)
 - **Haute Couture Arc**:

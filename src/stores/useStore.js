@@ -346,17 +346,17 @@ export const useStore = create((set, get) => ({
         }
 
         const DEFAULT_S8_BANNER = {
-          text: "Haute Couture::Le Rouge King of Needleworks Heathcliff & Haute Couture::Le Noir 3F Public Address Room Hong Lu",
-          title: "Target Extraction: Haute Couture King of Needleworks Heathcliff & 3F Public Address Room Hong Lu",
-          imageUrl: "https://limbuscompany.wiki.gg/images/Target_Extraction_-_Haute_Couture_Le_Rouge_King_of_Needleworks_Heathcliff.png",
-          dateRange: "2026.10.29 12:00 - 2026.11.12 10:00",
-          rawString: "2026.10.29 12:00 - 2026.11.12 10:00 Haute Couture King of Needleworks Heathcliff Public Address Room Hong Lu",
-          walpurgisApproaching: true,
-          walpurgisNotice: "WALPURGISNACHT IS APPROACHING — The 7th Walpurgis Night limited crossover extraction opens soon! Prepare your Lunacy & Egoshards."
+          text: "Haute Couture::Le Rouge B2F Skein Nest Gregor & Haute Couture::Le Noir B3F Drying Room Yi Sang",
+          title: "Target Extraction: Haute Couture B2F Skein Nest Gregor & B3F Drying Room Yi Sang",
+          imageUrl: "https://limbuscompany.wiki.gg/images/Target_Extraction_-_Haute_Couture_Le_Rouge_B2F_Skein_Nest_Gregor.png",
+          dateRange: "2026.11.26 12:00 - 2026.12.10 10:00",
+          rawString: "2026.11.26 12:00 - 2026.12.10 10:00 Haute Couture B2F Skein Nest Gregor B3F Drying Room Yi Sang The Overseer",
+          walpurgisApproaching: false,
+          walpurgisNotice: ""
         };
 
         let resolvedBanner = dynamicData.activeBanner;
-        if (!resolvedBanner || !resolvedBanner.text || resolvedBanner.text.includes('Season 7') || resolvedBanner.text.includes('Kumo no ito') || resolvedBanner.text === 'Season 8: PUNCTUM' || (resolvedBanner.text.includes('Ishmael') && resolvedBanner.text.includes('Ryōshū')) || (resolvedBanner.text.includes('Don Quixote') && resolvedBanner.text.includes('Rodion'))) {
+        if (!resolvedBanner || !resolvedBanner.text || resolvedBanner.text.includes('Season 7') || resolvedBanner.text.includes('Kumo no ito') || resolvedBanner.text === 'Season 8: PUNCTUM' || (resolvedBanner.text.includes('Ishmael') && resolvedBanner.text.includes('Ryōshū')) || (resolvedBanner.text.includes('Don Quixote') && resolvedBanner.text.includes('Rodion')) || resolvedBanner.text.includes('King of Needleworks')) {
           resolvedBanner = DEFAULT_S8_BANNER;
         }
 
@@ -391,17 +391,17 @@ export const useStore = create((set, get) => ({
         });
       } else {
         const DEFAULT_S8_BANNER = {
-          text: "Haute Couture::Le Rouge King of Needleworks Heathcliff & Haute Couture::Le Noir 3F Public Address Room Hong Lu",
-          title: "Target Extraction: Haute Couture King of Needleworks Heathcliff & 3F Public Address Room Hong Lu",
-          imageUrl: "https://limbuscompany.wiki.gg/images/Target_Extraction_-_Haute_Couture_Le_Rouge_King_of_Needleworks_Heathcliff.png",
-          dateRange: "2026.10.29 12:00 - 2026.11.12 10:00",
-          rawString: "2026.10.29 12:00 - 2026.11.12 10:00 Haute Couture King of Needleworks Heathcliff Public Address Room Hong Lu",
-          walpurgisApproaching: true,
-          walpurgisNotice: "WALPURGISNACHT IS APPROACHING — The 7th Walpurgis Night limited crossover extraction opens soon! Prepare your Lunacy & Egoshards."
+          text: "Haute Couture::Le Rouge B2F Skein Nest Gregor & Haute Couture::Le Noir B3F Drying Room Yi Sang",
+          title: "Target Extraction: Haute Couture B2F Skein Nest Gregor & B3F Drying Room Yi Sang",
+          imageUrl: "https://limbuscompany.wiki.gg/images/Target_Extraction_-_Haute_Couture_Le_Rouge_B2F_Skein_Nest_Gregor.png",
+          dateRange: "2026.11.26 12:00 - 2026.12.10 10:00",
+          rawString: "2026.11.26 12:00 - 2026.12.10 10:00 Haute Couture B2F Skein Nest Gregor B3F Drying Room Yi Sang The Overseer",
+          walpurgisApproaching: false,
+          walpurgisNotice: ""
         };
 
         let resolvedBanner = dynamicData.activeBanner;
-        if (!resolvedBanner || !resolvedBanner.text || resolvedBanner.text.includes('Season 7') || resolvedBanner.text.includes('Kumo no ito') || resolvedBanner.text === 'Season 8: PUNCTUM' || (resolvedBanner.text.includes('Ishmael') && resolvedBanner.text.includes('Ryōshū')) || (resolvedBanner.text.includes('Don Quixote') && resolvedBanner.text.includes('Rodion'))) {
+        if (!resolvedBanner || !resolvedBanner.text || resolvedBanner.text.includes('Season 7') || resolvedBanner.text.includes('Kumo no ito') || resolvedBanner.text === 'Season 8: PUNCTUM' || (resolvedBanner.text.includes('Ishmael') && resolvedBanner.text.includes('Ryōshū')) || (resolvedBanner.text.includes('Don Quixote') && resolvedBanner.text.includes('Rodion')) || resolvedBanner.text.includes('King of Needleworks')) {
           resolvedBanner = DEFAULT_S8_BANNER;
         }
 

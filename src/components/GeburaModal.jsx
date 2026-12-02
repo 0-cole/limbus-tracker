@@ -129,7 +129,7 @@ export default function GeburaModal({ onClose }) {
               <Swords size={12} className="text-red-400" /> Legend of the City • The Red Mist
             </div>
             <h2 className="text-xl font-black text-white drop-shadow-[0_0_10px_rgba(239,68,68,0.6)] leading-tight mb-0.5">
-              Kali — Gebura
+              Kali : Gebura
             </h2>
             <p className="text-xs text-red-400/80 mb-2">Patron of the Floor of Language / The First E.G.O Manifestor</p>
             <div className="text-xs italic text-red-200/90 font-serif bg-red-950/40 border border-red-800/40 rounded p-2 leading-relaxed">
@@ -228,7 +228,7 @@ export default function GeburaModal({ onClose }) {
 
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
                 <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-                  📋 Records Keeper Kenneth — Emergency File Note
+                  📋 Records Keeper Kenneth : Emergency File Note
                 </span>
                 <p className="text-gray-300 italic font-mono leading-relaxed">
                   "HOW DID THE RED MIST END UP IN OUR PERSONNEL REGISTRY?! Dante, she is not a Sinner on our payroll! Vergilius almost put his fist through my cubicle wall when he saw this record pop up. If she decides to swing that giant red cleaver inside Mephistopheles, the bus will be cut cleanly in half!"

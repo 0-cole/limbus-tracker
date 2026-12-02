@@ -50,7 +50,7 @@ export default function CarmenModal({ onClose }) {
               <Sparkles size={12} /> The Voice • Source of Distortion
             </div>
             <h2 className="text-xl font-black text-amber-100 drop-shadow-[0_0_10px_rgba(251,191,36,0.6)] leading-tight mb-0.5">
-              Carmen — The Light
+              Carmen : The Light
             </h2>
             <p className="text-xs text-amber-400/80 mb-2">Architect of the Seed of Light / The Voice Resonating in the Mind</p>
             <div className="text-xs italic text-amber-100/90 font-serif bg-amber-950/40 border border-amber-800/40 rounded p-2 leading-relaxed">
@@ -97,7 +97,7 @@ export default function CarmenModal({ onClose }) {
 
           <div className="p-3.5 rounded-xl bg-red-950/20 border border-red-800/40">
             <span className="text-[10px] font-black uppercase tracking-wider text-red-400 block mb-1">
-              ⚠️ Records Keeper Kenneth — Immediate Safety Warning
+              ⚠️ Records Keeper Kenneth : Immediate Safety Warning
             </span>
             <p className="text-gray-200 italic font-mono leading-relaxed">
               "DANTE! WHO AUTHORIZED CONNECTING THE AUDIO RECEIVER TO THE LIGHT?! If you listen to her whispers for more than twenty seconds, your clock will sprout butterfly wings and turn the entire bus into a giant cocoon! SHUT THIS FILE DOWN RIGHT NOW!"

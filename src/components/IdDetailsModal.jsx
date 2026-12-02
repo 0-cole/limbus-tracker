@@ -197,7 +197,7 @@ function QuickClashDrawer({ initialSkill, identityName, allIdentities, onClose }
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4"
       onClick={onClose}
     >
       <div
@@ -215,7 +215,7 @@ function QuickClashDrawer({ initialSkill, identityName, allIdentities, onClose }
             onClick={onClose}
             className="btn-inline rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-gray-300 hover:text-white cursor-pointer"
           >
-            ✕ Close
+            Close
           </button>
         </div>
 
@@ -447,7 +447,7 @@ export default function IdDetailsModal({ idData, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-3 md:p-5 backdrop-blur-md"
+      className="fixed inset-0 bg-black/90 flex items-center justify-center z-50 p-3 md:p-5"
       onClick={onClose}
     >
       <motion.div
@@ -463,7 +463,7 @@ export default function IdDetailsModal({ idData, onClose }) {
         />
 
         {/* Sticky Top Header & Section Jump Bar */}
-        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-[#333] bg-[#0d0d12]/95 backdrop-blur-md">
+        <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-5 py-3 border-b border-[#333] bg-[#0d0d12]/95">
           {/* Breadcrumb */}
           <div className="flex items-center gap-1.5 text-xs text-gray-400 min-w-0">
             <span className="font-bold text-gray-300">Identities</span>
@@ -506,7 +506,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                 }`}
                 title="Toggle English / Korean Skill & Passive Text"
               >
-                {showKo ? '🇰🇷 한국어' : '🌐 EN / KO'}
+                {showKo ? '🇰🇷 한국어' : 'EN / KO'}
               </button>
             )}
             <button
@@ -548,7 +548,7 @@ export default function IdDetailsModal({ idData, onClose }) {
 
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
                     <span className="text-yellow-400 text-sm font-black drop-shadow-md">
-                      {'★'.repeat(rarity)}
+                      {''.repeat(rarity)}
                     </span>
                     <span className="rounded-md bg-black/75 border border-white/15 px-2 py-0.5 text-[10px] font-bold text-gray-200">
                       {hasUptiedArt ? 'Uptie III/IV Art' : 'Base Art'}
@@ -606,7 +606,7 @@ export default function IdDetailsModal({ idData, onClose }) {
 
                   <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
                     <span className="text-yellow-400 font-black text-sm">
-                      {'★'.repeat(rarity)}
+                      {''.repeat(rarity)}
                     </span>
                     <span className="font-bold text-white" style={{ color: sinnerMeta.color }}>
                       {sinnerMeta.name}
@@ -898,7 +898,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                       )}
                       {(currentId.keywords || []).length >= 2 && (
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c9a84c]/50 bg-[#c9a84c]/15 px-3 py-1 text-xs font-bold text-[#c9a84c]">
-                          ✦ {currentId.keywords.slice(0, 2).join(' · ')} Hybrid
+                          {currentId.keywords.slice(0, 2).join(' · ')} Hybrid
                         </span>
                       )}
                     </div>
@@ -967,7 +967,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                         <strong className="font-mono text-white">
                           {poolImpact.sinnerStats.owned}/{poolImpact.sinnerStats.total}{' '}
                           <span className="text-[#c9a84c]">
-                            (★★★ {poolImpact.sinnerStats.threeStarOwned}/{poolImpact.sinnerStats.threeStarTotal})
+                            ({poolImpact.sinnerStats.threeStarOwned}/{poolImpact.sinnerStats.threeStarTotal})
                           </span>
                         </strong>
                       </div>
@@ -1177,7 +1177,7 @@ export default function IdDetailsModal({ idData, onClose }) {
               <section id="modal-sec-tactics" className="scroll-mt-20 space-y-4">
                 <div className="flex items-center justify-between border-b border-[#333] pb-2">
                   <h2 className="text-lg font-black uppercase tracking-wider text-[#c9a84c]">
-                    ⚔️ Tactical Playbook & Turn Rotation
+                    Tactical Playbook & Turn Rotation
                   </h2>
                   <span className="text-xs text-gray-400 font-mono">
                     Role: <strong className="text-white">{tactics.role}</strong>
@@ -1186,7 +1186,7 @@ export default function IdDetailsModal({ idData, onClose }) {
 
                 {tactics.hazardAlert && (
                   <div className="p-4 rounded-xl border border-red-500/60 bg-red-950/30 flex items-start gap-3">
-                    <span className="text-xl shrink-0">⚠️</span>
+                    <span className="text-xl shrink-0"></span>
                     <div>
                       <span className="text-xs font-black uppercase tracking-wider text-red-400 block">
                         Critical Combat Warning ({tactics.hazardAlert.badge})
@@ -1256,7 +1256,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                                   {partner.nameEn || partner.name}
                                 </span>
                                 {partnerOwned && (
-                                  <span className="text-[10px] font-bold text-emerald-400 shrink-0">✓ Owned</span>
+                                  <span className="text-[10px] font-bold text-emerald-400 shrink-0">Owned</span>
                                 )}
                               </div>
                               <div className="mt-1.5 flex items-center gap-2">
@@ -1306,7 +1306,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                                 }`}
                               >
                                 {status === 'complete'
-                                  ? `✓ Ready (${owned}/${total})`
+                                  ? `Ready (${owned}/${total})`
                                   : status === 'near'
                                   ? `1 Short (${owned}/${total})`
                                   : `${owned}/${total} Owned`}
@@ -1394,7 +1394,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/50" />
                         <div className="absolute top-2 left-2 right-2 flex justify-between items-center">
                           <span className="text-yellow-400 text-xs font-black">
-                            {'★'.repeat(other.rarity || 1)}
+                            {''.repeat(other.rarity || 1)}
                           </span>
                           {oOwned && (
                             <span className="rounded bg-[#c9a84c] px-1.5 py-0.5 text-[9px] font-black text-black">
@@ -1450,7 +1450,7 @@ export default function IdDetailsModal({ idData, onClose }) {
                     onClick={() => setLightboxIndex(null)}
                     className="btn-inline px-3 py-1.5 rounded-lg bg-red-500/80 hover:bg-red-500 text-xs font-bold text-white cursor-pointer"
                   >
-                    ✕ Close
+                    Close
                   </button>
                 </div>
               </div>

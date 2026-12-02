@@ -39171,5 +39171,130 @@
       "Charge"
     ],
     "statuses": []
+  },
+  {
+    "name": "The Sword Sharpened with Tears Hong Lu",
+    "nameEn": "The Sword Sharpened with Tears Hong Lu",
+    "nameKo": "눈물로 벼려낸 검 홍루",
+    "nameJa": "涙で研ぎ澄まされた剣 ホンル",
+    "sinner": "Hong Lu",
+    "sinnerId": 6,
+    "ldId": 117,
+    "slug": "the-sword-sharpened-with-tears-hong-lu",
+    "grade": "HE",
+    "season": null,
+    "ldSeason": 10,
+    "isStandard": false,
+    "isWalpurgis": true,
+    "releaseDate": "2026-11-12",
+    "affinity": "Pride",
+    "sin": "pride",
+    "attackType": "pierce",
+    "sanityCost": 25,
+    "sanity": 25,
+    "cost": {
+      "Sloth": 2,
+      "Gloom": 2,
+      "Pride": 2
+    },
+    "costs": [
+      {
+        "sin": "sloth",
+        "amount": 2
+      },
+      {
+        "sin": "gloom",
+        "amount": 2
+      },
+      {
+        "sin": "pride",
+        "amount": 2
+      }
+    ],
+    "resistances": {
+      "wrath": "fatal",
+      "lust": "normal",
+      "sloth": "normal",
+      "gluttony": "fatal",
+      "gloom": "endured",
+      "pride": "ineffective",
+      "envy": "normal"
+    },
+    "skills": [
+      {
+        "name": "The Sword Sharpened with Tears",
+        "nameKo": "눈물로 벼려낸 검",
+        "isCorrosion": false,
+        "affinity": "Pride",
+        "sin": "pride",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 10,
+        "coinPower": 7,
+        "coins": 2,
+        "coinCount": 2,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [],
+        "effects": []
+      },
+      {
+        "name": "Corrosion: The Sword Sharpened with Tears",
+        "rawName": "The Sword Sharpened with Tears",
+        "nameKo": "눈물로 벼려낸 검",
+        "isCorrosion": true,
+        "affinity": "Pride",
+        "sin": "pride",
+        "type": "Pierce",
+        "attackType": "pierce",
+        "basePower": 17,
+        "coinPower": -3,
+        "coins": 3,
+        "coinCount": 3,
+        "coinEffects": [],
+        "coinEffectsKo": [],
+        "keywords": [],
+        "effects": []
+      }
+    ],
+    "ldSkills": [
+      {
+        "nameKo": "눈물로 벼려낸 검",
+        "nameEn": "The Sword Sharpened with Tears",
+        "sin": "pride",
+        "attackType": "pierce",
+        "basePower": 10,
+        "coinCount": 2,
+        "coinPower": 7,
+        "keywords": []
+      }
+    ],
+    "ldCorrosionSkills": [
+      {
+        "nameKo": "눈물로 벼려낸 검",
+        "nameEn": "The Sword Sharpened with Tears",
+        "sin": "pride",
+        "attackType": "pierce",
+        "basePower": 17,
+        "coinCount": 3,
+        "coinPower": -3,
+        "keywords": []
+      }
+    ],
+    "ldPassive": {
+      "name": "From the Depths of Despair",
+      "nameKo": "절망속에서"
+    },
+    "passives": [
+      {
+        "name": "From the Depths of Despair",
+        "nameKo": "절망속에서",
+        "effects": [
+          null
+        ]
+      }
+    ],
+    "keywords": [],
+    "statuses": []
   }
 ]

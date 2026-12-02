@@ -40,7 +40,7 @@ export default function Season8NoticeModal() {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+      <div className="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/85">
         <motion.div
           initial={{ opacity: 0, scale: 0.92, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -191,7 +191,7 @@ export default function Season8NoticeModal() {
 
             <div className="p-3.5 rounded-xl bg-black/60 border border-white/10 text-xs space-y-1.5">
               <span className="font-bold text-[#c9a84c] uppercase tracking-wider block">
-                ⚠️ Action Needed in Limbus Tracker:
+                Action Needed in Limbus Tracker:
               </span>
               <p className="text-gray-300">
                 To prevent accidental data loss, <strong>Limbus Tracker does NOT automatically modify your recorded shard or box counts</strong>.
@@ -203,7 +203,7 @@ export default function Season8NoticeModal() {
 
             {/* Kenneth in-universe flavor memo */}
             <div className="p-3 rounded-xl bg-[#141414] border border-white/5 text-[11px] text-gray-400 italic font-mono">
-              <span className="text-[#c9a84c] not-italic font-bold block mb-0.5">📋 Records Keeper Kenneth:</span>
+              <span className="text-[#c9a84c] not-italic font-bold block mb-0.5">Records Keeper Kenneth:</span>
               "Dante, please check your actual shard lockers before planning ten Mirror Dungeons! Half your boxes just dissolved into sewing thread—don't scream at me when your crates aren't where you left them!"
             </div>
           </div>

@@ -102,7 +102,7 @@ export default function AngelaModal({ onClose }) {
               <Sparkles size={12} className="text-cyan-300" /> Mistress of the Library • Pale Light
             </div>
             <h2 className="text-xl font-black text-cyan-100 drop-shadow-[0_0_10px_rgba(6,182,212,0.5)] leading-tight mb-0.5">
-              Head Librarian — Angela
+              Head Librarian : Angela
             </h2>
             <p className="text-xs text-cyan-400/80 mb-2">Architect of the Library / Former Lobotomy Corp AI</p>
             <div className="text-xs italic text-cyan-200/90 font-serif bg-cyan-950/40 border border-cyan-800/40 rounded p-2 leading-relaxed relative">
@@ -189,8 +189,8 @@ export default function AngelaModal({ onClose }) {
                     <div className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-1">Offered Volume:</div>
                     <div className="text-base font-black text-white mb-0.5">{currentBook.book}</div>
                     <div className="text-[11px] text-gray-400 mb-2">Author: {currentBook.author}</div>
-                    <div className="text-xs italic text-cyan-100 font-serif leading-relaxed pl-3 border-l-2 border-cyan-400">
-                      {currentBook.angelaReaction}
+                    <div className="text-xs italic text-cyan-100 font-serif leading-relaxed p-3 bg-cyan-950/40 border border-cyan-500/40 rounded">
+                      "{currentBook.angelaReaction}"
                     </div>
                   </div>
 
