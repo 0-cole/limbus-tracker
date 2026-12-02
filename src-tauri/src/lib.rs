@@ -1,6 +1,6 @@
 use std::fs;
 use std::path::PathBuf;
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 
 fn resolve_save_path(app: &AppHandle) -> Result<PathBuf, String> {
   let docs_dir = app
@@ -110,6 +110,106 @@ fn open_external_url(url: String) -> Result<bool, String> {
 }
 
 #[tauri::command]
+async fn download_update(app: AppHandle, url: String, filename: Option<String>) -> Result<bool, String> {
+  if !url.starts_with("https://") {
+    return Err("Only https update URLs are permitted".to_string());
+  }
+  let safe_name = filename
+    .unwrap_or_else(|| "LimbusTrackerSetup.exe".to_string())
+    .replace(['/', '\\', ':'], "_");
+  let tmp_path = std::env::temp_dir().join(&safe_name);
+  let tmp_str = tmp_path.to_string_lossy().to_string();
+
+  let app_for_dl = app.clone();
+  let url_for_dl = url.clone();
+  let tmp_for_dl = tmp_path.clone();
+
+  tauri::async_runtime::spawn_blocking(move || -> Result<(), String> {
+    #[cfg(target_os = "windows")]
+    use std::os::windows::process::CommandExt;
+    #[cfg(target_os = "windows")]
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+
+    let _ = fs::remove_file(&tmp_for_dl);
+    let _ = app_for_dl.emit("update-progress", 5u32);
+
+    // Query final Content-Length via HEAD so we can emit smooth progress
+    let mut head_cmd = std::process::Command::new("curl.exe");
+    head_cmd.args(["-sIL", "--ssl-no-revoke", &url_for_dl]);
+    #[cfg(target_os = "windows")]
+    head_cmd.creation_flags(CREATE_NO_WINDOW);
+    let total_bytes: u64 = head_cmd
+      .output()
+      .ok()
+      .and_then(|out| {
+        let txt = String::from_utf8_lossy(&out.stdout);
+        txt
+          .lines()
+          .filter(|l| l.to_ascii_lowercase().starts_with("content-length:"))
+          .last()
+          .and_then(|l| l.split(':').nth(1))
+          .and_then(|v| v.trim().parse::<u64>().ok())
+      })
+      .unwrap_or(30_000_000);
+
+    let mut dl_cmd = std::process::Command::new("curl.exe");
+    dl_cmd.args(["-sSLf", "--ssl-no-revoke", "-o", &tmp_str, &url_for_dl]);
+    #[cfg(target_os = "windows")]
+    dl_cmd.creation_flags(CREATE_NO_WINDOW);
+
+    let mut child = dl_cmd
+      .spawn()
+      .map_err(|e| format!("Failed to launch updater download: {e}"))?;
+
+    loop {
+      match child.try_wait() {
+        Ok(Some(status)) => {
+          if !status.success() {
+            let _ = fs::remove_file(&tmp_for_dl);
+            return Err(format!("Download failed with exit status {status}"));
+          }
+          break;
+        }
+        Ok(None) => {
+          if let Ok(meta) = fs::metadata(&tmp_for_dl) {
+            let pct = ((meta.len() as f64 / total_bytes.max(1) as f64) * 95.0).clamp(5.0, 95.0) as u32;
+            let _ = app_for_dl.emit("update-progress", pct);
+          }
+          std::thread::sleep(std::time::Duration::from_millis(180));
+        }
+        Err(e) => return Err(format!("Download wait error: {e}")),
+      }
+    }
+
+    let _ = app_for_dl.emit("update-progress", 100u32);
+    Ok(())
+  })
+  .await
+  .map_err(|e| format!("Updater task failed: {e}"))??;
+
+  // Spawn silent NSIS installer detached, then exit running Tauri app so files overwrite cleanly
+  #[cfg(target_os = "windows")]
+  {
+    use std::os::windows::process::CommandExt;
+    const DETACHED_PROCESS: u32 = 0x00000008;
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+    std::process::Command::new(&tmp_path)
+      .arg("/S")
+      .creation_flags(DETACHED_PROCESS | CREATE_NO_WINDOW)
+      .spawn()
+      .map_err(|e| format!("Failed to launch installer: {e}"))?;
+  }
+
+  let app_to_exit = app.clone();
+  std::thread::spawn(move || {
+    std::thread::sleep(std::time::Duration::from_millis(600));
+    app_to_exit.exit(0);
+  });
+
+  Ok(true)
+}
+
+#[tauri::command]
 fn log_error(app: AppHandle, msg: String) -> Result<(), String> {
   if let Ok(app_dir) = app.path().app_data_dir() {
     let _ = fs::create_dir_all(&app_dir);
@@ -138,6 +238,7 @@ pub fn run() {
       get_app_version,
       get_system_username,
       open_external_url,
+      download_update,
       log_error,
     ])
     .setup(|app| {

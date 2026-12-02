@@ -1,14 +1,17 @@
 import { invoke } from '@tauri-apps/api/core';
+import { listen } from '@tauri-apps/api/event';
 
 /**
  * Drop-in compatibility bridge so the existing React frontend (which talks to
  * window.electronAPI for Documents/LimbusTrackerSave.json persistence, links,
- * app version, and notifications) works identically inside Tauri v2.
+ * app version, auto-updates, and notifications) works identically inside Tauri v2.
  */
 export function initTauriBridge() {
   if (typeof window === 'undefined') return;
   if (window.electronAPI) return; // Already running inside Electron
   if (!window.__TAURI_INTERNALS__) return; // Plain browser fallback
+
+  let unlistenProgress = null;
 
   window.electronAPI = {
     loadData: () => invoke('load_data'),
@@ -20,6 +23,24 @@ export function initTauriBridge() {
     getAppVersion: () => invoke('get_app_version'),
     getSystemUsername: () => invoke('get_system_username'),
     openExternalUrl: (url) => invoke('open_external_url', { url }),
+    downloadUpdate: (url, filename) => invoke('download_update', { url, filename }),
+    onUpdateProgress: (cb) => {
+      if (unlistenProgress) {
+        unlistenProgress();
+        unlistenProgress = null;
+      }
+      listen('update-progress', (event) => {
+        if (typeof cb === 'function') cb(event.payload);
+      }).then((fn) => {
+        unlistenProgress = fn;
+      });
+    },
+    removeUpdateProgress: () => {
+      if (unlistenProgress) {
+        unlistenProgress();
+        unlistenProgress = null;
+      }
+    },
     getGameLaunchPreference: async () => false,
     setGameLaunchPreference: async () => false,
     showNotification: async ({ title, body } = {}) => {
