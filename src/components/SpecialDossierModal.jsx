@@ -164,13 +164,13 @@ export default function SpecialDossierModal({ character, onClose }) {
             </div>
           )}
 
-          {/* Kenneth's Archival Observation Note */}
+          {/* Kenneth's Oversight Note */}
           <div className="p-4 rounded-xl bg-black/70 border border-amber-900/40 text-xs font-mono space-y-1.5 relative overflow-hidden">
             <div className="flex items-center gap-2 text-amber-400 font-bold tracking-wider uppercase">
-              <span>⚠ Records Keeper Kenneth's Filing Note:</span>
+              <span>Kenneth — Oversight Record</span>
             </div>
-            <p className="text-gray-300 leading-relaxed italic">
-              {character.kennethNote || "I swear on my severance package I filed this away in deep quarantine. If Faust sees this record in the active terminal ledger, I will be cleaning Mephistopheles' engine exhaust for the next three centuries."}
+            <p className="text-gray-300 leading-relaxed">
+              {character.kennethNote || "Unauthorized query recorded. This entry was quarantined from the active ledger. Close this panel and resume standard operations."}
             </p>
           </div>
         </div>

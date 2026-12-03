@@ -135,18 +135,18 @@ export default function WantListPage() {
         <div className="space-y-6">
           <div className="glass-card p-6">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold font-limbus flex items-center gap-2 text-[#c9a84c]">
-                <Calculator size={20} /> Target Calculator & Priority
+              <h2 className="text-sm font-semibold uppercase tracking-widest font-limbus flex items-center gap-2 text-limbus-text">
+                <Calculator size={16} className="text-limbus-muted" /> Target Priority
               </h2>
               {wantedItems.length > 1 && (
-                <span className="text-[11px] text-gray-400 font-mono">
-                  Drag ⠿ or click # to set priority rank
+                <span className="text-[11px] text-limbus-muted font-mono">
+                  Drag or click # to reorder
                 </span>
               )}
             </div>
             
             {wantedItems.length === 0 ? (
-              <p className="text-[#737373] text-sm">Add IDs or EGOs to your want list to see shard requirements.</p>
+              <p className="text-limbus-muted text-xs">No targets queued. Add IDs or E.G.O to compute shard cost.</p>
             ) : (
               <div className="space-y-3">
                 {wantedItems.map((item, idx) => {

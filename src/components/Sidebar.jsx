@@ -25,16 +25,16 @@ import ManagerAvatar from './ManagerAvatar';
 import { useStore } from '../stores/useStore';
 
 const navItems = [
-  { path: '/', icon: LayoutDashboard, label: 'main', description: 'overview' },
-  { path: '/deckbuilder', icon: Swords, label: 'decks', description: 'teams' },
-  { path: '/mirror-grinder', icon: Zap, label: 'grinder', description: 'walpth' },
-  { path: '/schedule', icon: Calendar, label: 'schedule', description: 'mirror dungeon' },
+  { path: '/', icon: LayoutDashboard, label: 'main', description: 'cycle & status' },
+  { path: '/deckbuilder', icon: Swords, label: 'decks', description: 'loadouts' },
+  { path: '/mirror-grinder', icon: Zap, label: 'grinder', description: 'automation' },
+  { path: '/schedule', icon: Calendar, label: 'schedule', description: 'md quota' },
   { path: '/inventory', icon: Battery, label: 'inventory', description: 'shards & crates' },
   { path: '/want-list', icon: Heart, label: 'wishlist', description: 'targets' },
-  { path: '/identities', icon: Users, label: 'identities', description: 'all ids' },
-  { path: '/ego', icon: Sparkles, label: 'e.g.o', description: 'all egos' },
-  { path: '/changelog', icon: GitBranch, label: 'changelog', description: 'updates' },
-  { path: '/settings', icon: Settings, label: 'settings', description: 'preferences' },
+  { path: '/identities', icon: Users, label: 'identities', description: 'id index' },
+  { path: '/ego', icon: Sparkles, label: 'e.g.o', description: 'ego index' },
+  { path: '/changelog', icon: GitBranch, label: 'records', description: 'changelog' },
+  { path: '/settings', icon: Settings, label: 'settings', description: 'config' },
 ];
 
 export default function Sidebar() {
@@ -138,17 +138,17 @@ export default function Sidebar() {
     <motion.aside
       className="flex flex-col h-full bg-limbus-surface border-r border-limbus-border relative"
       animate={{ width: collapsed ? 72 : 240 }}
-      transition={{ duration: 0.3, ease: [0.34, 1.56, 0.64, 1] }}
+      transition={{ duration: 0.14, ease: 'linear' }}
     >
       {/* Easter Egg Floating Banner */}
       {easterEgg && (
         <motion.div
-          initial={{ opacity: 0, scale: 0.8, y: -20 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.8, y: -20 }}
-          className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r ${easterEgg.bg} ${easterEgg.textColor} font-black px-6 py-3 rounded-xl border-2 ${easterEgg.border} ${easterEgg.shadow} flex items-center gap-3 max-w-lg`}
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r ${easterEgg.bg} ${easterEgg.textColor} font-bold px-6 py-3 border ${easterEgg.border} flex items-center gap-3 max-w-lg`}
         >
-          <span className="text-2xl animate-bounce flex-shrink-0">{easterEgg.icon}</span>
+          <span className="text-xl flex-shrink-0">{easterEgg.icon}</span>
           <div>
             <div className={`text-[10px] uppercase tracking-widest ${easterEgg.subColor} font-mono`}>{easterEgg.title}</div>
             <div className="text-xs md:text-sm font-limbus leading-snug">{easterEgg.msg}</div>
@@ -159,36 +159,30 @@ export default function Sidebar() {
       {/* Header */}
       <div 
         onClick={handleLogoClick}
-        className="flex items-center gap-3 px-4 py-5 border-b border-limbus-border cursor-pointer select-none group"
+        className="flex items-center gap-3.5 px-4 py-5 border-b border-limbus-border cursor-pointer select-none group"
         title="Limbus Tracker"
       >
-        <motion.div
-          className="w-9 h-9 rounded-xl flex items-center justify-center text-black font-bold text-sm flex-shrink-0 transition-all duration-300"
+        <div
+          className="w-9 h-9 flex items-center justify-center font-mono font-bold text-xs tracking-widest flex-shrink-0 border border-[var(--border-strong)]"
           style={{
-            background: 'linear-gradient(135deg, var(--theme-primary, #c9a84c), var(--theme-accent, #8a7030))',
-            boxShadow: '0 0 12px var(--theme-glow, rgba(201,168,76,0.5))',
+            backgroundColor: 'var(--active-bg)',
+            color: 'var(--active-fg)',
           }}
-          whileHover={{ scale: 1.1, rotate: 5 }}
-          whileTap={{ scale: 0.95 }}
         >
           LT
-        </motion.div>
+        </div>
         {!collapsed && (
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -10 }}
-          >
-            <h1 className="font-limbus text-lg text-limbus-accent leading-tight">
+          <div>
+            <h1 className="font-limbus text-sm font-semibold uppercase tracking-widest text-limbus-text leading-tight">
               Limbus
             </h1>
-            <p className="text-[10px] text-limbus-muted -mt-0.5">Tracker</p>
-          </motion.div>
+            <p className="text-[11px] font-mono uppercase tracking-wider text-limbus-muted mt-0.5">Tracker</p>
+          </div>
         )}
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 py-3 px-2 space-y-1 overflow-y-auto">
+      <nav className="flex-1 py-3 px-2.5 space-y-1 overflow-y-auto">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
@@ -200,27 +194,20 @@ export default function Sidebar() {
           >
             {({ isActive }) => (
               <>
-                <motion.div
-                  whileHover={{ scale: 1.15 }}
-                  whileTap={{ scale: 0.9 }}
-                  className="flex-shrink-0"
-                >
+                <div className="flex-shrink-0">
                   <item.icon
-                    size={20}
-                    className={isActive ? 'text-limbus-accent' : ''}
+                    size={17}
+                    strokeWidth={1.75}
+                    className={isActive ? 'text-[var(--active-fg)]' : 'text-limbus-muted'}
                   />
-                </motion.div>
+                </div>
                 {!collapsed && (
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    className="flex flex-col"
-                  >
-                    <span>{item.label}</span>
-                    <span className="text-[10px] text-limbus-muted -mt-0.5">
+                  <div className="flex flex-col gap-0.5">
+                    <span className="font-mono uppercase text-[11px] tracking-wider leading-none">{item.label}</span>
+                    <span className="text-[10px] text-limbus-muted leading-none">
                       {item.description}
                     </span>
-                  </motion.div>
+                  </div>
                 )}
               </>
             )}
@@ -229,102 +216,93 @@ export default function Sidebar() {
       </nav>
 
       {/* Collapse toggle */}
-      <motion.button
-        className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full
+      <button
+        className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-8
                    bg-limbus-card border border-limbus-border flex items-center justify-center
-                   text-limbus-muted hover:text-limbus-accent hover:border-limbus-accent/30
-                   transition-colors z-10"
-        whileHover={{ scale: 1.2 }}
-        whileTap={{ scale: 0.9 }}
+                   text-limbus-muted hover:text-limbus-text hover:border-[var(--border-strong)]
+                   transition-colors z-10 cursor-pointer"
         onClick={() => setCollapsed(!collapsed)}
+        title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
       >
         {collapsed ? <ChevronRight size={12} /> : <ChevronLeft size={12} />}
-      </motion.button>
+      </button>
 
       {/* Cloud Sync Status / Button */}
-      <div className="px-2 py-2 border-t border-limbus-border/60">
-        <motion.button
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+      <div className="px-2.5 py-2.5 border-t border-limbus-border">
+        <button
           onClick={() => setAuthModalOpen(true)}
-          className={`w-full flex items-center gap-2.5 p-2 rounded-xl transition-all border ${
+          className={`w-full flex items-center gap-3 p-2.5 transition-colors border cursor-pointer ${
             currentUser
               ? syncStatus.status === 'error'
-                ? 'bg-red-950/25 border-red-500/40 hover:border-red-500/60 text-red-400'
+                ? 'bg-[var(--bg-recess)] border-[var(--status-alert)] text-[var(--status-alert)]'
                 : syncStatus.status === 'syncing'
-                ? 'bg-amber-950/20 border-amber-500/40 text-amber-300'
-                : 'bg-emerald-950/20 border-emerald-500/30 hover:border-emerald-500/50 text-emerald-400'
-              : 'bg-neutral-900/60 border-neutral-800 hover:border-[#c9a84c]/40 text-neutral-300 hover:text-white'
+                ? 'bg-[var(--bg-recess)] border-[var(--border-strong)] text-limbus-text'
+                : 'bg-[var(--bg-recess)] border-limbus-border hover:border-[var(--border-strong)] text-limbus-text'
+              : 'bg-[var(--bg-recess)] border-limbus-border hover:border-[var(--border-strong)] text-limbus-muted hover:text-limbus-text'
           } ${collapsed ? 'justify-center' : ''}`}
-          title={currentUser ? (syncStatus.status === 'error' ? `Auto-Sync Failed: ${syncStatus.error || 'Network error'}` : `Synced as ${currentUser.email}`) : 'Log in to sync across devices'}
+          title={currentUser ? (syncStatus.status === 'error' ? `Sync error: ${syncStatus.error || 'Network'}` : `Synced: ${currentUser.email}`) : 'Sign in to sync data'}
         >
           <div className="relative flex-shrink-0">
             {currentUser ? (
               syncStatus.status === 'error' ? (
-                <AlertTriangle size={18} className="text-red-400" />
+                <AlertTriangle size={16} />
               ) : syncStatus.status === 'syncing' ? (
-                <Loader2 size={18} className="text-amber-300 animate-spin" />
+                <Loader2 size={16} className="animate-spin" />
               ) : (
-                <Cloud size={18} className="text-emerald-400" />
+                <Cloud size={16} />
               )
             ) : (
-              <Cloud size={18} className="text-[#c9a84c]" />
-            )}
-            {currentUser && syncStatus.status !== 'error' && (
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-neutral-900" />
-            )}
-            {currentUser && syncStatus.status === 'error' && (
-              <span className="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-red-500 ring-2 ring-neutral-900 animate-ping" />
+              <Cloud size={16} className="text-limbus-muted" />
             )}
           </div>
           {!collapsed && (
-            <div className="flex flex-col text-left overflow-hidden">
-              <div className="text-xs font-semibold flex items-center gap-1.5">
+            <div className="flex flex-col text-left overflow-hidden gap-0.5">
+              <div className="text-[11px] font-mono uppercase tracking-wider font-medium flex items-center gap-1.5 leading-none">
                 <span>
                   {currentUser
                     ? syncStatus.status === 'error'
-                      ? 'Auto-Sync Failed'
+                      ? 'Sync Failed'
                       : syncStatus.status === 'syncing'
-                      ? 'Syncing...'
-                      : 'Cloud Synced'
-                    : 'Sync Devices'}
+                      ? 'Syncing'
+                      : 'Synced'
+                    : 'Cloud Sync'}
                 </span>
-                {currentUser && syncStatus.status === 'synced' && <CheckCircle2 size={12} className="text-emerald-400" />}
-                {currentUser && syncStatus.status === 'error' && <AlertTriangle size={12} className="text-red-400" />}
+                {currentUser && syncStatus.status === 'synced' && <CheckCircle2 size={11} className="text-[var(--status-ok)]" />}
+                {currentUser && syncStatus.status === 'error' && <AlertTriangle size={11} />}
               </div>
-              <span className="text-[10px] text-neutral-400 truncate max-w-[140px]">
+              <span className="text-[10px] text-limbus-muted truncate max-w-[145px] leading-none">
                 {currentUser
                   ? syncStatus.status === 'error'
-                    ? 'Click to retry'
+                    ? 'Retry'
                     : currentUser.email
-                  : 'Log in / Register'}
+                  : 'Sign in'}
               </span>
             </div>
           )}
-        </motion.button>
+        </button>
       </div>
 
       {/* Manager Profile Footer Card */}
-      <div className="px-2 py-2 border-t border-limbus-border/40">
+      <div className="px-2.5 py-2.5 border-t border-limbus-border">
         <NavLink
           to="/settings"
           className={({ isActive }) =>
-            `flex items-center gap-2.5 p-2 rounded-xl transition-all border ${
+            `flex items-center gap-3 p-2 transition-colors border ${
               isActive
-                ? 'bg-neutral-900 border-[#c9a84c]/50 shadow-[0_0_12px_rgba(201,168,76,0.15)]'
-                : 'border-transparent hover:border-[#c9a84c]/30 hover:bg-white/5'
+                ? 'bg-[var(--bg-card)] border-[var(--border-strong)]'
+                : 'border-transparent hover:border-limbus-border hover:bg-[var(--bg-card)]'
             } ${collapsed ? 'justify-center' : ''}`
           }
-          title={`Executive Manager: ${managerProfile?.callSign || 'Dante'} (Click to open Settings)`}
+          title={`Manager: ${managerProfile?.callSign || 'Dante'}`}
         >
           <ManagerAvatar size="sm" showBorder={true} />
           {!collapsed && (
-            <div className="flex flex-col text-left overflow-hidden min-w-0">
-              <span className="text-xs font-bold text-white truncate font-limbus">
+            <div className="flex flex-col text-left overflow-hidden min-w-0 gap-0.5">
+              <span className="text-xs font-mono uppercase tracking-wider font-semibold text-limbus-text truncate leading-none">
                 {managerProfile?.callSign || 'Dante'}
               </span>
-              <span className="text-[10px] text-[#c9a84c] truncate font-mono">
-                Executive Manager
+              <span className="text-[10px] text-limbus-muted truncate font-mono leading-none">
+                Manager
               </span>
             </div>
           )}

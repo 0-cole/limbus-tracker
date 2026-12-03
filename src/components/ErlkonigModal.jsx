@@ -200,10 +200,10 @@ export default function ErlkonigModal({ onClose }) {
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
                 <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-                  📋 Records Keeper Kenneth — Incident Report
+                  Kenneth — Containment Record
                 </span>
-                <p className="text-gray-300 italic font-mono leading-relaxed">
-                  "Dante, our Heathcliff saw this file on the terminal and started having a screaming panic attack while swinging his baseball bat into the bus ceiling. Charon had to spray him with the engine coolant hose. Please keep this file classified under maximum lockdown."
+                <p className="text-gray-300 font-mono leading-relaxed">
+                  "Unauthorized exposure of this dossier provoked an acute behavioral breach by Sinner 07. Interior cabin fixtures sustained blunt damage. Containment measures were applied. File remains under restricted access."
                 </p>
               </div>
             </div>

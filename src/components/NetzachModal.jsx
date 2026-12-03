@@ -154,10 +154,10 @@ export default function NetzachModal({ isOpen, onClose }) {
           {/* Kenneth's Memo */}
           <div className="p-3.5 rounded-lg bg-[#07130c] border border-[#132c1e] text-xs text-gray-400 space-y-1">
             <div className="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] uppercase tracking-wider">
-              <span>📋 Records Keeper Kenneth's Incident Report</span>
+              <span>Kenneth — Security Report</span>
             </div>
-            <p className="italic text-gray-300">
-              "At 03:00, I heard faint snoring coming from inside the high-security archive closet. When I unlocked the door with my master key, Librarian Netzach was wrapped in three Mephistopheles spare blankets fast asleep between the tax ledgers. When I asked him how he bypassed the electronic deadbolt, he mumbled 'the door was cold, so it felt nice on my forehead' and fell back asleep."
+            <p className="font-mono text-gray-300 leading-relaxed">
+              "At 03:00, an unauthorized individual was located asleep inside the restricted ledger vault. Subject bypassed the electronic deadbolt without clearance. Access codes have been rotated and the trespass infraction is on file."
             </p>
           </div>
         </div>

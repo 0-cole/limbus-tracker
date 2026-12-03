@@ -108,10 +108,10 @@ export default function CharonModal({ onClose }) {
 
           <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
             <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-              📋 Records Keeper Kenneth — Maintenance Log
+              Kenneth — Transit Log
             </span>
-            <p className="text-gray-300 italic font-mono leading-relaxed">
-              "Please do not give Charon high-fructose candies before highway transit. Last time Dante gave her extra sweets, Mephistopheles took a ramp jump over an elevated rail bridge in District 4."
+            <p className="text-gray-300 font-mono leading-relaxed">
+              "Distribution of high-fructose rations to Driver Charon prior to highway transit is prohibited. Previous infraction resulted in an unauthorized rail-bridge clearance in District 4. Daily allotment remains strictly enforced."
             </p>
           </div>
         </div>

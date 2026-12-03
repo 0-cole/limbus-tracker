@@ -121,7 +121,7 @@ export default function SettingsPage() {
       avatarYOffset,
       avatarXOffset,
     });
-    triggerToast('Manager Profile saved!');
+    triggerToast('Profile saved.');
   };
 
   // Reset Avatar Cropping
@@ -171,7 +171,7 @@ export default function SettingsPage() {
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      triggerToast('Backup file generated and downloaded!');
+      triggerToast('Backup downloaded.');
     } catch (e) {
       alert(`Export failed: ${e.message}`);
     }
@@ -185,7 +185,7 @@ export default function SettingsPage() {
     reader.onload = (event) => {
       const res = importBackupJson(event.target.result);
       if (res.success) {
-        triggerToast('Backup restored successfully! Refreshing view...');
+        triggerToast('Backup restored. Reloading.');
         setTimeout(() => window.location.reload(), 1000);
       } else {
         alert(`Failed to import backup: ${res.error}`);
@@ -200,7 +200,7 @@ export default function SettingsPage() {
     setIsSyncing(true);
     const ok = await syncEngine.pushLocalToCloud();
     setIsSyncing(false);
-    if (ok) triggerToast('Local data successfully pushed to Cloud!');
+    if (ok) triggerToast('Data pushed to cloud.');
     else alert('Cloud push failed. Check your network or Supabase session.');
   };
 
@@ -210,7 +210,7 @@ export default function SettingsPage() {
     const ok = await syncEngine.pullCloudToLocal();
     setIsSyncing(false);
     if (ok) {
-      triggerToast('Cloud data loaded! Reloading...');
+      triggerToast('Cloud data loaded. Reloading.');
       setTimeout(() => window.location.reload(), 800);
     } else {
       alert('Cloud pull failed. No newer cloud data found or unauthenticated.');
@@ -332,16 +332,13 @@ export default function SettingsPage() {
       {activeTab === 'profile' && (
         <div className="space-y-8 animate-fadeIn">
           {/* Top Banner Note */}
-          <div className="p-4 rounded-2xl bg-amber-950/20 border border-amber-500/30 flex items-start gap-3.5">
-            <ShieldAlert size={20} className="text-amber-400 flex-shrink-0 mt-0.5" />
-            <div className="text-xs text-neutral-300 leading-relaxed font-mono">
-              <span className="text-amber-400 font-bold block mb-0.5 uppercase tracking-wide">
-                Containment Protocol Notice
+          <div className="p-4 bg-limbus-surface border border-limbus-border border-l-2 border-l-[var(--border-strong)] flex items-start gap-3.5">
+            <ShieldAlert size={18} className="text-limbus-muted flex-shrink-0 mt-0.5" />
+            <div className="text-xs text-limbus-muted leading-relaxed font-mono">
+              <span className="text-limbus-text font-semibold block mb-1 uppercase tracking-widest">
+                Profile Notice
               </span>
-              Your custom Call-Sign and Portrait are displayed across your HUD, daily mission logs, and Mephistopheles radio dispatches.
-              <span className="text-neutral-400 text-[11px] block mt-1 italic">
-                (Note: Certain anomalous telemetry or classified archive transmissions may operate outside standard executive protocol.)
-              </span>
+              Call-sign and portrait appear across headers, logs, and radio dispatches.
             </div>
           </div>
 

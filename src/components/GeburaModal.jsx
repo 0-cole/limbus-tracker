@@ -228,10 +228,10 @@ export default function GeburaModal({ onClose }) {
 
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
                 <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-                  📋 Records Keeper Kenneth : Emergency File Note
+                  Kenneth — Registry Discrepancy
                 </span>
-                <p className="text-gray-300 italic font-mono leading-relaxed">
-                  "HOW DID THE RED MIST END UP IN OUR PERSONNEL REGISTRY?! Dante, she is not a Sinner on our payroll! Vergilius almost put his fist through my cubicle wall when he saw this record pop up. If she decides to swing that giant red cleaver inside Mephistopheles, the bus will be cut cleanly in half!"
+                <p className="text-gray-300 font-mono leading-relaxed">
+                  "External combatant file detected in active personnel registry. Subject is not employed by Limbus Company. Structural risk to Mephistopheles hull exceeds acceptable margins. Entry locked as non-assignable."
                 </p>
               </div>
             </div>

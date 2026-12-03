@@ -150,10 +150,10 @@ export default function HodModal({ isOpen, onClose }) {
           {/* Kenneth's Memo */}
           <div className="p-3.5 rounded-lg bg-[#140d07] border border-[#3b2a14] text-xs text-gray-400 space-y-1">
             <div className="flex items-center gap-1.5 text-amber-400 font-bold text-[11px] uppercase tracking-wider">
-              <span>📋 Records Keeper Kenneth's Counseling Log</span>
+              <span>Kenneth — Personnel Notice</span>
             </div>
-            <p className="italic text-gray-300">
-              "Librarian Hod noticed my dark eye circles while delivering inventory logs and handed me fourteen brochures on 'Mindful Work-Life Balance in the Outskirts.' I initially scoffed... but Chapter 3 on dealing with uncooperative managers who wind their clock heads in meetings was surprisingly therapeutic. I have placed her brochure next to my coffee mug."
+            <p className="font-mono text-gray-300 leading-relaxed">
+              "Librarian Hod deposited fourteen unsolicited wellness brochures at the oversight desk during inventory transfer. Non-standard printed materials have been logged and disposed of. No adjustment to shift hours is authorized."
             </p>
           </div>
         </div>

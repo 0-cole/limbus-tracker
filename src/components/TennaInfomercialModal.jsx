@@ -529,9 +529,9 @@ export default function TennaInfomercialModal({ isOpen, onClose }) {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 0.7, duration: 0.25 }}
-                    className="text-xs text-neutral-300 font-medium bg-black/60 px-4 py-1.5 rounded-lg border border-neutral-700"
+                    className="text-xs text-neutral-300 font-mono bg-black/60 px-4 py-1.5 rounded-lg border border-neutral-700"
                   >
-                    Kenneth has officially retired to run a tea shop in the Outskirts! Walpth is your god now!
+                    [OVERSIGHT SIGNAL TEMPORARILY OVERRIDDEN — KENNETH CHANNEL MUTED FOR BROADCAST]
                   </motion.div>
                 </motion.div>
               )}

@@ -201,10 +201,10 @@ export default function Season8NoticeModal() {
               </p>
             </div>
 
-            {/* Kenneth in-universe flavor memo */}
-            <div className="p-3 rounded-xl bg-[#141414] border border-white/5 text-[11px] text-gray-400 italic font-mono">
-              <span className="text-[#c9a84c] not-italic font-bold block mb-0.5">Records Keeper Kenneth:</span>
-              "Dante, please check your actual shard lockers before planning ten Mirror Dungeons! Half your boxes just dissolved into sewing thread—don't scream at me when your crates aren't where you left them!"
+            {/* Kenneth oversight notice */}
+            <div className="p-3 rounded-xl bg-[#141414] border border-white/5 text-[11px] text-gray-400 font-mono">
+              <span className="text-[#c9a84c] font-bold block mb-0.5">Kenneth — Oversight Notice</span>
+              "Season rollover conversion is complete. Half of all unspent shards and crates have been converted to Thread. Verify your physical inventory before scheduling Mirror Dungeon runs. Discrepancies will not be retroactively adjusted."
             </div>
           </div>
 

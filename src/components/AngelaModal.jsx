@@ -37,9 +37,9 @@ const BOOKS_TO_OFFER = [
     angelaReaction: '"The egg must break before the bird can fly... We understand that sentiment all too intimately here. This book will resonate deeply."',
   },
   {
-    book: "Kenneth's Overtime Maintenance Logs",
-    author: "Kenneth (Limbus Records)",
-    angelaReaction: '"A terrifyingly dense catalog of unresolved bug tickets and caffeine consumption. Even my former million-year loop feels slightly more peaceful."',
+    book: "Kenneth's Compliance Ledger",
+    author: "Kenneth — Oversight",
+    angelaReaction: '"A stark, methodical index of infractions, audit logs, and silent penalties. Cold, unadorned, and entirely devoid of sentiment. Even my former million-year loop held more warmth."',
   },
 ];
 

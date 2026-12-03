@@ -198,34 +198,34 @@ export default function DashboardPage() {
         )}
       </AnimatePresence>
 
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex justify-between items-center mb-8 pb-5 border-b border-limbus-border">
         <div>
           <div className="flex items-center gap-3">
             <h1 
               onClick={handleRewindClock}
-              className="text-4xl font-bold font-limbus lowercase text-[#c9a84c] cursor-pointer select-none hover:text-[#eab308] transition-colors flex items-center gap-2 group"
-              title="Click to wind Dante's clock"
+              className="text-3xl font-semibold font-limbus uppercase tracking-widest text-limbus-text cursor-pointer select-none hover:opacity-80 transition-opacity flex items-center gap-2"
+              title="Wind Dante's clock"
             >
-              main
+              MAIN
             </h1>
           </div>
-          <p className="text-limbus-muted font-medium mt-1 flex items-center gap-2">
-            <Calendar size={16} /> {DAYS[currentDayIndex]}, {currentDayStr}
+          <p className="text-xs font-mono text-limbus-muted mt-1.5 flex items-center gap-2 tracking-wide">
+            <Calendar size={14} /> {DAYS[currentDayIndex]}, {currentDayStr}
           </p>
         </div>
 
         {/* Manager Live Badge */}
         <div 
           onClick={() => navigate('/settings')}
-          className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-neutral-900/80 border border-neutral-800 hover:border-[#c9a84c]/50 transition-all cursor-pointer group shadow-sm"
-          title="Click to open Manager Settings"
+          className="flex items-center gap-3.5 px-4 py-2.5 bg-limbus-surface border border-limbus-border hover:border-[var(--border-strong)] transition-colors cursor-pointer group"
+          title="Manager settings"
         >
           <ManagerAvatar size="md" showBorder={true} />
-          <div className="text-left hidden sm:block">
-            <div className="text-xs font-bold text-white group-hover:text-[#c9a84c] transition-colors font-limbus flex items-center gap-1.5">
-              <span>Manager {managerProfile?.callSign || 'Dante'}</span>
+          <div className="text-left hidden sm:block space-y-0.5">
+            <div className="text-xs font-semibold text-limbus-text font-mono uppercase tracking-wider">
+              Manager {managerProfile?.callSign || 'Dante'}
             </div>
-            <div className="text-[10px] text-[#c9a84c] font-mono">
+            <div className="text-[11px] text-limbus-muted font-mono">
               Co-Pilot: {sinnersData.find(s => s.id === managerProfile?.favoriteSinner)?.name || 'Yi Sang'}
             </div>
           </div>
@@ -234,26 +234,26 @@ export default function DashboardPage() {
 
       {/* Active Target Extraction Notice (Nov 26 - Dec 10, 2026) */}
       {showWalpurgisBanner && (
-        <div className="mb-6 p-3.5 bg-limbus-card border-2 border-limbus-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="space-y-0.5">
-            <div className="flex items-center gap-2 flex-wrap">
-              <span className="text-xs font-bold uppercase tracking-wider text-limbus-accent">
-                Active Target Extraction [Nov 26 - Dec 10]
+        <div className="mb-6 p-4 bg-limbus-surface border border-limbus-border border-l-2 border-l-[var(--border-strong)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-limbus-text">
+                Extraction [Nov 26 - Dec 10]
               </span>
-              <span className="text-[10px] font-mono px-1.5 py-0.5 border border-limbus-border text-limbus-muted">
+              <span className="text-[10px] font-mono px-2 py-0.5 border border-limbus-border text-limbus-muted">
                 Season 8: Punctum
               </span>
             </div>
-            <p className="text-xs text-limbus-text">
-              [000] Haute Couture::Le Rouge B2F Skein Nest Gregor &amp; [000] Le Noir B3F Drying Room Yi Sang (+ The Overseer Announcer). Next up: Spring Cultivation Rerun &amp; Christmas Event.
+            <p className="text-xs text-limbus-muted leading-relaxed">
+              [000] Haute Couture::Le Rouge B2F Skein Nest Gregor / [000] Le Noir B3F Drying Room Yi Sang (+ Overseer Announcer). Next: Spring Cultivation Rerun, Christmas Event.
             </p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => navigate('/identities')}
-              className="px-3 py-1.5 text-xs font-bold uppercase bg-limbus-surface border-2 border-limbus-border text-limbus-text hover:border-limbus-accent cursor-pointer flex items-center gap-1"
+              className="px-3.5 py-1.5 text-[11px] font-mono font-medium uppercase tracking-wider bg-limbus-card border border-limbus-border text-limbus-text hover:border-[var(--border-strong)] cursor-pointer flex items-center gap-1.5"
             >
-              <span>View IDs</span>
+              <span>IDs</span>
               <ArrowRight size={13} />
             </button>
             <button
@@ -279,37 +279,37 @@ export default function DashboardPage() {
         {/* Right Column: Battle Pass, Preferences & Contingency */}
         <div className="space-y-6">
           {/* Permanent Battle Pass Level & EXP Widget */}
-          <div className="glass-card p-6 border-[#c9a84c]/30 shadow-[0_0_20px_rgba(201,168,76,0.1)]">
-            <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#333]">
-              <h2 className="text-lg font-bold font-limbus text-white flex items-center gap-2">
-                <Award size={18} className="text-[#c9a84c]" /> Battle Pass Status
+          <div className="glass-card p-6">
+            <div className="flex items-center justify-between mb-5 pb-3 border-b border-limbus-border gap-2">
+              <h2 className="text-sm font-semibold font-limbus uppercase tracking-widest text-limbus-text flex items-center gap-2">
+                <Award size={16} className="text-limbus-muted" /> Battle Pass
               </h2>
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-[#c9a84c] text-black">
-                  Season 8
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="text-[10px] font-mono font-semibold uppercase px-2 py-0.5 bg-[var(--active-bg)] text-[var(--active-fg)]">
+                  S8
                 </span>
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/60 text-gray-300 border border-white/10">
+                <span className="text-[10px] font-mono px-2 py-0.5 bg-[var(--bg-recess)] text-limbus-muted border border-limbus-border">
                   {bpState?.isPremium ? 'Limbus Pass' : 'Standard'}
                 </span>
               </div>
             </div>
 
             {/* Level Controls */}
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div>
-                <div className="flex justify-between items-center mb-1.5">
-                  <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">
+                <div className="flex justify-between items-center mb-2">
+                  <label className="text-[11px] font-mono font-medium text-limbus-muted uppercase tracking-wider">
                     Pass Level
                   </label>
-                  <span className="text-[11px] text-gray-400 font-mono">
-                    Target: Level {calcResult?.levelsNeeded || 120}+
+                  <span className="text-[11px] text-limbus-muted font-mono">
+                    Target: Lv. {calcResult?.levelsNeeded || 120}+
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => updateBpState({ level: Math.max(1, (bpState?.level || 1) - 1) })}
-                    className="w-9 h-9 rounded-lg bg-black/60 border border-[#444] hover:border-gray-300 text-white font-bold text-base flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text font-mono text-base flex items-center justify-center transition-colors cursor-pointer"
                     title="-1 Level"
                   >
                     -
@@ -320,12 +320,12 @@ export default function DashboardPage() {
                     max="999"
                     value={bpState?.level || 1}
                     onChange={(e) => updateBpState({ level: Math.max(1, parseInt(e.target.value) || 1) })}
-                    className="flex-1 bg-black/80 border border-[#555] focus:border-[#c9a84c] rounded-lg px-3 py-1.5 text-center text-white font-mono font-black text-lg outline-none"
+                    className="flex-1 bg-[var(--bg-recess)] border border-limbus-border px-3 py-1.5 text-center text-limbus-text font-mono font-semibold text-base outline-none"
                   />
                   <button
                     type="button"
                     onClick={() => updateBpState({ level: (bpState?.level || 1) + 1 })}
-                    className="w-9 h-9 rounded-lg bg-black/60 border border-[#444] hover:border-gray-300 text-white font-bold text-base flex items-center justify-center transition-colors cursor-pointer"
+                    className="w-9 h-9 bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text font-mono text-base flex items-center justify-center transition-colors cursor-pointer"
                     title="+1 Level"
                   >
                     +
@@ -333,7 +333,7 @@ export default function DashboardPage() {
                   <button
                     type="button"
                     onClick={() => updateBpState({ level: (bpState?.level || 1) + 5 })}
-                    className="px-2.5 h-9 rounded-lg bg-black/60 border border-[#444] hover:border-[#c9a84c] text-yellow-400 font-mono font-bold text-xs flex items-center justify-center transition-colors cursor-pointer"
+                    className="px-2.5 h-9 bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text font-mono text-xs flex items-center justify-center transition-colors cursor-pointer"
                     title="+5 Levels"
                   >
                     +5
@@ -343,19 +343,19 @@ export default function DashboardPage() {
 
               {/* EXP Progress Bar & Quick Adjustments */}
               <div>
-                <div className="flex justify-between items-center mb-1.5">
-                  <label className="text-xs font-bold text-gray-300 uppercase tracking-wider">
+                <div className="flex justify-between items-center mb-2">
+                  <label className="text-[11px] font-mono font-medium text-limbus-muted uppercase tracking-wider">
                     Current EXP
                   </label>
-                  <span className="text-xs font-mono font-bold text-[#c9a84c]">
-                    {bpState?.currentExp || 0} / 10 EXP
+                  <span className="text-xs font-mono text-limbus-text">
+                    {bpState?.currentExp || 0} / 10
                   </span>
                 </div>
                 
                 {/* Visual Progress Bar */}
-                <div className="w-full bg-black/70 h-2.5 rounded-full overflow-hidden border border-[#333] mb-2.5">
+                <div className="w-full bg-[var(--bg-recess)] h-2 overflow-hidden border border-limbus-border mb-3">
                   <div 
-                    className="h-full bg-gradient-to-r from-[#c9a84c] to-[#22c55e] transition-all duration-300"
+                    className="h-full bg-[var(--active-bg)] transition-all duration-150"
                     style={{ width: `${Math.min(100, Math.max(0, ((bpState?.currentExp || 0) / 10) * 100))}%` }}
                   />
                 </div>
@@ -368,107 +368,107 @@ export default function DashboardPage() {
                       if (curExp >= 2) updateBpState({ currentExp: curExp - 2 });
                       else if ((bpState?.level || 1) > 1) updateBpState({ level: (bpState?.level || 1) - 1, currentExp: curExp + 8 });
                     }}
-                    className="flex-1 py-1.5 text-[11px] rounded-lg bg-black/50 border border-[#333] hover:border-gray-500 text-gray-400 hover:text-white font-mono transition-colors cursor-pointer"
+                    className="flex-1 py-1.5 text-[11px] bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-muted hover:text-limbus-text font-mono transition-colors cursor-pointer"
                   >
                     -2 EXP
                   </button>
                   <button
                     type="button"
                     onClick={() => injectBpExp(2)}
-                    className="flex-1 py-1.5 text-[11px] rounded-lg bg-black/50 border border-[#333] hover:border-emerald-500 text-emerald-300 font-mono font-bold transition-colors cursor-pointer"
+                    className="flex-1 py-1.5 text-[11px] bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text font-mono transition-colors cursor-pointer"
                   >
-                    +2 (Daily)
+                    +2 Daily
                   </button>
                   <button
                     type="button"
                     onClick={() => injectBpExp(4)}
-                    className="flex-1 py-1.5 text-[11px] rounded-lg bg-black/50 border border-[#333] hover:border-emerald-500 text-emerald-300 font-mono font-bold transition-colors cursor-pointer"
+                    className="flex-1 py-1.5 text-[11px] bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text font-mono transition-colors cursor-pointer"
                   >
-                    +4 (Weekly)
+                    +4 Weekly
                   </button>
                 </div>
               </div>
 
               {/* Reset to Level 1 Action */}
-              <div className="pt-2 border-t border-[#222] flex justify-between items-center">
-                <span className="text-[10px] text-gray-500 font-mono">Season 8 Start</span>
+              <div className="pt-3 border-t border-limbus-border flex justify-between items-center">
+                <span className="text-[11px] text-limbus-muted font-mono">Season 8</span>
                 <button
                   type="button"
                   onClick={() => {
-                    if (window.confirm('Reset your Battle Pass to Level 1 (0 EXP) for Season 8?')) {
+                    if (window.confirm('Reset Battle Pass to Level 1 (0 EXP)?')) {
                       updateBpState({ level: 1, currentExp: 0 });
                     }
                   }}
-                  className="text-[11px] text-red-400 hover:text-red-300 hover:underline font-bold transition-colors cursor-pointer flex items-center gap-1"
+                  className="text-[11px] text-[var(--status-alert)] hover:underline font-mono transition-colors cursor-pointer flex items-center gap-1.5"
                 >
-                  <RotateCcw size={11} /> Reset to Lv. 1
+                  <RotateCcw size={11} /> Reset Lv. 1
                 </button>
               </div>
             </div>
           </div>
 
           {/* MD Hard Mode Preference Card */}
-          <div className="glass-card p-6 border-[#c9a84c]/20">
-            <h2 className="text-lg font-bold mb-3 font-limbus text-white flex items-center gap-2">
-              <Flame size={18} className="text-[#c9a84c]" /> Mirror Dungeon Preference
+          <div className="glass-card p-6">
+            <h2 className="text-sm font-semibold mb-3 font-limbus uppercase tracking-widest text-limbus-text flex items-center gap-2">
+              <Flame size={16} className="text-limbus-muted" /> Mirror Dungeon Mode
             </h2>
             {cantoUnlockedHard ? (
               <div>
-                <p className="text-xs text-gray-400 mb-4">
-                  You have Hard Mode unlocked. Choose whether to plan 1 Hard run (18 modules for 225 EXP) or 3 Regular runs (15 modules total for 135 EXP).
+                <p className="text-xs text-limbus-muted mb-4 leading-relaxed">
+                  Hard Mode unlocked. Plan 1 Hard run (18 mod, 225 EXP) or 3 Regular runs (15 mod, 135 EXP).
                 </p>
                 <div className="space-y-2">
-                  <label className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
-                    preferHardMd ? 'bg-[#c9a84c]/10 border-[#c9a84c]' : 'bg-black/40 border-[#333] hover:border-gray-500'
+                  <label className={`flex items-center justify-between p-3 border cursor-pointer transition-colors ${
+                    preferHardMd ? 'bg-limbus-surface border-[var(--border-strong)]' : 'bg-[var(--bg-recess)] border-limbus-border hover:border-[var(--border-strong)]'
                   }`}>
                     <div>
-                      <div className="text-white text-xs font-bold">Hard Mode (18 modules)</div>
-                      <div className="text-[10px] text-gray-400">225 EXP (3 bonuses at once)</div>
+                      <div className="text-limbus-text text-xs font-semibold">Hard Mode (18 mod)</div>
+                      <div className="text-[11px] text-limbus-muted mt-0.5">225 EXP, 3 bonuses at once</div>
                     </div>
                     <input 
                       type="radio" 
                       name="mdPref" 
                       checked={preferHardMd} 
                       onChange={() => updateBpState({ preferHardMd: true, hasMdHard: true })} 
-                      className="accent-[#c9a84c] w-4 h-4" 
+                      className="w-4 h-4 accent-[var(--active-bg)]" 
                     />
                   </label>
 
-                  <label className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-all ${
-                    !preferHardMd ? 'bg-[#c9a84c]/10 border-[#c9a84c]' : 'bg-black/40 border-[#333] hover:border-gray-500'
+                  <label className={`flex items-center justify-between p-3 border cursor-pointer transition-colors ${
+                    !preferHardMd ? 'bg-limbus-surface border-[var(--border-strong)]' : 'bg-[var(--bg-recess)] border-limbus-border hover:border-[var(--border-strong)]'
                   }`}>
                     <div>
-                      <div className="text-white text-xs font-bold">Regular MDs Only (5 mod/run)</div>
-                      <div className="text-[10px] text-gray-400">45 EXP per bonus (15 mod total)</div>
+                      <div className="text-limbus-text text-xs font-semibold">Regular Only (5 mod/run)</div>
+                      <div className="text-[11px] text-limbus-muted mt-0.5">45 EXP per bonus, 15 mod total</div>
                     </div>
                     <input 
                       type="radio" 
                       name="mdPref" 
                       checked={!preferHardMd} 
                       onChange={() => updateBpState({ preferHardMd: false, hasMdHard: false })} 
-                      className="accent-[#c9a84c] w-4 h-4" 
+                      className="w-4 h-4 accent-[var(--active-bg)]" 
                     />
                   </label>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-gray-400">
-                Story progress: <strong className="text-white">Canto {bpState.canto || 1}</strong>. Hard Mode unlocks at Canto VIII. All weekly runs will be calculated as Regular MDs (5 modules).
+              <p className="text-xs text-limbus-muted leading-relaxed">
+                Progress: <strong className="text-limbus-text">Canto {bpState.canto || 1}</strong>. Hard Mode unlocks at Canto VIII. Weekly runs calculated as Regular (5 mod).
               </p>
             )}
           </div>
 
           {/* Missed Days & Backup Plans */}
-          <div className="glass-card p-6 border-red-900/30">
-            <h2 className="text-lg font-bold mb-3 font-limbus text-red-400 flex items-center gap-2">
-              <AlertCircle size={18} /> Contingency Status
+          <div className="glass-card p-6">
+            <h2 className="text-sm font-semibold mb-3 font-limbus uppercase tracking-widest text-limbus-text flex items-center gap-2">
+              <AlertCircle size={16} className={missedDaysCount > 0 ? 'text-[var(--status-alert)]' : 'text-limbus-muted'} /> Contingency
             </h2>
             {missedDaysCount === 0 ? (
-              <p className="text-limbus-muted text-xs">You are currently on schedule. No contingencies required.</p>
+              <p className="text-limbus-muted text-xs leading-relaxed">On schedule. No adjustment required.</p>
             ) : (
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <p className="text-xs text-limbus-text">You missed <span className="font-bold text-red-400">{missedDaysCount}</span> daily login(s) recently.</p>
+                  <p className="text-xs text-limbus-text">Missed <span className="font-mono font-semibold text-[var(--status-alert)]">{missedDaysCount}</span> daily cycle(s).</p>
                   <button 
                     onClick={() => {
                       const updated = { ...(weeklyProgress || {}) };
@@ -478,14 +478,14 @@ export default function DashboardPage() {
                       });
                       updateWeekly({ ...updated, dailyStatus: newStatus });
                     }}
-                    className="text-[11px] px-2.5 py-1 rounded bg-emerald-950/50 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-900/60 font-bold transition-all cursor-pointer shadow-[0_0_10px_rgba(16,185,129,0.2)]"
+                    className="text-[11px] px-2.5 py-1 bg-[var(--bg-recess)] text-limbus-text border border-limbus-border hover:border-[var(--border-strong)] font-mono transition-colors cursor-pointer"
                   >
-                    Mark as Done / Clear Missed
+                    Clear Missed
                   </button>
                 </div>
-                <div className="p-3 bg-red-950/30 border border-red-900 rounded">
-                  <p className="font-bold text-xs text-red-300 mb-1">Schedule Adjusted:</p>
-                  <p className="text-[11px] text-limbus-muted">The grind roadmap has automatically redistributed your missed EXP over the remaining days of the season.</p>
+                <div className="p-3 bg-[var(--bg-recess)] border border-limbus-border">
+                  <p className="font-mono text-[11px] uppercase tracking-wider text-limbus-text mb-1">Schedule Adjusted</p>
+                  <p className="text-xs text-limbus-muted leading-relaxed">Missed EXP redistributed across remaining season days.</p>
                 </div>
               </div>
             )}
@@ -513,38 +513,34 @@ export default function DashboardPage() {
 
         return (
           <div className="glass-card p-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-3 border-b border-limbus-border">
               <div className="flex items-center gap-3 flex-wrap">
-                <h2 className="text-xl font-black font-limbus text-limbus-text">Weekly Calendar Overview</h2>
-                <span className={`text-[11px] px-2.5 py-1 rounded-md font-extrabold border tracking-wide flex items-center gap-1.5 shadow-sm ${
-                  activeCycle.isAfterResetToday 
-                    ? 'bg-purple-100 text-purple-900 border-purple-400 dark:bg-purple-950/70 dark:text-purple-200 dark:border-purple-500/50' 
-                    : 'bg-amber-100 text-amber-950 border-amber-400 dark:bg-amber-950/70 dark:text-amber-200 dark:border-amber-500/50'
-                }`}>
+                <h2 className="text-sm font-semibold font-limbus uppercase tracking-widest text-limbus-text">Weekly Log</h2>
+                <span className="text-[11px] px-2.5 py-1 font-mono bg-[var(--bg-recess)] text-limbus-muted border border-limbus-border">
                   {activeCycle.isAfterResetToday 
-                    ? `Active Cycle: ${localDayName} Evening (Post-Reset: 5:00 PM – 11:59 PM | Resets ${activeCycle.resetLocalTime} Tomorrow)`
-                    : `Active Cycle: ${localDayName} (Pre-Reset: 12:00 AM – ${activeCycle.resetLocalTime} | Resets Today)`}
+                    ? `${localDayName} Post-Reset (5:00 PM - 11:59 PM)`
+                    : `${localDayName} Pre-Reset (12:00 AM - ${activeCycle.resetLocalTime})`}
                 </span>
                 <button
                   type="button"
                   onClick={() => {
-                    if (window.confirm("Reset the weekly calendar daily status marks? This will clear any missed/done marks for this week.")) {
+                    if (window.confirm("Clear daily status marks for this week?")) {
                       resetWeeklyCalendar();
                     }
                   }}
-                  className="btn-inline text-[10px] text-limbus-muted hover:text-amber-500 bg-limbus-surface hover:bg-limbus-card border border-limbus-border hover:border-amber-500/50 px-2.5 py-1 rounded-md font-bold transition-all flex items-center gap-1 cursor-pointer shadow-sm"
-                  title="Clear all daily status marks for this week"
+                  className="btn-inline text-[11px] text-limbus-muted hover:text-limbus-text bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] px-2.5 py-1 font-mono transition-colors cursor-pointer"
+                  title="Clear weekly marks"
                 >
-                  Reset Calendar
+                  Reset Week
                 </button>
                 {bpState.asapMode && (
-                  <span className="text-[10px] px-2 py-0.5 rounded font-black bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                    ASAP Mode Active
+                  <span className="text-[10px] px-2 py-0.5 font-mono uppercase bg-[var(--active-bg)] text-[var(--active-fg)]">
+                    ASAP
                   </span>
                 )}
               </div>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 w-fit bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800/40">
-                Resets every {resetDayName} ({resetTimeStr} Local / 06:00 KST)
+              <span className="text-[11px] font-mono text-limbus-muted w-fit">
+                Resets {resetDayName}, {resetTimeStr} (06:00 KST)
               </span>
             </div>
             <div className="grid grid-cols-7 gap-2">
@@ -653,92 +649,89 @@ export default function DashboardPage() {
         const lifetimeCrates = weeklyArchive.reduce((acc, a) => acc + (a.cratesEarned || 0), 0) + currentWeekCrates;
 
         return (
-          <div className="mt-12 pt-8 border-t border-[#333]">
+          <div className="mt-10 pt-8 border-t border-limbus-border">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-2xl font-bold font-limbus text-[#c9a84c] flex items-center gap-2">
-                  <Award size={24} /> Total User Progress & Weekly Archives
+                <h2 className="text-base font-semibold font-limbus uppercase tracking-widest text-limbus-text flex items-center gap-2">
+                  <Award size={18} className="text-limbus-muted" /> Totals &amp; Archives
                 </h2>
-                <p className="text-xs text-gray-400 mt-1">
-                  Lifetime grinding accomplishments and archived weekly reset history.
+                <p className="text-xs text-limbus-muted mt-1">
+                  Lifetime output and archived weekly cycles.
                 </p>
               </div>
 
               <button
                 onClick={() => {
-                  if (window.confirm('Snapshot and archive your progress for the current cycle?')) {
+                  if (window.confirm('Archive current weekly cycle?')) {
                     archiveCurrentWeek();
                   }
                 }}
-                className="px-3.5 py-2 rounded-lg bg-black/60 border border-[#c9a84c]/50 hover:border-[#c9a84c] text-xs font-bold text-[#c9a84c] hover:text-white transition-all flex items-center gap-2 self-start sm:self-auto shadow-sm"
-                title="Manually archive current cycle stats"
+                className="px-3.5 py-2 bg-limbus-surface border border-limbus-border hover:border-[var(--border-strong)] text-xs font-mono text-limbus-text transition-colors flex items-center gap-2 self-start sm:self-auto cursor-pointer"
+                title="Archive current cycle"
               >
                 <Archive size={14} />
-                <span>Archive Current Cycle</span>
+                <span>Archive Cycle</span>
               </button>
             </div>
 
             {/* Lifetime Summary KPI Cards */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-              <div className="glass-card bg-limbus-surface border border-limbus-border/60 rounded-xl p-4 text-center">
-                <span className="text-[10px] uppercase font-bold text-limbus-muted tracking-wider block mb-1">Lifetime MD Runs</span>
-                <span className="text-2xl font-black text-limbus-text font-mono">{lifetimeRuns}</span>
+              <div className="glass-card p-4 text-center">
+                <span className="text-[10px] font-mono uppercase text-limbus-muted tracking-wider block mb-1.5">Lifetime MD Runs</span>
+                <span className="text-2xl font-semibold text-limbus-text font-mono">{lifetimeRuns}</span>
               </div>
-              <div className="glass-card bg-limbus-surface border border-limbus-border/60 rounded-xl p-4 text-center">
-                <span className="text-[10px] uppercase font-bold text-limbus-muted tracking-wider block mb-1">Lifetime EXP</span>
-                <span className="text-2xl font-black text-emerald-500 font-mono">+{lifetimeExp}</span>
+              <div className="glass-card p-4 text-center">
+                <span className="text-[10px] font-mono uppercase text-limbus-muted tracking-wider block mb-1.5">Lifetime EXP</span>
+                <span className="text-2xl font-semibold text-limbus-text font-mono">+{lifetimeExp}</span>
               </div>
-              <div className="glass-card bg-limbus-surface border border-limbus-border/60 rounded-xl p-4 text-center">
-                <span className="text-[10px] uppercase font-bold text-limbus-muted tracking-wider block mb-1">Shards Farmed</span>
-                <span className="text-2xl font-black text-amber-500 font-mono">+{lifetimeShards}</span>
+              <div className="glass-card p-4 text-center">
+                <span className="text-[10px] font-mono uppercase text-limbus-muted tracking-wider block mb-1.5">Shards Logged</span>
+                <span className="text-2xl font-semibold text-limbus-text font-mono">+{lifetimeShards}</span>
               </div>
-              <div className="glass-card bg-limbus-surface border border-limbus-border/60 rounded-xl p-4 text-center">
-                <span className="text-[10px] uppercase font-bold text-limbus-muted tracking-wider block mb-1">Past Cycles</span>
-                <span className="text-2xl font-black text-purple-400 font-mono">{weeklyArchive.length}</span>
+              <div className="glass-card p-4 text-center">
+                <span className="text-[10px] font-mono uppercase text-limbus-muted tracking-wider block mb-1.5">Archived Weeks</span>
+                <span className="text-2xl font-semibold text-limbus-text font-mono">{weeklyArchive.length}</span>
               </div>
             </div>
 
             {/* Current Cycle Live Stats */}
-            <div className="bg-gradient-to-r from-black/80 via-[#14120c] to-black/80 border border-[#c9a84c]/30 rounded-xl p-4 mb-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#c9a84c]" />
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#c9a84c]">Active Weekly Cycle (In Progress)</span>
-                </div>
-                <span className="text-[10px] text-gray-500 font-mono">Auto-resets Wed 5:00 PM EST</span>
+            <div className="bg-limbus-surface border border-limbus-border p-4 mb-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-[11px] font-mono font-semibold uppercase tracking-widest text-limbus-text">Current Cycle</span>
+                <span className="text-[11px] text-limbus-muted font-mono">Resets Wed 5:00 PM EST</span>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs mt-3">
-                <div className="bg-black/50 p-2.5 rounded border border-[#222]">
-                  <span className="text-gray-500 text-[10px] block">Runs Completed</span>
-                  <span className="text-white font-bold font-mono text-sm">{currentWeekRuns} MDs</span>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div className="bg-[var(--bg-recess)] p-3 border border-limbus-border">
+                  <span className="text-limbus-muted text-[10px] font-mono uppercase block mb-1">Runs</span>
+                  <span className="text-limbus-text font-semibold font-mono text-sm">{currentWeekRuns}</span>
                 </div>
-                <div className="bg-black/50 p-2.5 rounded border border-[#222]">
-                  <span className="text-gray-500 text-[10px] block">EXP Generated</span>
-                  <span className="text-green-400 font-bold font-mono text-sm">+{currentWeekExp} EXP</span>
+                <div className="bg-[var(--bg-recess)] p-3 border border-limbus-border">
+                  <span className="text-limbus-muted text-[10px] font-mono uppercase block mb-1">EXP</span>
+                  <span className="text-limbus-text font-semibold font-mono text-sm">+{currentWeekExp}</span>
                 </div>
-                <div className="bg-black/50 p-2.5 rounded border border-[#222]">
-                  <span className="text-gray-500 text-[10px] block">Shards Farmed</span>
-                  <span className="text-yellow-400 font-bold font-mono text-sm">+{currentWeekShards} Shards</span>
+                <div className="bg-[var(--bg-recess)] p-3 border border-limbus-border">
+                  <span className="text-limbus-muted text-[10px] font-mono uppercase block mb-1">Shards</span>
+                  <span className="text-limbus-text font-semibold font-mono text-sm">+{currentWeekShards}</span>
                 </div>
-                <div className="bg-black/50 p-2.5 rounded border border-[#222]">
-                  <span className="text-gray-500 text-[10px] block">Bonuses Left</span>
-                  <span className="text-white font-bold font-mono text-sm">{Math.max(0, 3 - (scheduleState.mdBonusesClaimed || 0))} / 3</span>
+                <div className="bg-[var(--bg-recess)] p-3 border border-limbus-border">
+                  <span className="text-limbus-muted text-[10px] font-mono uppercase block mb-1">Bonuses Left</span>
+                  <span className="text-limbus-text font-semibold font-mono text-sm">{Math.max(0, 3 - (scheduleState.mdBonusesClaimed || 0))} / 3</span>
                 </div>
               </div>
             </div>
 
             {/* Past Weekly Archives Accordion / History */}
             <div className="space-y-3">
-              <h3 className="text-sm font-bold uppercase tracking-wider text-gray-400 flex items-center gap-2">
-                <Archive size={14} /> Archived Weekly Records ({weeklyArchive.length})
+              <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-limbus-muted flex items-center gap-2">
+                <Archive size={14} /> Archived Records ({weeklyArchive.length})
               </h3>
 
               {weeklyArchive.length === 0 ? (
-                <div className="glass-card bg-limbus-surface border border-limbus-border/60 rounded-xl p-8 text-center">
-                  <Archive size={32} className="mx-auto text-limbus-muted mb-2 opacity-60" />
-                  <p className="text-sm font-bold text-limbus-text">No past weekly archives yet</p>
+                <div className="glass-card p-8 text-center">
+                  <Archive size={26} className="mx-auto text-limbus-muted mb-2 opacity-60" />
+                  <p className="text-sm font-medium text-limbus-text">No archived cycles</p>
                   <p className="text-xs text-limbus-muted max-w-md mx-auto mt-1">
-                    Every Wednesday at 5:00 PM EST, when Mirror Dungeons reset, your completed runs and earned resources are automatically archived here!
+                    Cycles archive automatically on Wednesday 5:00 PM EST reset.
                   </p>
                 </div>
               ) : (

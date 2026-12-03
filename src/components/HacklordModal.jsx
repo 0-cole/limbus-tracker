@@ -91,7 +91,7 @@ export default function HacklordModal({ isOpen, onClose }) {
             <div className="p-2.5 rounded bg-black/60 border border-red-900/50 text-[11px] font-mono text-red-200 space-y-1">
               <p className="font-bold text-red-400">🚨 WHY YOU ARE OFFICIALLY CHARGED WITH LARPING:</p>
               <p className="text-gray-300">
-                You searched "Hacklord" in a Limbus Company database thinking you could flex secret knowledge about Erlking Heathcliff, Every Catherine, and Forsaken 1x1x1x1 skins. Records Keeper Kenneth intercepted your query immediately.
+                You searched "Hacklord" in a Limbus Company database thinking you could flex secret knowledge about Erlking Heathcliff, Every Catherine, and Forsaken 1x1x1x1 skins. Oversight logged your query immediately.
               </p>
             </div>
           </div>
@@ -99,13 +99,13 @@ export default function HacklordModal({ isOpen, onClose }) {
           {/* Audit Findings */}
           <div className="p-4 rounded-xl bg-[#0f0406] border border-red-950 space-y-1.5">
             <h5 className="text-[11px] font-black uppercase tracking-wider text-red-400">
-              📋 Kenneth's Verified Field Interrogation Notes:
+              Kenneth — Audit Findings
             </h5>
-            <ul className="text-xs text-gray-300 space-y-1 list-disc list-inside">
-              <li>Has zero registered Mirror Dungeon Hard Mode clears on record.</li>
-              <li>Referred to Vergilius as <span className="text-red-300 font-bold">"that angry red guy with the glare"</span>.</li>
-              <li>Thought "Every BrightEyes" was an E.G.O identity for Ishmael.</li>
-              <li>Attempted to bribe Mephistopheles with a bucket of fried chicken (Telamonster special).</li>
+            <ul className="text-xs text-gray-300 font-mono space-y-1 list-disc list-inside">
+              <li>Zero registered Mirror Dungeon Hard Mode clears on file.</li>
+              <li>Referred to Guide Vergilius as <span className="text-red-300 font-bold">"that angry red guy with the glare"</span>.</li>
+              <li>Misclassified "Every BrightEyes" as an E.G.O identity for Sinner 08.</li>
+              <li>Attempted to bribe Mephistopheles personnel with poultry rations (Telamonster special).</li>
             </ul>
           </div>
 

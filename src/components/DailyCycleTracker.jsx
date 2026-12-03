@@ -189,156 +189,135 @@ export default function DailyCycleTracker() {
   };
 
   return (
-    <div className="glass-card p-0 overflow-hidden border-[#c9a84c]/20 h-full flex flex-col">
-      <div className="bg-[#1a1a1a] p-4 border-b border-[#333] flex items-center justify-between flex-wrap gap-2">
-        <h2 className="text-xl font-bold font-limbus text-[#c9a84c] flex items-center gap-2">
-          <CalendarDays size={20} /> Daily Cycle Tracker
+    <div className="glass-card p-0 overflow-hidden h-full flex flex-col">
+      <div className="bg-limbus-surface px-5 py-4 border-b border-limbus-border flex items-center justify-between flex-wrap gap-3">
+        <h2 className="text-sm font-semibold font-limbus uppercase tracking-widest text-limbus-text flex items-center gap-2">
+          <CalendarDays size={16} className="text-limbus-muted" /> Daily Cycle
         </h2>
-        <div className="text-right flex items-center gap-3 flex-wrap">
+        <div className="text-right flex items-center gap-4 flex-wrap">
           <button 
             onClick={() => promptEnkephalinSync('manual')}
-            className="text-xs bg-black/50 hover:bg-black/80 border border-[#444] hover:border-[#c9a84c] px-3 py-1.5 rounded-lg flex items-center gap-2 transition-all text-gray-200 cursor-pointer shadow-sm group"
-            title={`Manager Lv. ${inventory.companyLevel || 35} • Cap: ${inventory.maxEnkephalin || 119} • Click to adjust level or Enkephalin`}
+            className="text-xs bg-[var(--bg-recess)] hover:bg-limbus-card border border-limbus-border hover:border-[var(--border-strong)] px-3 py-1.5 flex items-center gap-2.5 transition-colors text-limbus-text cursor-pointer"
+            title={`Manager Lv. ${inventory.companyLevel || 35} | Cap ${inventory.maxEnkephalin || 119}`}
           >
-            <span className="text-[10px] font-bold text-[#c9a84c] bg-[#c9a84c]/10 border border-[#c9a84c]/30 px-1.5 py-0.5 rounded">
-              Lv. {inventory.companyLevel || 35}
+            <span className="text-[11px] font-mono text-limbus-muted">
+              Lv.{inventory.companyLevel || 35}
             </span>
-            <div className="flex items-center gap-1">
-              <Zap size={13} className="text-[#eab308]" />
-              <span className="font-mono font-bold text-white text-xs">
+            <div className="flex items-center gap-1 font-mono">
+              <Zap size={12} className="text-limbus-muted" />
+              <span className="font-semibold text-limbus-text text-xs">
                 {inventory.enkephalin !== undefined ? inventory.enkephalin : (inventory.maxEnkephalin || 119)}
               </span>
               {(inventory.enkephalin || 0) > (inventory.maxEnkephalin || 119) ? (
-                <span className="text-[9px] bg-amber-500/30 text-amber-300 font-bold px-1 rounded">OVER</span>
+                <span className="text-[10px] text-limbus-muted font-mono">OVER</span>
               ) : (
-                <span className="text-[11px] text-gray-400 font-mono">/{inventory.maxEnkephalin || 119}</span>
+                <span className="text-[11px] text-limbus-muted">/{inventory.maxEnkephalin || 119}</span>
               )}
             </div>
             {!enkephalinCountdown.isFull && (
-              <span className="text-[10px] text-emerald-400/90 font-mono pl-1.5 border-l border-[#333]">
+              <span className="text-[11px] text-limbus-muted font-mono pl-2 border-l border-limbus-border">
                 +{enkephalinCountdown.nextPointStr}
               </span>
             )}
           </button>
-          <div className="text-xs text-gray-400">Daily: <span className="text-white font-mono">{timeUntilDaily}</span></div>
-          <div className="text-xs text-gray-400">MD Reset: <span className="text-[#eab308] font-mono">{timeUntilMd}</span></div>
+          <div className="text-xs text-limbus-muted font-mono">Daily <span className="text-limbus-text">{timeUntilDaily}</span></div>
+          <div className="text-xs text-limbus-muted font-mono">MD <span className="text-limbus-text">{timeUntilMd}</span></div>
         </div>
       </div>
 
       {/* ACTIVE CYCLE DISTINCTION BANNER */}
-      <div className="bg-[#141414] px-4 py-2.5 border-b border-[#2a2a2a] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className={`px-2 py-0.5 rounded font-black uppercase tracking-wider text-[10px] border ${
-            cycleInfo.isAfterResetToday 
-              ? 'bg-purple-950/40 text-purple-300 border-purple-500/40' 
-              : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-          }`}>
-            {cycleInfo.isAfterResetToday ? "Tomorrow's Cycle Active" : "Today's Cycle Active"}
+      <div className="bg-[var(--bg-recess)] px-5 py-3 border-b border-limbus-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="px-2 py-0.5 font-mono uppercase tracking-wider text-[10px] bg-[var(--active-bg)] text-[var(--active-fg)] font-semibold">
+            {cycleInfo.isAfterResetToday ? "Next Cycle" : "Active Cycle"}
           </span>
-          <span className="text-white font-bold">
-            Cycle: <span className="text-[#c9a84c]">{cycleInfo.cycleDateLabel}</span>
+          <span className="text-limbus-text font-mono">
+            {cycleInfo.cycleDateLabel}
           </span>
-          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${
-            cycleInfo.isPreResetWindow 
-              ? 'text-cyan-300 bg-cyan-950/60 border-cyan-500/40' 
-              : 'text-indigo-300 bg-indigo-950/60 border-indigo-500/40'
-          }`}>
+          <span className="text-[11px] font-mono px-2 py-0.5 border border-limbus-border text-limbus-muted bg-limbus-surface">
             {cycleInfo.windowPhase} ({cycleInfo.windowTimeRange})
           </span>
-          <span className="text-gray-400 text-[11px]">
-            ({cycleInfo.isAfterResetToday 
-              ? `Rolled over at ${cycleInfo.startLocalTime} local / 06:00 KST` 
-              : `Active until ${cycleInfo.resetLocalTime} local / 06:00 KST`})
+          <span className="text-limbus-muted text-[11px] font-mono">
+            {cycleInfo.isAfterResetToday 
+              ? `Since ${cycleInfo.startLocalTime} / 06:00 KST` 
+              : `Until ${cycleInfo.resetLocalTime} / 06:00 KST`}
           </span>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-gray-300">
-          <span className="text-gray-400">Resets In:</span>
-          <span className="font-mono font-bold text-amber-400">{cycleInfo.remainingStr}</span>
-          <div className="relative group cursor-pointer text-gray-400 hover:text-white">
-            <span className="inline-flex items-center justify-center w-4 h-4 rounded-full border border-gray-600 hover:border-amber-400 text-[10px] font-bold">?</span>
-            <div className="absolute right-0 top-6 z-50 w-80 p-3 rounded-lg bg-[#1a1a1a] border border-[#444] shadow-2xl text-[11px] text-gray-300 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none leading-relaxed">
-              <p className="font-bold text-[#c9a84c] mb-1">Server Day vs. Local Time (5:00 PM Reset)</p>
-              <p className="mb-1.5">Limbus Company operates on <strong>Korea Standard Time (06:00 KST)</strong>, which corresponds to <strong>{cycleInfo.resetLocalTime} Local Time</strong>.</p>
-              <p className="mb-1.5">{cycleInfo.isAfterResetToday 
-                ? `Since ${cycleInfo.startLocalTime} has passed, the server has already rolled over into tomorrow's cycle (${cycleInfo.cycleDayName}). Any missions you complete from now until ${cycleInfo.resetLocalTime} tomorrow count towards this cycle!` 
-                : `You are currently in ${cycleInfo.cycleDayName}'s cycle. It will reset today at ${cycleInfo.resetLocalTime} into tomorrow's cycle.`}</p>
-              <p className="text-gray-400 text-[10px]">Your daily missions and mirror dungeon logs are tied directly to this official cycle so you never lose progress across resets.</p>
+        <div className="flex items-center gap-2 text-[11px] text-limbus-muted font-mono shrink-0">
+          <span>Reset</span>
+          <span className="text-limbus-text font-semibold">{cycleInfo.remainingStr}</span>
+          <div className="relative group cursor-pointer text-limbus-muted hover:text-limbus-text">
+            <span className="inline-flex items-center justify-center w-4 h-4 border border-limbus-border text-[10px]">?</span>
+            <div className="absolute right-0 top-6 z-50 w-72 p-3.5 bg-limbus-card border border-[var(--border-strong)] text-[11px] text-limbus-muted opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none leading-relaxed font-sans">
+              <p className="font-mono font-semibold text-limbus-text mb-1.5 uppercase tracking-wider">Server Cycle (06:00 KST)</p>
+              <p className="mb-1.5">Daily reset occurs at 06:00 KST ({cycleInfo.resetLocalTime} local).</p>
+              <p>{cycleInfo.isAfterResetToday 
+                ? `Current entries count toward ${cycleInfo.cycleDayName}'s cycle until ${cycleInfo.resetLocalTime} tomorrow.` 
+                : `Current entries count toward ${cycleInfo.cycleDayName}'s cycle until ${cycleInfo.resetLocalTime} today.`}</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="p-6 space-y-6 flex-1 flex flex-col justify-start">
+      <div className="p-6 space-y-5 flex-1 flex flex-col justify-start">
         
         {/* REQUIRED MD TODAY SECTION */}
-        <div className={`p-4 rounded-xl border transition-all ${
+        <div className={`p-5 border transition-colors ${
           isMdCompletedToday 
-            ? 'bg-[#c9a84c]/10 border-[#c9a84c]/50' 
-            : isMdInProgress
-              ? 'bg-amber-950/20 border-amber-500/50'
-              : mdRequiredToday 
-                ? 'bg-red-950/20 border-red-900/50' 
-                : 'glass-card bg-limbus-card border border-limbus-border/60'
+            ? 'bg-limbus-surface border-[var(--status-ok)]' 
+            : 'bg-[var(--bg-recess)] border-[var(--border-strong)]'
         }`}>
-          <div className="flex items-center justify-between">
-            <div className="flex-1 pr-4">
-              <div className="flex items-center gap-2 mb-1">
-                <Flame size={18} className={isMdCompletedToday ? 'text-[#c9a84c]' : isMdInProgress ? 'text-amber-400' : mdRequiredToday ? 'text-red-500' : 'text-gray-500'} />
-                <h3 className="font-bold text-lg text-white">
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1.5">
+                <Flame size={16} className={isMdCompletedToday ? 'text-[var(--status-ok)]' : 'text-limbus-muted'} />
+                <h3 className="font-semibold text-base text-limbus-text">
                   {isMdCompletedToday 
-                    ? "Today's Mirror Dungeon Completed" 
+                    ? "Mirror Dungeon Complete" 
                     : isMdInProgress
-                      ? `Today's Mirror Dungeon: In Progress (${todayRuns.length}/${totalRequiredMd} Runs)`
+                      ? `Mirror Dungeon (${todayRuns.length}/${totalRequiredMd})`
                       : mdRequiredToday 
-                        ? "Did you do your Mirror Dungeon today?" 
-                        : "No Required MD Today (Rest Day)"}
+                        ? "Mirror Dungeon Due" 
+                        : "No Mirror Dungeon Scheduled"}
                 </h3>
               </div>
               
               {mdRequiredToday ? (
                 <div>
-                  <p className="text-xs text-gray-400 mb-2">
+                  <p className="text-xs text-limbus-muted mb-2.5 leading-relaxed">
                     {isMdCompletedToday 
-                      ? `Marked done (${todayRuns.length}/${totalRequiredMd} runs)! BP EXP and weekly bonuses have been updated.` 
+                      ? `${todayRuns.length}/${totalRequiredMd} logged. Pass EXP and weekly bonuses updated.` 
                       : isMdInProgress
-                        ? `${todayRuns.length} of ${totalRequiredMd} runs logged today (${totalRequiredMd - todayRuns.length} remaining):`
-                        : `Roadmap requires ${totalRequiredMd}x run(s) today:`}
+                        ? `${totalRequiredMd - todayRuns.length} run(s) remaining for this cycle.`
+                        : `Required today: ${totalRequiredMd} run(s).`}
                   </p>
                   {isMdCompletedToday ? (
                     <div className="flex flex-wrap gap-2">
                       {todayRuns.map((r, i) => (
-                        <span key={i} className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                        <span key={i} className="text-xs font-mono px-2.5 py-1 bg-limbus-card text-limbus-text border border-limbus-border flex items-center gap-1.5">
                           <span>{r.label || r.type}</span>
-                          <span className="text-[10px] text-emerald-400/80">({r.exp} EXP)</span>
+                          <span className="text-[11px] text-limbus-muted">+{r.exp} EXP</span>
                         </span>
                       ))}
                     </div>
                   ) : isMdInProgress ? (
-                    <div className="space-y-1.5">
+                    <div className="space-y-2">
                       {todayRuns.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 items-center">
-                          <span className="text-[10px] text-emerald-400 font-bold uppercase">Logged:</span>
+                        <div className="flex flex-wrap gap-2 items-center">
+                          <span className="text-[10px] text-limbus-muted font-mono uppercase">Logged:</span>
                           {todayRuns.map((r, i) => (
-                            <span key={i} className="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950/40 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
-                              <span>{r.label || r.type}</span>
-                              <span className="text-[10px] text-emerald-400/80">({r.exp} EXP)</span>
+                            <span key={i} className="text-xs font-mono px-2.5 py-0.5 bg-limbus-card text-limbus-text border border-limbus-border">
+                              {r.label || r.type} (+{r.exp} EXP)
                             </span>
                           ))}
                         </div>
                       )}
                       {todayRoadmap.runsList && todayRoadmap.runsList.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 items-center">
-                          <span className="text-[10px] text-amber-400 font-bold uppercase">Remaining:</span>
+                        <div className="flex flex-wrap gap-2 items-center">
+                          <span className="text-[10px] text-limbus-muted font-mono uppercase">Remaining:</span>
                           {todayRoadmap.runsList.map((run, i) => (
-                            <span key={i} className={`text-xs font-bold px-2 py-0.5 rounded flex items-center gap-1 ${
-                              run.type === 'Hard Bonus' 
-                                ? 'bg-[#ef4444]/20 text-[#ef4444] border border-[#ef4444]/30' 
-                                : run.type === 'Normal Bonus' 
-                                  ? 'bg-[#c9a84c]/20 text-[#eab308] border border-[#c9a84c]/30' 
-                                  : 'bg-[#333] text-gray-300'
-                            }`}>
-                              <span>{run.type}</span>
-                              <span className="text-[10px] text-gray-400">({run.exp} EXP • {run.modules} mod)</span>
+                            <span key={i} className="text-xs font-mono px-2.5 py-0.5 bg-limbus-surface text-limbus-text border border-limbus-border">
+                              {run.type} ({run.exp} EXP / {run.modules} mod)
                             </span>
                           ))}
                         </div>
@@ -347,62 +326,53 @@ export default function DailyCycleTracker() {
                   ) : (
                     <div className="flex flex-wrap gap-2">
                       {todayRoadmap.runsList?.map((run, i) => (
-                        <span key={i} className={`text-xs font-bold px-2 py-0.5 rounded flex items-center gap-1 ${
-                          run.type === 'Hard Bonus' 
-                            ? 'bg-[#ef4444]/20 text-[#ef4444] border border-[#ef4444]/30' 
-                            : run.type === 'Normal Bonus' 
-                              ? 'bg-[#c9a84c]/20 text-[#eab308] border border-[#c9a84c]/30' 
-                              : 'bg-[#333] text-gray-300'
-                        }`}>
-                          <span>{run.type}</span>
-                          <span className="text-[10px] text-gray-400">({run.exp} EXP • {run.modules} mod)</span>
+                        <span key={i} className="text-xs font-mono px-2.5 py-1 bg-limbus-surface text-limbus-text border border-limbus-border">
+                          {run.type} ({run.exp} EXP / {run.modules} mod)
                         </span>
                       ))}
                     </div>
                   )}
                 </div>
               ) : (
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-limbus-muted leading-relaxed">
                   {isMdCompletedToday 
-                    ? "You logged extra runs today! Schedule adjusted accordingly." 
-                    : "You are on pace. Feel free to rest or log an extra run below."}
+                    ? "Extra run logged. Schedule updated." 
+                    : "On pace. Optional runs can be logged below."}
                 </p>
               )}
             </div>
 
             <button 
               onClick={handleToggleRequiredMd}
-              className={`w-12 h-12 rounded-full border-2 shrink-0 flex items-center justify-center transition-all ${
+              className={`w-11 h-11 border shrink-0 flex items-center justify-center transition-colors cursor-pointer ${
                 isMdCompletedToday 
-                  ? 'bg-[#c9a84c] border-[#c9a84c] text-black shadow-[0_0_15px_rgba(201,168,76,0.4)] cursor-pointer' 
-                  : isMdInProgress
-                    ? 'border-amber-400 hover:border-[#c9a84c] text-amber-400/50 hover:text-white cursor-pointer'
-                    : 'border-gray-500 hover:border-[#c9a84c] text-transparent hover:text-white cursor-pointer'
+                  ? 'bg-[var(--active-bg)] border-[var(--active-bg)] text-[var(--active-fg)]' 
+                  : 'bg-limbus-surface border-[var(--border-strong)] text-transparent hover:text-limbus-muted'
               }`}
-              title={isMdCompletedToday ? "Click to undo today's completion" : isMdInProgress ? `Click to log remaining ${totalRequiredMd - todayRuns.length} run(s)` : "Click to mark completed"}
+              title={isMdCompletedToday ? "Undo completion" : "Mark complete"}
             >
-              <CheckCircle size={26} className={isMdCompletedToday ? 'text-black' : isMdInProgress ? 'text-amber-400' : ''} />
+              <CheckCircle size={20} className={isMdCompletedToday ? 'text-[var(--active-fg)]' : ''} />
             </button>
           </div>
         </div>
 
         {/* LOG A RUN (MANUAL / AD-HOC LOGGING) */}
-        <div className="glass-card bg-limbus-card border border-limbus-border/60 rounded-xl p-4">
-          <div className="flex justify-between items-center mb-3">
+        <div className="glass-card p-4">
+          <div className="flex justify-between items-center gap-3">
             <div>
-              <h4 className="font-bold text-sm text-limbus-text flex items-center gap-2">
-                <Swords size={16} className="text-[#c9a84c]" /> Log a Mirror Dungeon Run
+              <h4 className="font-semibold text-sm text-limbus-text flex items-center gap-2">
+                <Swords size={15} className="text-limbus-muted" /> Log Mirror Dungeon Run
               </h4>
-              <p className="text-[11px] text-limbus-muted">
-                Weekly Bonuses Remaining: <span className="font-bold text-[#eab308]">{bonusesAvailable} / 3</span>
+              <p className="text-xs text-limbus-muted mt-0.5 font-mono">
+                Weekly bonuses: {bonusesAvailable} / 3
               </p>
             </div>
             <button 
               type="button"
               onClick={() => setShowManualLogger(!showManualLogger)} 
-              className="btn-inline text-xs text-[#c9a84c] hover:underline font-bold cursor-pointer"
+              className="btn-inline px-3 py-1.5 text-xs font-mono text-limbus-text bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] cursor-pointer shrink-0"
             >
-              {showManualLogger ? 'Hide Options' : '+ Quick Log'}
+              {showManualLogger ? 'Close' : '+ Log Run'}
             </button>
           </div>
 
@@ -486,10 +456,11 @@ export default function DailyCycleTracker() {
                     <span className="text-green-400 font-bold">+{run.exp} EXP</span>
                     <button 
                       onClick={() => undoMdRun(run.id)}
-                      className="text-gray-500 hover:text-red-400 ml-1 transition-colors"
-                      title="Undo this run"
+                      className="text-limbus-muted hover:text-[var(--status-alert)] ml-1 transition-colors cursor-pointer"
+                      title="Undo run"
                     >
-                                          </button>
+                      <X size={12} />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -498,22 +469,22 @@ export default function DailyCycleTracker() {
         </div>
 
         {/* LOG EGOSHARDS & CRATES TODAY */}
-        <div className="glass-card bg-limbus-card border border-limbus-border/60 rounded-xl p-4">
-          <div className="flex justify-between items-center mb-3">
+        <div className="glass-card p-4">
+          <div className="flex justify-between items-center gap-3">
             <div>
-              <h4 className="font-bold text-sm text-limbus-text flex items-center gap-2">
-                <PackagePlus size={16} className="text-[#c9a84c]" /> Egoshard Crates & Shard Manager
+              <h4 className="font-semibold text-sm text-limbus-text flex items-center gap-2">
+                <PackagePlus size={15} className="text-limbus-muted" /> Crates &amp; Shards
               </h4>
-              <p className="text-[11px] text-limbus-muted">
-                Open owned Nominable Crates for Sinners, or record extra drops from events and extractions.
+              <p className="text-xs text-limbus-muted mt-0.5">
+                Open crates or log shard drops.
               </p>
             </div>
             <button 
               type="button"
               onClick={() => setShowShardLogger(!showShardLogger)} 
-              className="btn-inline text-xs text-[#c9a84c] hover:underline font-bold cursor-pointer"
+              className="btn-inline px-3 py-1.5 text-xs font-mono text-limbus-text bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] cursor-pointer shrink-0"
             >
-              {showShardLogger ? 'Hide Options' : '+ Open Crates / Log Shards'}
+              {showShardLogger ? 'Close' : '+ Log Shards'}
             </button>
           </div>
 
@@ -818,10 +789,11 @@ export default function DailyCycleTracker() {
                           updateScheduleState({ todayLoggedShards: newLogged });
                         }
                       }}
-                      className="text-gray-500 hover:text-red-400 ml-1 transition-colors"
-                      title="Undo this shard entry"
+                      className="text-limbus-muted hover:text-[var(--status-alert)] ml-1 transition-colors cursor-pointer"
+                      title="Undo entry"
                     >
-                                          </button>
+                      <X size={12} />
+                    </button>
                   </div>
                 ))}
               </div>
@@ -830,14 +802,14 @@ export default function DailyCycleTracker() {
         </div>
 
         {/* DAILY MISSIONS (5 STEPS) */}
-        <div className={`p-4 rounded-xl border transition-all ${scheduleState.dailiesProgress >= 5 ? 'bg-limbus-accent/15 border-limbus-accent' : 'glass-card bg-limbus-card border border-limbus-border/60'}`}>
-          <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <div className={`p-5 border transition-colors ${scheduleState.dailiesProgress >= 5 ? 'bg-limbus-surface border-[var(--status-ok)]' : 'glass-card'}`}>
+          <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
             <div>
-              <h3 className="font-bold text-lg text-limbus-text flex items-center gap-2">
-                <Target size={18} className="text-[#c9a84c]" /> Daily Missions
+              <h3 className="font-mono font-semibold text-sm uppercase tracking-widest text-limbus-text flex items-center gap-2">
+                <Target size={15} className="text-limbus-muted" /> Daily Missions
               </h3>
-              <p className="text-xs text-limbus-muted mt-0.5">
-                10 Pass EXP total (+2 EXP per mission). Thread Lux is always 2 Modules (40 Enk); EXP Lux is 2–3 Modules (40–60 Enk depending on Canto level).
+              <p className="text-xs text-limbus-muted mt-1">
+                10 EXP total (+2 each). Thread Lux: 2 mod. EXP Lux: 2-3 mod.
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -848,16 +820,12 @@ export default function DailyCycleTracker() {
                   useStore.getState().setAllDailyMissions(!allDone);
                   if (!allDone) promptEnkephalinSync('dailies');
                 }}
-                className={`btn-inline px-2.5 py-1 text-xs font-bold rounded border transition-all cursor-pointer ${
-                  scheduleState.dailiesProgress >= 5
-                    ? 'bg-red-950/30 border-red-800/60 text-red-400 hover:bg-red-900/40'
-                    : 'bg-[#c9a84c]/20 border-[#c9a84c]/40 text-[#eab308] hover:bg-[#c9a84c]/30'
-                }`}
+                className="btn-inline px-3 py-1.5 text-xs font-mono border border-limbus-border hover:border-[var(--border-strong)] bg-[var(--bg-recess)] text-limbus-text transition-colors cursor-pointer"
               >
-                {scheduleState.dailiesProgress >= 5 ? 'Reset All Dailies' : 'Complete All 5 (+10 EXP)'}
+                {scheduleState.dailiesProgress >= 5 ? 'Reset Dailies' : 'Complete All (+10 EXP)'}
               </button>
-              <div className="text-2xl font-black text-[#c9a84c]">
-                {scheduleState.dailiesProgress} <span className="text-lg text-limbus-muted">/ 5</span>
+              <div className="text-xl font-mono font-semibold text-limbus-text">
+                {scheduleState.dailiesProgress} <span className="text-sm text-limbus-muted">/ 5</span>
               </div>
             </div>
           </div>
@@ -985,14 +953,14 @@ export default function DailyCycleTracker() {
         </div>
 
         {/* WEEKLIES SECTION (5 MISSIONS, 4 EXP EACH = 20 EXP TOTAL) */}
-        <div className={`p-4 rounded-xl border transition-all ${scheduleState.weekliesDone ? 'bg-limbus-accent/15 border-limbus-accent' : 'glass-card bg-limbus-card border border-limbus-border/60'}`}>
-          <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
+        <div className={`p-5 border transition-colors ${scheduleState.weekliesDone ? 'bg-limbus-surface border-[var(--status-ok)]' : 'glass-card'}`}>
+          <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
             <div>
-              <h3 className="font-bold text-lg text-limbus-text flex items-center gap-2">
-                <Target size={18} className="text-[#c9a84c]" /> Weekly Missions
+              <h3 className="font-mono font-semibold text-sm uppercase tracking-widest text-limbus-text flex items-center gap-2">
+                <Target size={15} className="text-limbus-muted" /> Weekly Missions
               </h3>
-              <p className="text-xs text-limbus-muted mt-0.5">
-                20 Pass EXP total (+4 EXP per mission). Resets every Thursday at 06:00 KST / 21:00 UTC.
+              <p className="text-xs text-limbus-muted mt-1">
+                20 EXP total (+4 each). Resets Thursday 06:00 KST.
               </p>
             </div>
             <div className="flex items-center gap-3">
@@ -1002,16 +970,12 @@ export default function DailyCycleTracker() {
                   const allDone = scheduleState.weekliesDone || (scheduleState.weekliesProgress >= 5);
                   setAllWeeklyMissions(!allDone);
                 }}
-                className={`btn-inline px-2.5 py-1 text-xs font-bold rounded border transition-all cursor-pointer ${
-                  scheduleState.weekliesDone || (scheduleState.weekliesProgress >= 5)
-                    ? 'bg-red-950/30 border-red-800/60 text-red-400 hover:bg-red-900/40'
-                    : 'bg-[#c9a84c]/20 border-[#c9a84c]/40 text-[#eab308] hover:bg-[#c9a84c]/30'
-                }`}
+                className="btn-inline px-3 py-1.5 text-xs font-mono border border-limbus-border hover:border-[var(--border-strong)] bg-[var(--bg-recess)] text-limbus-text transition-colors cursor-pointer"
               >
-                {scheduleState.weekliesDone || (scheduleState.weekliesProgress >= 5) ? 'Reset All Weeklies' : 'Complete All 5 (+20 EXP)'}
+                {scheduleState.weekliesDone || (scheduleState.weekliesProgress >= 5) ? 'Reset Weeklies' : 'Complete All (+20 EXP)'}
               </button>
-              <div className="text-2xl font-black text-[#c9a84c]">
-                {scheduleState.weekliesProgress !== undefined ? scheduleState.weekliesProgress : (scheduleState.weekliesDone ? 5 : 0)} <span className="text-lg text-limbus-muted">/ 5</span>
+              <div className="text-xl font-mono font-semibold text-limbus-text">
+                {scheduleState.weekliesProgress !== undefined ? scheduleState.weekliesProgress : (scheduleState.weekliesDone ? 5 : 0)} <span className="text-sm text-limbus-muted">/ 5</span>
               </div>
             </div>
           </div>
@@ -1083,8 +1047,8 @@ export default function DailyCycleTracker() {
               </button>
             </div>
 
-            <p className="text-xs text-gray-300 leading-relaxed">
-              Set your Company Level to auto-balance your official Enkephalin cap, and update your current Enkephalin (including overfilled energy from level-ups or boxes).
+            <p className="text-xs text-limbus-muted leading-relaxed">
+              Set Company Level to calculate cap, then enter current Enkephalin.
             </p>
 
             {/* SECTION 1: COMPANY LEVEL INPUT & AUTO-BALANCED CAP */}

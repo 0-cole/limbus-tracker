@@ -90,12 +90,12 @@ function SecondTrumpetModal({ onClose }) {
           </div>
 
           {/* Kenneth Memo */}
-          <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-800/40">
-            <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-              📋 Records Keeper Kenneth — Emergency Radio Broadcast
+          <div className="p-4 bg-[#1a1a18] border border-[#3a3a35]">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#b5b2a8] block mb-1.5 font-mono">
+              Kenneth — Oversight Directive
             </span>
-            <p className="text-xs italic text-gray-200 font-mono leading-relaxed">
-              "DANTE! WHAT BUTTON COMBINATION DID YOU JUST MASH INTO THE MEPHISTOPHELES NAVIGATION COMPUTER?! The emergency sirens are echoing through all 26 Districts! Charon just blew past a K Corp checkpoint at 120 MPH shouting 'Fast bus!' and Corporate is calling my personal phone! HIT THE DISENGAGE BUTTON BEFORE WE GET BOMBED FROM ORBIT!"
+            <p className="text-xs text-[#d6d4cc] font-mono leading-relaxed">
+              "Unauthorized override sequence logged. Sirens are active across all sectors. Disengage the protocol now. This incident has been entered into your record."
             </p>
           </div>
         </div>

@@ -198,10 +198,10 @@ export default function SanchoModal({ onClose }) {
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
                 <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-                  📋 Records Keeper Kenneth — Strictly Confidential
+                  Kenneth — Restricted Record
                 </span>
-                <p className="text-gray-300 italic font-mono leading-relaxed">
-                  "Dante, if Don Quixote realizes she is a centuries-old Bloodfiend royalty during our lunch break, Mephistopheles is doomed. Keep her supplied with hero comic books and whatever snacks she wants. Do NOT let her take off those boots!"
+                <p className="text-gray-300 font-mono leading-relaxed">
+                  "Sinner 03 holds a sealed Bloodfiend designation. Standard footwear must remain equipped at all times during transit and combat. Any deviation from baseline persona is to be logged immediately."
                 </p>
               </div>
             </div>

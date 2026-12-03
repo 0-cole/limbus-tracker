@@ -21,10 +21,10 @@ export default function GasterApologyModal({ isOpen, onClose }) {
             </div>
             <div>
               <h3 className="font-limbus text-xs sm:text-sm font-bold text-amber-300 tracking-wider flex items-center gap-2">
-                <span>📋 Senior Archivist Kenneth — Urgent Diagnostic Notice</span>
+                <span>Kenneth — Post-Incident Notice</span>
               </h3>
               <p className="text-[10px] font-mono text-amber-400/70">
-                LCB Records & After-Action Division • [POST-INCIDENT PROTOCOL]
+                LCB Oversight & Records Division • [POST-INCIDENT PROTOCOL]
               </p>
             </div>
           </div>
@@ -49,31 +49,31 @@ export default function GasterApologyModal({ isOpen, onClose }) {
             </span>
           </div>
 
-          {/* Kenneth's Frantic Narrative */}
+          {/* Kenneth's Post-Incident Record */}
           <div className="space-y-3 text-xs leading-relaxed text-gray-300">
-            <p className="font-semibold text-amber-200 italic font-mono">
-              "D-Dante?! Manager Dante, please tell me you're picking this up through the executive radio?!"
+            <p className="font-semibold text-amber-200 font-mono">
+              "Anomaly logged. Registry restored. Incident 0x564F4944 is now on file."
             </p>
             <p>
-              *ragged breathing over heavy radio static* ...The entire Mephistopheles terminal just experienced a complete, unexplainable reality crash. All internal photon sensors plummeted to absolute negative readings, the navigation radar froze, and Charon wouldn't stop shouting about <span className="text-white font-mono bg-black/60 px-1 py-0.5 rounded">"hands speaking in the windshield"</span>!
+              The Mephistopheles terminal experienced an unscheduled system halt. Internal photon sensors recorded negative output, navigation telemetry stalled, and Driver Charon reported visual anomalies on the forward glass (<span className="text-white font-mono bg-black/60 px-1 py-0.5 rounded">"hands speaking in the windshield"</span>).
             </p>
             <p>
-              I was sitting at my desk cataloging Mirror Dungeon supply tickets when every single monitor in the archives suddenly flickered pitch black, displayed endless rows of alien glyphs, and the viewport glass physically looked like it split into jagged halves! Corporate's central mainframe nearly dispatched a containment sweep to District 4!
+              Archive monitors displayed unindexed glyphs before losing power. Corporate mainframe flagged the disruption as a containment event in District 4.
             </p>
             <div className="p-3.5 rounded-xl bg-red-950/30 border border-red-800/40 text-red-300 space-y-1.5 font-mono text-[11px]">
               <div className="flex items-center gap-1.5 font-bold text-red-400">
                 <ShieldAlert size={14} />
-                <span>ARCHIVAL INVESTIGATION NOTE:</span>
+                <span>OVERSIGHT AUDIT NOTE:</span>
               </div>
               <p>
-                "I caught a glimpse of the memory stack right before the power cut out. It originated from an unindexed dossier in the identities database. Dante... I swear on my life, <strong>I did not write or upload whatever that was</strong>. That record doesn't follow any known City or Wing classification."
+                "Memory stack inspection traced the fault to an unindexed record inside the identity database. This entry was <strong>not authored, approved, or filed by Oversight</strong>. Its format matches no registered City or Wing taxonomy."
               </p>
             </div>
             <p>
-              I have immediately executed a permanent hard-purge of that anomalous query. The corrupted dossier has been completely severed from the search registry so nobody ever clicks it again.
+              A permanent purge of the anomalous query has been executed. All index pointers to the corrupted entry have been severed.
             </p>
-            <p className="text-gray-400 text-[11px] italic">
-              Please, Manager... I've had two panic attacks and three cups of lukewarm instant coffee today. Let's just pretend this never happened before Vergilius demands an official written autopsy.
+            <p className="text-gray-400 text-[11px] font-mono">
+              Audit closed. Do not attempt to reconstruct the purged record. Resume standard operations.
             </p>
           </div>
         </div>

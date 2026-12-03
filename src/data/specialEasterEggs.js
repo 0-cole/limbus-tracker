@@ -22,7 +22,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Degraded Fairy', type: 'Status', desc: 'Infuses target with Fairy; every time they move or take action, they suffer piercing damage.', coins: 'Passive', effect: 'Fairy Damage on Clash' },
       { name: 'Degraded Pillar', type: 'Special', desc: 'Manifests a monolithic block of ancient Head Singularity matter to crush incoming attacks.', coins: '1 Heavy Coin', effect: 'Clash Power +10' }
     ],
-    kennethNote: "An Arbiter of the Head?! Why is she filed under general identities?! If A or C Corp detects this dossier in our cloud cache, they won't just fire me—they will disintegrate the entire bus into subatomic dust. Do NOT click on her floor.",
+    kennethNote: "Unauthorized Arbiter record detected in general index. Retain for reference only. Do not trigger A Corp or C Corp audit flags.",
     themeColors: {
       border: 'border-amber-500',
       shadow: 'shadow-[0_0_40px_rgba(245,158,11,0.4)]',
@@ -50,7 +50,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Matchstick Sparks', type: 'Burn', desc: 'Ignites target with fiery determination, building stacking burn intensity.', coins: '3 Coins', effect: 'Inflicts 4 Burn' },
       { name: 'Wingbeat Flurry', type: 'Pierce', desc: 'Strikes repeatedly with the relentless wings of historical record.', coins: '4 Coins', effect: 'Heal SP on Hit' }
     ],
-    kennethNote: "She keeps submitting daily progress logs three minutes early. I don't know whether to applaud her work ethic or cry because her paperwork creates five extra audit trails for my desk.",
+    kennethNote: "Floor of History lead. Submits operational logs ahead of schedule, generating redundant audit queues. Noted.",
     themeColors: {
       border: 'border-amber-600',
       shadow: 'shadow-[0_0_35px_rgba(217,119,6,0.35)]',
@@ -78,7 +78,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Dark Regret Surge', type: 'Blunt', desc: 'Unleashes stored kinetic discharge with blinding velocity.', coins: '3 Coins', effect: 'Inflicts 3 Paralyze' },
       { name: 'Methodical Audit', type: 'Passive', desc: 'Calculates enemy attack frames to ensure flawless parry opportunities.', coins: 'Passive', effect: 'Parry Power +3' }
     ],
-    kennethNote: "Yesod rejected my quarterly report because my coffee stain was 0.4 millimeters outside the margin. I respect the dedication, but I also want to throw my stapler into the sun.",
+    kennethNote: "Floor of Technology lead. Strict procedural compliance. Rejected prior quarterly filing over a 0.4mm margin defect.",
     themeColors: {
       border: 'border-purple-600',
       shadow: 'shadow-[0_0_35px_rgba(147,51,234,0.35)]',
@@ -106,7 +106,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Wrathful Temper', type: 'Pierce', desc: 'Fierce flurry of strikes fueled by stubborn determination.', coins: '3 Coins', effect: 'Damage +25% on low HP' },
       { name: 'In The Name of Love', type: 'Special', desc: 'Channeled magical light that cleanses negative status effects from the squad.', coins: '1 Coin', effect: 'Cleanse 2 Sinking / Tremor' }
     ],
-    kennethNote: "She caught me crying under my desk during the server migration and handed me a juice box. She called me a slacker, but she didn't file a complaint. 10/10 librarian.",
+    kennethNote: "Floor of Natural Sciences lead. Direct demeanor, high reliability. No formal infractions recorded.",
     themeColors: {
       border: 'border-yellow-500',
       shadow: 'shadow-[0_0_35px_rgba(234,179,8,0.35)]',
@@ -134,7 +134,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Confession of Faith', type: 'Status', desc: 'Restores allies while increasing their devotion and clash defense.', coins: 'Passive', effect: 'Defense Power Up +3' },
       { name: 'Twelfth Apostle Bell', type: 'Special', desc: 'Rings the deep bell of judgment, dealing damage proportional to enemy sins.', coins: '1 Heavy Coin', effect: 'Pale Damage Burst' }
     ],
-    kennethNote: "His floor literally controls time. Can he please rewind my work day so I can sleep for twelve hours? I asked him and he just stared at his pocket watch and prayed for me.",
+    kennethNote: "Floor of Religion lead. Temporal control capability verified. Requests to alter standard shift duration remain denied.",
     themeColors: {
       border: 'border-blue-400',
       shadow: 'shadow-[0_0_35px_rgba(96,165,250,0.35)]',
@@ -166,7 +166,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Serum K: Instant Regeneration', type: 'Heal', desc: 'Injects K Corp nano-ampules to restore all lost vitality in milliseconds.', coins: 'Passive', effect: 'Heals 50% Max HP' },
       { name: 'Serum R: Acceleration Claws', type: 'Slash', desc: 'Rips through flesh and steel at relativistic speeds.', coins: '4 Coins', effect: 'Massive Bleed & Rupture' }
     ],
-    kennethNote: "A CLAW?! WHY IS THERE A CLAW IN THE BUS SEARCH BAR?! If Charon sees him outside the window she's going to hit the accelerator and ram him at 120 MPH and I will have to explain vehicular manslaughter of a Head agent to Corporate.",
+    kennethNote: "Head executioner telemetry present in search directory. Keep terminal traffic clear of district enforcement channels.",
     themeColors: {
       border: 'border-red-600',
       shadow: 'shadow-[0_0_45px_rgba(220,38,38,0.5)]',
@@ -194,7 +194,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Singularity Command', type: 'Special', desc: 'Deactivates enemy E.G.O and passive traits by executive order.', coins: 'Passive', effect: 'Suppresses Passives' },
       { name: 'Execution Decree', type: 'Pierce', desc: 'A point-blank kinetic blast that dismantles defensive stances.', coins: '2 Heavy Coins', effect: 'Stagger Burst' }
     ],
-    kennethNote: "Zena gave me a headache just looking at her telemetry readings. If an Arbiter enters the bus, I'm hiding inside Dante's clock compartment and refusing to come out.",
+    kennethNote: "Active Arbiter record. Unimpeded Singularity authority confirmed. Minimize exposure and close dossier after review.",
     themeColors: {
       border: 'border-amber-400',
       shadow: 'shadow-[0_0_45px_rgba(251,191,36,0.45)]',
@@ -223,7 +223,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Blunt Stance: Great Earth', type: 'Blunt', desc: 'Switches to heavy gauntlets, staggering targets instantly.', coins: '2 Coins', effect: 'Stagger Damage +15' },
       { name: 'Guard Stance: Mirage Defense', type: 'Defense', desc: 'Phases out of linear reality to deflect all incoming strikes.', coins: 'Passive', effect: 'Complete Immunity to Status' }
     ],
-    kennethNote: "She just teleported through my office wall, stole my lukewarm mug of tea, whispered something about 'a timeline where Dante bought the good biscuits', and vanished into thin air. I hate Color Fixers.",
+    kennethNote: "Color Fixer Iori. Unscheduled dimensional transit recorded inside Records sector. Security logs updated accordingly.",
     themeColors: {
       border: 'border-violet-500',
       shadow: 'shadow-[0_0_40px_rgba(139,92,246,0.4)]',
@@ -251,7 +251,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Allegro Tempo', type: 'Buff', desc: 'Speeds up the Ensemble’s movement to hyper-sonic rhythm.', coins: '2 Coins', effect: 'Team Speed +3' },
       { name: 'Grand Finale Crescendo', type: 'Special', desc: 'Conducts a catastrophic vibration blast across all targets.', coins: '1 Heavy Coin', effect: 'Mass Tremor Burst' }
     ],
-    kennethNote: "Roland started vibrating with homicidal fury the moment someone typed 'Argalia' into the search bar. Heathcliff had to physically tackle Roland back onto the bus sofa.",
+    kennethNote: "Color Fixer Argalia. High-risk distortion entry. Triggers immediate hostility among Library personnel. Restrict access.",
     themeColors: {
       border: 'border-cyan-500',
       shadow: 'shadow-[0_0_40px_rgba(6,182,212,0.4)]',
@@ -279,7 +279,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Raging Dragon Claw', type: 'Slash', desc: 'Sweeps across the field with halberds wrapped in roaring flame.', coins: '4 Coins', effect: 'Burn Potency +5' },
       { name: 'Unshakable Will', type: 'Passive', desc: 'Immune to emotional dissolution, stagger, or panic.', coins: 'Passive', effect: 'Cannot Panic / Burn Boost' }
     ],
-    kennethNote: "Director Xiao is terrifying. She looked at our fire extinguisher and said it was an insult to combat combustion. I am keeping three buckets of sand near my terminal at all times.",
+    kennethNote: "Liu Association Section 1 Director. Complete Effloresced E.G.O confirmed. Standard bus fire suppression rated insufficient.",
     themeColors: {
       border: 'border-orange-500',
       shadow: 'shadow-[0_0_40px_rgba(249,115,22,0.45)]',
@@ -307,7 +307,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Cogito Extraction', type: 'Status', desc: 'Pours pure subconscious fluid to materialize latent Abnormalities.', coins: '2 Coins', effect: 'Resonance Awakening' },
       { name: 'The Final Script', type: 'Special', desc: 'Day 50 ascension: absorbs all grief to complete the light.', coins: '1 Heavy Coin', effect: 'Supreme Catharsis' }
     ],
-    kennethNote: "Every time someone mentions Ayin, the Mephistopheles engine hums in a lower frequency. Please, I don't want to think about Lobotomy Corp headquarters. Just let the dead rest.",
+    kennethNote: "Legacy Lobotomy Corporation founder record. Mention induces measurable frequency drift in Mephistopheles engine telemetry. Keep archived.",
     themeColors: {
       border: 'border-emerald-500',
       shadow: 'shadow-[0_0_40px_rgba(16,185,129,0.4)]',
@@ -339,7 +339,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Bell of Confession', type: 'Pulse', desc: 'Tolls a deep bell that cleanses all non-believers, dealing facility-wide damage.', coins: 'Passive', effect: 'Facility-Wide Pale Burst' },
       { name: 'Paradise Lost', type: 'Ultimate', desc: 'The ultimate manifestation of false grace. Instant ego collapse on contact.', coins: '1 Heavy Coin', effect: 'Fatal to Mind & Soul' }
     ],
-    kennethNote: "WHO TYPED WHITENIGHT INTO THE SYSTEM?! The emergency klaxon just started flashing pale white! If the 12th Apostle shows up on this bus I am locking myself in the snack pantry.",
+    kennethNote: "ALEPH-class record accessed. Facility klaxons armed. Do not permit Twelfth Apostle resonance near active personnel.",
     themeColors: {
       border: 'border-white',
       shadow: 'shadow-[0_0_50px_rgba(255,255,255,0.6)]',
@@ -367,7 +367,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Scales of Judgement', type: 'Pale', desc: 'Weighs the sins of the target; if found heavy, inflicts instant execution.', coins: '2 Coins', effect: 'Instant Stagger on Heavy Sin' },
       { name: 'Punishing Beak', type: 'Red', desc: 'Retaliates against attackers with a vicious, jaw-splitting counterbite.', coins: 'Passive', effect: 'Extreme Counter Damage' }
     ],
-    kennethNote: "Three birds merged into one giant egg of doom. Every single containment protocol we had for this thing involved running as fast as your legs could carry you.",
+    kennethNote: "ALEPH-class amalgam. Standard containment protocols ineffective. Mandatory evacuation remains the only approved directive.",
     themeColors: {
       border: 'border-purple-800',
       shadow: 'shadow-[0_0_45px_rgba(107,33,168,0.5)]',
@@ -395,7 +395,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'I Love You', type: 'Buff', desc: 'Parrots distorted warmth to lower enemy guard before striking.', coins: 'Passive', effect: 'Lowers Enemy Defense' },
       { name: 'GOODBYE', type: 'Slash', desc: 'Swings its gigantic scythe-arm with catastrophic red devastation.', coins: '3 Heavy Coins', effect: 'Massive Lethal Cleave' }
     ],
-    kennethNote: "If anyone on the bus walks in and says 'Hello?' in a metallic, gargling tone, nobody say 'I love you' back. Just throw Dante's lunch at it and run.",
+    kennethNote: "ALEPH-class mimic. Verify all incoming personnel credentials visually and audibly. Disregard unverified vocal greetings.",
     themeColors: {
       border: 'border-rose-700',
       shadow: 'shadow-[0_0_45px_rgba(190,18,60,0.5)]',
@@ -423,7 +423,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Acidic Vomit', type: 'Black', desc: 'Spews decaying biological bile, corroding physical armor and mental sanity.', coins: '3 Coins', effect: 'Inflicts Acid & Black Damage' },
       { name: 'Crushing Roll', type: 'Blunt', desc: 'Rolls its colossal weight forward, trampling everything in its corridor.', coins: '2 Coins', effect: 'Stagger Burst' }
     ],
-    kennethNote: "Gregor saw this thing and had to lie down on the bus floor for an hour. Don't let Mephistopheles run over this pile under ANY circumstances.",
+    kennethNote: "ALEPH-class corpse amalgam. Biomass scales with casualties. Maintain strict perimeter clearance around Mephistopheles.",
     themeColors: {
       border: 'border-emerald-800',
       shadow: 'shadow-[0_0_40px_rgba(6,95,70,0.5)]',
@@ -451,7 +451,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Gentle Absolution', type: 'Heal', desc: 'Bathes the squad in calming light that heals psychological wounds.', coins: '2 Coins', effect: 'Heals SP & Cleanse Sinking' },
       { name: 'Crown of Thorns', type: 'Defense', desc: 'Wards off malevolent pale influence, protecting allies from WhiteNight.', coins: 'Passive', effect: 'Pale Resistance Up' }
     ],
-    kennethNote: "The only Abnormality in the entire company directory that doesn't make me want to resign on the spot. I confess to One Sin every Friday that I secretly eat Charon's candy.",
+    kennethNote: "ZAYIN-class anomaly. Minimal operational hazard. Approved for routine psychological stabilization.",
     themeColors: {
       border: 'border-amber-300',
       shadow: 'shadow-[0_0_35px_rgba(252,211,77,0.4)]',
@@ -479,7 +479,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Censored Offspring', type: 'Spawn', desc: 'Birthes miniature pixelated horrors from fallen combatants.', coins: 'Passive', effect: 'Spawns Swarm on Kill' },
       { name: 'Mind-Numbing Glitch', type: 'Special', desc: 'Scrambles the battlefield with black-box pixelation bars.', coins: '2 Coins', effect: 'Inflicts Blindness & Bind' }
     ],
-    kennethNote: "I tried looking at the raw diagnostic telemetry of this file once. I had to stare at a photo of a toaster for three days just to remember my own name. Keep the censor bars on.",
+    kennethNote: "ALEPH-class cognition hazard. Raw telemetry causes severe cognitive failure. Keep visual filters enforced at all times.",
     themeColors: {
       border: 'border-gray-500',
       shadow: 'shadow-[0_0_40px_rgba(107,114,128,0.5)]',
@@ -507,7 +507,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Third Movement: Scherzo', type: 'White', desc: 'Frenzied tempo that drives listeners into erratic panic.', coins: '3 Coins', effect: 'Inflicts Panic / Frenzy' },
       { name: 'Fourth Movement: Da Capo', type: 'Ultimate', desc: 'The deafening climax. Drains all current energy and resets the battle.', coins: '1 Heavy Coin', effect: 'Drains All Enkephalin' }
     ],
-    kennethNote: "Every time this thing played its 4th movement in the old facility, our electric bill went into the red and my spreadsheet deleted itself. Please do not give it a baton.",
+    kennethNote: "ALEPH-class acoustic threat. Fourth movement drains facility Enkephalin reserves to zero. Suppress before completion.",
     themeColors: {
       border: 'border-slate-300',
       shadow: 'shadow-[0_0_40px_rgba(203,213,225,0.4)]',
@@ -535,7 +535,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Sound of a Star', type: 'White', desc: 'Harmonic celestial hum that vibrates through cognitive pathways.', coins: '3 Coins', effect: 'Massive White Damage' },
       { name: 'Celestial Absorption', type: 'Special', desc: 'Consumes souls entering the event horizon to gain infinite mass.', coins: '1 Coin', effect: 'Instant Death on 0 SP' }
     ],
-    kennethNote: "A giant floating blue star that vacuums people into space dust. I asked Faust if we could use it to vacuum the bus carpet and she stared at me until I apologized.",
+    kennethNote: "ALEPH-class gravitational anomaly. Fatal to low-SP personnel. Maintain distance from event horizon.",
     themeColors: {
       border: 'border-sky-400',
       shadow: 'shadow-[0_0_45px_rgba(56,189,248,0.45)]',
@@ -567,7 +567,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Malware Transmission', type: 'Status', desc: 'Infects nearby survivors, revealing their exact locations through walls.', coins: 'Passive', effect: 'Wallhack on Infected' },
       { name: 'Fatal Exception Error', type: 'Special', desc: 'Forces client crash on contact, dealing critical strike damage.', coins: '1 Heavy Coin', effect: 'Critical Pierce Strike' }
     ],
-    kennethNote: "Great. Now the terminal is downloading Roblox malware. Next thing I know, our Enkephalin balances will be converted into Robux.",
+    kennethNote: "External malware entity logged from non-company network. Quarantine script execution and monitor Enkephalin ledgers.",
     themeColors: {
       border: 'border-cyan-400',
       shadow: 'shadow-[0_0_35px_rgba(34,211,238,0.4)]',
@@ -595,7 +595,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Hydraulic Piston Smash', type: 'Blunt', desc: 'Brings down dual steel pistons to pulverize barricades and survivors.', coins: '3 Coins', effect: 'Heavy Stagger Damage' },
       { name: 'Infrared Scanner', type: 'Passive', desc: 'Tracks survivor footsteps even through dense fog and smoke.', coins: 'Passive', effect: 'Immune to Blindness' }
     ],
-    kennethNote: "A military killbot from another dimension. At least it doesn't leave coffee rings on my desk like Heathcliff does.",
+    kennethNote: "External military automaton. High pursuit persistence, zero administrative overhead. Filed under anomalies.",
     themeColors: {
       border: 'border-red-500',
       shadow: 'shadow-[0_0_35px_rgba(239,68,68,0.4)]',
@@ -623,7 +623,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Pounce Ambush', type: 'Slash', desc: 'Leaps from shadows to pin fleeing prey to the floor.', coins: '3 Coins', effect: 'Inflicts Immobilize' },
       { name: 'Shadow Claw', type: 'Slash', desc: 'Deep lacerating strike aimed at vital tendons.', coins: '2 Coins', effect: 'Inflicts Bleed' }
     ],
-    kennethNote: "A killer with zero audio cues. That is literally my worst nightmare. If you don't hear footsteps, how are you supposed to know when to dive under your desk?!",
+    kennethNote: "External stealth entity with no audible approach signature. Maintain visual perimeter discipline.",
     themeColors: {
       border: 'border-zinc-500',
       shadow: 'shadow-[0_0_35px_rgba(113,113,122,0.4)]',
@@ -651,7 +651,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Rusted Cleaver', type: 'Slash', desc: 'Brutal downward cleave on staggered or hooked survivors.', coins: '3 Coins', effect: 'Damage +40% on Hooked' },
       { name: 'Iron Shackle', type: 'Status', desc: 'Binds victim’s ankles with heavy iron links to prevent sprinting.', coins: 'Passive', effect: 'Inflicts Heavy Bind' }
     ],
-    kennethNote: "Chain hooks. Why is it always meat hooks? Can someone please requisition some normal door locks for this office?",
+    kennethNote: "External heavy grappler equipped with iron chain hardware. Reinforce sector entry locks.",
     themeColors: {
       border: 'border-yellow-700',
       shadow: 'shadow-[0_0_35px_rgba(161,98,7,0.4)]',
@@ -679,7 +679,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Backstab Betrayal', type: 'Pierce', desc: 'Stabs victim in the back while in disguise for massive lethal damage.', coins: '3 Heavy Coins', effect: 'Instant Critical on Back' },
       { name: 'Feigned Panic', type: 'Deceit', desc: 'Fakes running from an imaginary killer to lure helpers into secluded rooms.', coins: 'Special', effect: 'Lures Survivors' }
     ],
-    kennethNote: "A killer disguised as an employee. If any 'new records assistant' walks in here claiming to be my intern, I'm verifying their employee badge with biometric DNA.",
+    kennethNote: "External infiltrator capable of mimicking civilian credentials. Enforce mandatory biometric verification for all unfamiliar staff.",
     themeColors: {
       border: 'border-teal-500',
       shadow: 'shadow-[0_0_35px_rgba(20,184,166,0.4)]',
@@ -707,7 +707,7 @@ export const SPECIAL_EASTER_EGGS = [
       { name: 'Hallucinatory Clones', type: 'Deceit', desc: 'Spawns decoy shadows that run at players to trigger false evasions.', coins: '2 Coins', effect: 'Spawns False Clones' },
       { name: 'Hysteria Bite', type: 'Pierce', desc: 'Lethal strike against targets suffering from maximum paranoia.', coins: '3 Coins', effect: 'Damage +50% on Panicked' }
     ],
-    kennethNote: "False audio cues and hallucinations? That's not a killer, that's just a normal Tuesday working the night shift in Records.",
+    kennethNote: "External cognitive hazard generating false audio and visual signals. Cross-check all alerts against primary instrumentation.",
     themeColors: {
       border: 'border-indigo-500',
       shadow: 'shadow-[0_0_35px_rgba(99,102,241,0.4)]',

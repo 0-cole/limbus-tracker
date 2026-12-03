@@ -218,10 +218,10 @@ export default function ArtfulModal({ isOpen, onClose }) {
           {/* Kenneth's Memo */}
           <div className="p-3.5 rounded-lg bg-[#120810] border border-pink-950 text-xs text-gray-400 space-y-1">
             <div className="flex items-center gap-1.5 text-pink-400 font-bold text-[11px] uppercase tracking-wider">
-              <span>📋 Records Keeper Kenneth's Incident Memo</span>
+              <span>Kenneth — Incident Note</span>
             </div>
-            <p className="italic text-gray-300 leading-relaxed">
-              "A ten-stud wide concrete wall just materialized right in front of my desk out of thin air, throwing my coffee into the ceiling fan. Then a miniature wind-up music box started blasting French accordion music ('Est-ce ta carte') so loud that Faust came out of her lab to file a decibel violation. Charon was spotted dancing with a banana peel yelling 'SHOWTIME'. I am locking the door."
+            <p className="font-mono text-gray-300 leading-relaxed">
+              "Unregistered concrete obstruction materialized in the records corridor. Acoustic output from an unidentified music box measured 94 dB. Maintenance dispatched. Subject logged as an unindexed anomaly. Close this panel."
             </p>
           </div>
         </div>

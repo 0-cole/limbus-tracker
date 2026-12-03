@@ -196,12 +196,12 @@ function EasterEggEgoModal({ ego, onClose }) {
           </div>
 
           {/* Kenneth Memo */}
-          <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30 text-xs">
-            <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-              📋 Records Keeper Kenneth — Immediate Cease & Desist
+          <div className="p-3.5 bg-[#1a1a18] border border-[#3a3a35] text-xs">
+            <span className="text-[10px] font-bold uppercase tracking-widest text-[#b5b2a8] block mb-1.5 font-mono">
+              Kenneth — Cease &amp; Desist
             </span>
-            <p className="text-gray-300 italic font-mono leading-relaxed">
-              "Dante, where in the name of the Head did you dig up this Lobotomy Corporation archive data?! CORPORATE DID NOT AUTHORIZE ALEPH-GRADE EQUIPMENT FOR THIS BUS. Vergilius is already sharpening his gladius and Faust is pretending she has no idea what's happening. Delete this entry before our bus gets targeted by an Arbiter!"
+            <p className="text-[#d6d4cc] font-mono leading-relaxed">
+              "Restricted ALEPH-class archive data detected. Clearance for this grade has not been issued. Close this record. Query logged."
             </p>
           </div>
         </div>

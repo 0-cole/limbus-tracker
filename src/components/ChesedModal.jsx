@@ -142,10 +142,10 @@ export default function ChesedModal({ isOpen, onClose }) {
           {/* Kenneth's Memo */}
           <div className="p-3.5 rounded-lg bg-[#111827] border border-[#1e293b] text-xs text-gray-400 space-y-1">
             <div className="flex items-center gap-1.5 text-sky-400 font-bold text-[11px] uppercase tracking-wider">
-              <span>📋 Records Keeper Kenneth's Welfare Audit</span>
+              <span>Kenneth — Procurement Audit</span>
             </div>
-            <p className="italic text-gray-300">
-              "Librarian Chesed sent a requisition order for sixty kilograms of hand-roasted Colombian coffee beans through the pneumatic tube. When I reminded him that we are currently budget-constrained by Limbus Corporate, he offered me a mug with frothed milk. I... I have not tasted real coffee in two years. I approved the order immediately."
+            <p className="font-mono text-gray-300 leading-relaxed">
+              "External requisition received for sixty kilograms of unapproved coffee beans via pneumatic tube. Expenditure exceeds corporate allocation. Request denied and logged. Beverage offering declined."
             </p>
           </div>
         </div>

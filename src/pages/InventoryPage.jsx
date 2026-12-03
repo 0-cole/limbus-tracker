@@ -154,12 +154,9 @@ export default function InventoryPage() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         {/* Enkephalin & Module Tracker */}
-        <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} className="lg:col-span-2 bg-[#111] border border-[#333] rounded-xl p-6 relative overflow-hidden">
-          <div className="absolute -right-10 -top-10 text-[#222] rotate-12 pointer-events-none">
-            <Battery size={200} />
-          </div>
-          <h2 className="text-xl font-bold text-white mb-6 relative z-10 flex items-center gap-2">
-            <Battery className="text-[#22c55e]" /> Enkephalin & Modules
+        <motion.div initial={{opacity:0}} animate={{opacity:1}} className="lg:col-span-2 glass-card p-6 relative overflow-hidden">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-limbus-text mb-6 relative z-10 flex items-center gap-2">
+            <Battery size={16} className="text-limbus-muted" /> Enkephalin &amp; Modules
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 relative z-10">
@@ -224,7 +221,7 @@ export default function InventoryPage() {
                     )}
                   </p>
                 ) : (
-                  <p className="text-green-400">Roadmap covered!</p>
+                  <p className="text-limbus-muted">Roadmap covered.</p>
                 )}
               </div>
             </div>
@@ -266,13 +263,10 @@ export default function InventoryPage() {
         </motion.div>
 
         {/* Extraction Tickets Card */}
-        <motion.div initial={{opacity:0, y:20}} animate={{opacity:1, y:0}} transition={{delay:0.1}} className="lg:col-span-1 bg-[#111] border border-[#333] rounded-xl p-6 relative overflow-hidden flex flex-col justify-between">
-          <div className="absolute -right-10 -top-10 text-[#222] rotate-12 pointer-events-none">
-            <Ticket size={200} />
-          </div>
+        <motion.div initial={{opacity:0}} animate={{opacity:1}} className="lg:col-span-1 glass-card p-6 relative overflow-hidden flex flex-col justify-between">
           <div>
-            <h2 className="text-xl font-bold text-white mb-6 relative z-10 flex items-center gap-2">
-              <Ticket className="text-red-400" /> Extraction Tickets
+            <h2 className="text-sm font-semibold uppercase tracking-widest text-limbus-text mb-6 relative z-10 flex items-center gap-2">
+              <Ticket size={16} className="text-limbus-muted" /> Extraction Tickets
             </h2>
             
             <div className="bg-black/50 p-4 border border-[#333] rounded-lg relative z-10">

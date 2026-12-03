@@ -2,118 +2,145 @@
 @tailwind components;
 @tailwind utilities;
 
-@font-face {
-  font-family: 'Brutall';
-  src: url('/fonts/Brutall.otf') format('opentype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'ReflowSans';
-  src: url('/fonts/ReflowSans.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* ========================================
-   MAXIMUM BRUTALISM: DARK & LIGHT MODES
-   Raw exposed grid, stark high-contrast 2px-3px
-   borders, zero-blur hard offset shadows,
-   mechanical button press snap, 0px square edges
-   (curved corners kept ONLY on modal dialogs).
+   BRUTALIST CONCRETE ARCHITECTURE
+   Raw poured-concrete monochrome volumes,
+   exposed structural seams, spacious
+   utilitarian typography, zero ornament.
    ======================================== */
 :root,
 [data-theme="dark"] {
-  --theme-primary: #e5c158;
-  --theme-accent: #facc15;
-  --theme-primary-rgb: 229, 193, 88;
-  --bg-window: #080808;
-  --bg-panel: #0c0c0c;
-  --bg-surface: #121212;
-  --bg-card: #0e0e0e;
-  --bg-card-hover: #171717;
-  --grid-line: rgba(255, 255, 255, 0.045);
-  --border-subtle: #d4d4d4;
-  --border-strong: #ffffff;
-  --shadow-hard: #3a3a3a;
-  --shadow-accent: #e5c158;
-  --text-primary: #ffffff;
-  --text-muted: #b3b3b3;
-  --active-bg: #e5c158;
-  --active-fg: #000000;
+  --theme-primary: #d4d1c7;
+  --theme-accent: #a6a399;
+  --theme-primary-rgb: 212, 209, 199;
+  --bg-window: #121211;
+  --bg-panel: #181816;
+  --bg-surface: #1d1d1b;
+  --bg-card: #222220;
+  --bg-card-hover: #292926;
+  --bg-recess: #161614;
+  --grid-line: rgba(255, 255, 255, 0.028);
+  --slab-highlight: rgba(255, 255, 255, 0.045);
+  --border-subtle: #363632;
+  --border-strong: #55544e;
+  --shadow-hard: rgba(0, 0, 0, 0.45);
+  --shadow-accent: #55544e;
+  --text-primary: #dfddd6;
+  --text-muted: #8f8d85;
+  --text-dim: #68665f;
+  --active-bg: #dad7ce;
+  --active-fg: #121211;
+  --status-warn: #b59e6b;
+  --status-alert: #a8645a;
+  --status-ok: #7d967e;
 }
 
 [data-theme="light"] {
-  --theme-primary: #a37400;
-  --theme-accent: #ca8a04;
-  --theme-primary-rgb: 163, 116, 0;
-  --bg-window: #edeae0;
-  --bg-panel: #e4e0d3;
-  --bg-surface: #dcd7c8;
-  --bg-card: #ffffff;
-  --bg-card-hover: #f7f5ef;
-  --grid-line: rgba(0, 0, 0, 0.07);
-  --border-subtle: #000000;
-  --border-strong: #000000;
-  --shadow-hard: #000000;
-  --shadow-accent: #000000;
-  --text-primary: #000000;
-  --text-muted: #2e2e2e;
-  --active-bg: #000000;
-  --active-fg: #ffffff;
+  --theme-primary: #1f1f1d;
+  --theme-accent: #4a4944;
+  --theme-primary-rgb: 31, 31, 29;
+  --bg-window: #c2c0b8;
+  --bg-panel: #b6b3ab;
+  --bg-surface: #cac8c0;
+  --bg-card: #d5d3cb;
+  --bg-card-hover: #dcdad3;
+  --bg-recess: #b8b5ad;
+  --grid-line: rgba(0, 0, 0, 0.055);
+  --slab-highlight: rgba(255, 255, 255, 0.25);
+  --border-subtle: #86847b;
+  --border-strong: #2b2b28;
+  --shadow-hard: rgba(0, 0, 0, 0.18);
+  --shadow-accent: #2b2b28;
+  --text-primary: #171715;
+  --text-muted: #4b4a45;
+  --text-dim: #64635d;
+  --active-bg: #1d1d1b;
+  --active-fg: #dcdad3;
+  --status-warn: #6e5c33;
+  --status-alert: #7a3b34;
+  --status-ok: #3a573c;
 }
 
 /* ========================================
-   Raw Square Scrollbars
+   Minimal Square Scrollbars
    ======================================== */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--border-subtle) var(--bg-window);
+  scrollbar-color: var(--border-strong) var(--bg-window);
 }
 
 *::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
 }
 
 *::-webkit-scrollbar-track {
   background: var(--bg-window);
-  border-left: 2px solid var(--border-subtle);
+  border-left: 1px solid var(--border-subtle);
 }
 
 *::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: var(--border-strong);
   border-radius: 0px;
 }
 
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ========================================
+   Spacious Utilitarian Typography
+   ======================================== */
 body {
-  font-family: 'ReflowSans', 'Segoe UI', -apple-system, sans-serif;
+  font-family: 'IBM Plex Sans', 'Inter', 'Segoe UI', -apple-system, sans-serif;
   background: var(--bg-window);
   color: var(--text-primary);
   overflow: hidden;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Exposed architectural blueprint grid on main canvas */
+/* Architectural formwork grid + subtle concrete aggregate grain */
 main#app-main-scroll {
   background-color: var(--bg-window);
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 0);
+  background-size: 48px 48px, 48px 48px, 6px 6px;
 }
 
-/* Brutalist display headings */
+/* Architectural headings — crisp, airy, never squished */
 h1, h2 {
-  font-family: 'Brutall', 'ReflowSans', sans-serif;
+  font-family: 'IBM Plex Mono', 'Consolas', ui-monospace, monospace;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+}
+
+h3, h4 {
+  font-family: 'IBM Plex Sans', 'Inter', 'Segoe UI', sans-serif;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+p, li, label, span {
+  letter-spacing: 0.012em;
+}
+
+button, input, select, textarea {
   letter-spacing: 0.02em;
 }
 
+.font-limbus {
+  font-family: 'IBM Plex Mono', 'Consolas', ui-monospace, monospace !important;
+  letter-spacing: 0.055em !important;
+}
+
 /* ========================================
-   Simple Opacity Fade Only
+   Minimal Opacity Fade
    ======================================== */
 @keyframes fadeIn {
   from { opacity: 0; }
@@ -121,15 +148,11 @@ h1, h2 {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.15s ease-out;
+  animation: fadeIn 0.12s linear;
 }
 
 /* ========================================
-   UNYIELDING 0PX SQUARE BRUTALIST GEOMETRY
-   Applies across the entire workspace.
-   EXCEPTIONS:
-   - Modal dialogs keep curved corners (16px)
-   - Avatars & status dots keep rounded-full
+   STRICT 0PX MONOLITHIC CONCRETE GEOMETRY
    ======================================== */
 [data-theme] .rounded,
 [data-theme] .rounded-sm,
@@ -141,37 +164,41 @@ h1, h2 {
   border-radius: 0px !important;
 }
 
-/* Strip soft pill shapes on tag/chip badges inside main */
-[data-theme] main span.rounded-full:not([class*="w-2"]):not([class*="w-3"]):not([class*="w-1"]) {
+/* Strip pill radii on badges/bars while preserving tiny indicator dots and avatars */
+[data-theme] main span.rounded-full:not([class*="w-2"]):not([class*="w-3"]):not([class*="w-1"]),
+[data-theme] main div.rounded-full:not([class*="w-2"]):not([class*="w-3"]):not([class*="w-1"]):not([class*="overflow-hidden"]),
+[data-theme] main button.rounded-full {
   border-radius: 0px !important;
 }
 
-/* Preserve curved corners on modal dialogs */
+/* Flat concrete modal slabs */
 .fixed.inset-0 > div,
 .fixed.inset-0 > div > div.rounded-2xl,
 .fixed.inset-0 > div > div.rounded-xl {
-  border-radius: 16px !important;
-  border: 3px solid var(--border-strong) !important;
-  box-shadow: 8px 8px 0px var(--shadow-hard) !important;
+  border-radius: 0px !important;
+  border: 1px solid var(--border-strong) !important;
+  box-shadow: 0 18px 40px var(--shadow-hard) !important;
 }
 
-/* Replace soft blurred shadows with hard 0px-blur architectural offsets */
+/* Strip glowing / decorative shadows inside main workspace */
 [data-theme] main .shadow,
 [data-theme] main .shadow-sm,
 [data-theme] main .shadow-md,
 [data-theme] main .shadow-lg,
-[data-theme] main .shadow-xl {
-  box-shadow: 4px 4px 0px var(--shadow-hard) !important;
+[data-theme] main .shadow-xl,
+[data-theme] main [class*="shadow-["] {
+  box-shadow: none !important;
 }
 
 /* ========================================
-   Brutalist Cards, Panels & Buttons
+   Monolithic Concrete Slabs & Controls
    ======================================== */
 .glass-card {
   background: var(--bg-card) !important;
-  border: 2px solid var(--border-subtle) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-top: 2px solid var(--border-strong) !important;
   border-radius: 0px !important;
-  box-shadow: 5px 5px 0px var(--shadow-hard) !important;
+  box-shadow: inset 0 1px 0 var(--slab-highlight) !important;
   transition: background-color 0.08s linear, border-color 0.08s linear;
 }
 
@@ -183,41 +210,39 @@ h1, h2 {
 .dispatch-frame,
 .memo-frame {
   background: var(--bg-surface);
-  border: 2px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
+  border-left: 3px solid var(--border-strong);
   border-radius: 0px !important;
-  box-shadow: 4px 4px 0px var(--shadow-hard);
-  padding: 12px 16px;
+  box-shadow: none;
+  padding: 14px 18px;
 }
 
-/* Mechanical tactile press on standard brutalist action buttons */
+/* Instant mechanical state shifts — zero bounce */
 main button:not(.card-btn):not(.glass-card) {
   border-radius: 0px !important;
-  transition: transform 0.06s linear, box-shadow 0.06s linear, background-color 0.08s linear;
-}
-
-main button:not(.card-btn):not(.glass-card):active:not(:disabled) {
-  transform: translate(2px, 2px);
+  transition: background-color 0.08s linear, border-color 0.08s linear, color 0.08s linear;
 }
 
 /* ========================================
-   Brutalist Sidebar
+   Monolithic Concrete Sidebar
    ======================================== */
 aside {
   background: var(--bg-panel) !important;
-  border-right: 3px solid var(--border-strong) !important;
+  border-right: 2px solid var(--border-subtle) !important;
 }
 
 .sidebar-item {
-  @apply flex items-center gap-3 px-3.5 py-2.5 text-xs font-bold tracking-wide
+  @apply flex items-center gap-3.5 px-3.5 py-2.5 text-xs font-medium tracking-wider
          cursor-pointer select-none;
-  border: 2px solid transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
   border-radius: 0px !important;
   color: var(--text-muted);
   transition: background-color 0.08s linear, color 0.08s linear, border-color 0.08s linear;
 }
 
 .sidebar-item:hover {
-  background: var(--bg-card-hover);
+  background: var(--bg-card);
   color: var(--text-primary);
   border-color: var(--border-subtle);
 }
@@ -225,8 +250,9 @@ aside {
 .sidebar-item.active {
   background: var(--active-bg) !important;
   color: var(--active-fg) !important;
-  border: 2px solid var(--border-strong) !important;
-  box-shadow: 4px 4px 0px var(--shadow-hard);
+  border: 1px solid var(--active-bg) !important;
+  border-left: 3px solid var(--active-bg) !important;
+  box-shadow: none;
 }
 
 .sidebar-item.active * {
@@ -234,7 +260,7 @@ aside {
 }
 
 /* ========================================
-   Brutalist Inputs, Chips, Badges & Controls
+   Inputs, Chips, Badges & Controls
    ======================================== */
 input[type="text"],
 input[type="search"],
@@ -244,94 +270,91 @@ input[type="password"],
 select,
 textarea {
   border-radius: 0px !important;
-  border: 2px solid var(--border-subtle) !important;
-  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle) !important;
+  background-color: var(--bg-recess);
   color: var(--text-primary);
-  box-shadow: 3px 3px 0px var(--shadow-hard);
+  box-shadow: none;
+  line-height: 1.5;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: var(--theme-primary) !important;
-  box-shadow: 3px 3px 0px var(--shadow-accent);
+  border-color: var(--text-primary) !important;
+  box-shadow: none;
   outline: none;
 }
 
 .filter-chip {
-  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-bold uppercase tracking-wide
+  @apply inline-flex items-center justify-center px-3 py-1.5 text-xs font-medium uppercase tracking-wider
          cursor-pointer select-none;
-  border: 2px solid var(--border-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 0px !important;
-  background: var(--bg-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
-  box-shadow: 3px 3px 0px var(--shadow-hard);
-  transition: transform 0.06s linear, box-shadow 0.06s linear, background-color 0.08s linear;
+  box-shadow: none;
+  transition: background-color 0.08s linear, border-color 0.08s linear, color 0.08s linear;
 }
 
 .filter-chip:hover {
   border-color: var(--border-strong);
-  transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0px var(--shadow-hard);
-}
-
-.filter-chip:active {
-  transform: translate(3px, 3px);
-  box-shadow: 0px 0px 0px var(--shadow-hard);
+  background: var(--bg-card-hover);
 }
 
 .filter-chip.active {
   background: var(--active-bg);
-  border-color: var(--border-strong);
+  border-color: var(--active-bg);
   color: var(--active-fg);
-  box-shadow: 3px 3px 0px var(--shadow-hard);
 }
 
-.filter-chip[data-sin="wrath"].active { background: #dc2626; border-color: #ffffff; color: #ffffff; }
-.filter-chip[data-sin="lust"].active { background: #ea580c; border-color: #ffffff; color: #ffffff; }
-.filter-chip[data-sin="sloth"].active { background: #eab308; border-color: #000000; color: #000000; }
-.filter-chip[data-sin="gluttony"].active { background: #16a34a; border-color: #ffffff; color: #ffffff; }
-.filter-chip[data-sin="gloom"].active { background: #0284c7; border-color: #ffffff; color: #ffffff; }
-.filter-chip[data-sin="pride"].active { background: #4f46e5; border-color: #ffffff; color: #ffffff; }
-.filter-chip[data-sin="envy"].active { background: #9333ea; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="wrath"].active { background: #8f2d2d; border-color: #b54545; color: #f3f2ee; }
+.filter-chip[data-sin="lust"].active { background: #9a4722; border-color: #bd5d32; color: #f3f2ee; }
+.filter-chip[data-sin="sloth"].active { background: #8c7224; border-color: #b09135; color: #f3f2ee; }
+.filter-chip[data-sin="gluttony"].active { background: #2d6a3e; border-color: #3e8753; color: #f3f2ee; }
+.filter-chip[data-sin="gloom"].active { background: #265978; border-color: #397599; color: #f3f2ee; }
+.filter-chip[data-sin="pride"].active { background: #3b3d7a; border-color: #54579e; color: #f3f2ee; }
+.filter-chip[data-sin="envy"].active { background: #5e357a; border-color: #7d4c9e; color: #f3f2ee; }
 
 .keyword-badge {
-  @apply inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold uppercase
+  @apply inline-flex items-center justify-center px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider
          cursor-pointer select-none;
-  border-width: 2px;
+  border-width: 1px;
   border-radius: 0px !important;
 }
 
-.rarity-0 { color: #9ca3af; }
-.rarity-00 { color: #3b82f6; }
-.rarity-000 { color: #d97706; }
+.rarity-0 { color: #8f8d85; }
+.rarity-00 { color: #8ea6bd; }
+.rarity-000 { color: #c4b282; }
 
 .limbus-checkbox {
   @apply w-5 h-5 cursor-pointer flex items-center justify-center;
-  border: 2px solid var(--border-strong);
+  border: 1px solid var(--border-strong);
   border-radius: 0px !important;
-  background: var(--bg-surface);
+  background: var(--bg-recess);
 }
 
 .limbus-checkbox.checked {
-  background: var(--theme-primary);
-  border-color: var(--border-strong);
+  background: var(--active-bg);
+  border-color: var(--active-bg);
+  color: var(--active-fg);
 }
 
 .glow-owned {
-  border-color: #22c55e !important;
-  box-shadow: 5px 5px 0px #22c55e !important;
+  border-color: var(--status-ok) !important;
+  box-shadow: none !important;
 }
 
 /* ========================================
    Compact Density Mode
    ======================================== */
 .compact-density .glass-card {
-  padding: 0.65rem;
+  padding: 0.75rem;
 }
 
 /* ========================================
-   Dark & Light Utility Normalization
+   Global Monochrome Concrete Normalization
+   Quiets loud gold/amber/neon accents across
+   legacy components into austere stone tones.
    ======================================== */
 [data-theme="dark"] .bg-limbus-bg { background-color: var(--bg-window) !important; }
 [data-theme="dark"] .bg-limbus-surface { background-color: var(--bg-panel) !important; }
@@ -341,11 +364,51 @@ textarea:focus {
 [data-theme="dark"] .text-limbus-muted { color: var(--text-muted) !important; }
 [data-theme="dark"] .text-limbus-accent { color: var(--theme-primary) !important; }
 
-[data-theme="dark"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\]) {
-  border-color: var(--border-subtle) !important;
-  border-width: 2px !important;
+[data-theme="dark"] :is(.bg-\[\#0a0a0a\], .bg-\[\#0e0d0b\], .bg-\[\#111\], .bg-\[\#111111\], .bg-\[\#141414\], .bg-\[\#161616\], .bg-black\/40, .bg-black\/50, .bg-black\/60, .bg-black\/70, .bg-black\/80) {
+  background-color: var(--bg-recess) !important;
 }
 
+[data-theme="dark"] :is(.bg-\[\#181818\], .bg-\[\#1a1a1a\], .bg-\[\#222\], .bg-neutral-900, .bg-neutral-950) {
+  background-color: var(--bg-surface) !important;
+}
+
+[data-theme="dark"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\], .border-\[\#555\]) {
+  border-color: var(--border-subtle) !important;
+  border-width: 1px !important;
+}
+
+/* Calm loud gold/yellow text accents into raw concrete bone/stone */
+[data-theme="dark"] :is(.text-\[\#c9a84c\], .text-\[\#eab308\], .text-amber-400, .text-amber-300, .text-yellow-400, .text-yellow-300) {
+  color: var(--theme-primary) !important;
+}
+
+[data-theme="dark"] :is(.bg-\[\#c9a84c\]) {
+  background-color: var(--active-bg) !important;
+  color: var(--active-fg) !important;
+}
+
+[data-theme="dark"] :is(.border-\[\#c9a84c\], .border-\[\#c9a84c\]\/20, .border-\[\#c9a84c\]\/30, .border-\[\#c9a84c\]\/50) {
+  border-color: var(--border-strong) !important;
+}
+
+/* Quiet loud red/cyan/amber/purple tint boxes into flat concrete blocks */
+[data-theme="dark"] :is(.bg-red-950\/20, .bg-red-950\/30, .bg-amber-950\/20, .bg-amber-500\/20, .bg-cyan-950\/60, .bg-indigo-950\/60, .bg-purple-950\/40, .bg-\[\#c9a84c\]\/10, .bg-\[\#c9a84c\]\/20) {
+  background-color: var(--bg-surface) !important;
+}
+
+[data-theme="dark"] :is(.text-cyan-300, .text-indigo-300, .text-purple-300, .text-purple-400) {
+  color: var(--text-muted) !important;
+}
+
+[data-theme="dark"] :is(.text-emerald-300, .text-emerald-400, .text-emerald-500, .text-green-400) {
+  color: var(--status-ok) !important;
+}
+
+[data-theme="dark"] :is(.text-red-300, .text-red-400, .text-red-500) {
+  color: var(--status-alert) !important;
+}
+
+/* Light Mode — Raw Daylight Concrete */
 [data-theme="light"] .bg-limbus-bg { background-color: var(--bg-window) !important; }
 [data-theme="light"] .bg-limbus-surface { background-color: var(--bg-panel) !important; }
 [data-theme="light"] .bg-limbus-card { background-color: var(--bg-card) !important; }
@@ -354,17 +417,17 @@ textarea:focus {
 [data-theme="light"] .text-limbus-muted { color: var(--text-muted) !important; }
 [data-theme="light"] .text-limbus-accent { color: var(--theme-primary) !important; }
 
-[data-theme="light"] :is(.bg-\[\#0a0a0a\], .bg-\[\#0e0d0b\], .bg-\[\#111\], .bg-\[\#111111\], .bg-\[\#141414\], .bg-\[\#161616\], .bg-\[\#181818\], .bg-\[\#1a1a1a\], .bg-\[\#1c1917\], .bg-\[\#222\], .bg-neutral-900, .bg-neutral-950, .bg-black\/40, .bg-black\/60) {
-  background-color: var(--bg-card) !important;
-}
-
-[data-theme="light"] :is(.bg-neutral-800, .bg-\[\#2a2a2a\], .bg-\[\#333\]) {
+[data-theme="light"] :is(.bg-\[\#0a0a0a\], .bg-\[\#0e0d0b\], .bg-\[\#111\], .bg-\[\#111111\], .bg-\[\#141414\], .bg-\[\#161616\], .bg-\[\#181818\], .bg-\[\#1a1a1a\], .bg-\[\#1c1917\], .bg-\[\#222\], .bg-neutral-900, .bg-neutral-950, .bg-black\/40, .bg-black\/50, .bg-black\/60, .bg-black\/70, .bg-black\/80) {
   background-color: var(--bg-surface) !important;
 }
 
-[data-theme="light"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\]) {
-  border-color: #000000 !important;
-  border-width: 2px !important;
+[data-theme="light"] :is(.bg-neutral-800, .bg-\[\#2a2a2a\], .bg-\[\#333\]) {
+  background-color: var(--bg-recess) !important;
+}
+
+[data-theme="light"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\], .border-\[\#555\]) {
+  border-color: var(--border-subtle) !important;
+  border-width: 1px !important;
 }
 
 [data-theme="light"] :is(.text-white, .text-gray-100, .text-gray-200, .text-neutral-100, .text-neutral-200, .text-\[\#e5e5e5\], .text-\[\#f5ebd9\]) {
@@ -375,18 +438,27 @@ textarea:focus {
   color: var(--text-muted) !important;
 }
 
-[data-theme="light"] .text-\[\#c9a84c\] {
+[data-theme="light"] :is(.text-\[\#c9a84c\], .text-\[\#eab308\], .text-amber-400, .text-amber-300, .text-yellow-400, .text-yellow-300) {
   color: var(--theme-primary) !important;
+}
+
+[data-theme="light"] :is(.bg-\[\#c9a84c\]) {
+  background-color: var(--active-bg) !important;
+  color: var(--active-fg) !important;
+}
+
+[data-theme="light"] :is(.bg-red-950\/20, .bg-red-950\/30, .bg-amber-950\/20, .bg-amber-500\/20, .bg-cyan-950\/60, .bg-indigo-950\/60, .bg-purple-950\/40, .bg-\[\#c9a84c\]\/10, .bg-\[\#c9a84c\]\/20) {
+  background-color: var(--bg-recess) !important;
 }
 
 /* Preserve Mephistopheles Bus Radio Bubble readability in both modes */
 .mephi-bubble {
-  background-color: #0a0a0a !important;
-  border: 2px solid #ffffff !important;
+  background-color: #161614 !important;
+  border: 1px solid #6b6962 !important;
   border-radius: 0px !important;
-  box-shadow: 5px 5px 0px #e5c158 !important;
+  box-shadow: none !important;
 }
 .mephi-bubble p,
 .mephi-comms-text {
-  color: #ffffff !important;
+  color: #dfddd6 !important;
 }

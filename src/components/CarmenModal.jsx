@@ -97,10 +97,10 @@ export default function CarmenModal({ onClose }) {
 
           <div className="p-3.5 rounded-xl bg-red-950/20 border border-red-800/40">
             <span className="text-[10px] font-black uppercase tracking-wider text-red-400 block mb-1">
-              ⚠️ Records Keeper Kenneth : Immediate Safety Warning
+              Kenneth — Oversight Notice
             </span>
-            <p className="text-gray-200 italic font-mono leading-relaxed">
-              "DANTE! WHO AUTHORIZED CONNECTING THE AUDIO RECEIVER TO THE LIGHT?! If you listen to her whispers for more than twenty seconds, your clock will sprout butterfly wings and turn the entire bus into a giant cocoon! SHUT THIS FILE DOWN RIGHT NOW!"
+            <p className="text-gray-200 font-mono leading-relaxed">
+              "Unregistered audio frequency detected on internal receiver. Direct exposure correlates with rapid cognitive deviation. Termination of this feed is mandatory. Close this record."
             </p>
           </div>
         </div>

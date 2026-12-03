@@ -163,10 +163,10 @@ export default function DanteModal({ onClose }) {
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-amber-950/20 border border-amber-800/30">
                 <span className="text-[10px] font-black uppercase tracking-wider text-amber-400 block mb-1">
-                  📋 Records Keeper Kenneth — Administrative Memo
+                  Kenneth — Administrative Notice
                 </span>
-                <p className="text-gray-300 italic font-mono leading-relaxed">
-                  "Manager Dante... Please stop clicking your own profile. You cannot assign yourself to combat rows. Also, Faust told me you tried to write off twelve bags of potato chips as 'Managerial Fuel Expenses.' Corporate denied the claim."
+                <p className="text-gray-300 font-mono leading-relaxed">
+                  "Repeated self-queries on Executive Manager profile recorded. Subject is ineligible for combat roster assignment. Expense claim for twelve units of snack rations has been denied under standard corporate policy."
                 </p>
               </div>
             </div>

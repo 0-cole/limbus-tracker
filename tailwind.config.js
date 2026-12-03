@@ -8,15 +8,15 @@ export default {
     extend: {
       colors: {
         limbus: {
-          bg: '#0a0a0a',
-          surface: '#141414',
-          card: '#1a1a1a',
-          border: '#2a2a2a',
-          accent: '#c9a84c',
-          'accent-dim': '#8a7030',
-          gold: '#fbbf24',
-          muted: '#737373',
-          text: '#e5e5e5',
+          bg: '#131312',
+          surface: '#1a1a18',
+          card: '#21211f',
+          border: '#383834',
+          accent: '#c9c6bc',
+          'accent-dim': '#858279',
+          gold: '#c9c6bc',
+          muted: '#8c8a82',
+          text: '#dfddd6',
         },
         sin: {
           wrath: '#dc2626',
@@ -43,8 +43,9 @@ export default {
         }
       },
       fontFamily: {
-        limbus: ['Brutall', 'ReflowSans', 'sans-serif'],
-        sans: ['ReflowSans', 'Segoe UI', '-apple-system', 'sans-serif'],
+        limbus: ['"IBM Plex Mono"', 'Consolas', 'ui-monospace', 'monospace'],
+        sans: ['"IBM Plex Sans"', 'Inter', '"Segoe UI"', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'Consolas', 'ui-monospace', 'monospace'],
       },
       animation: {
         'fadeIn': 'fadeIn 0.18s ease-out',
