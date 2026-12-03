@@ -19,52 +19,55 @@
 }
 
 /* ========================================
-   BRUTALIST COLOR MODES: DARK & LIGHT
-   Raw structure, 2px borders, zero-blur
-   hard offset shadows, square edges
-   (except curved-corner modals).
+   MAXIMUM BRUTALISM: DARK & LIGHT MODES
+   Raw exposed grid, stark high-contrast 2px-3px
+   borders, zero-blur hard offset shadows,
+   mechanical button press snap, 0px square edges
+   (curved corners kept ONLY on modal dialogs).
    ======================================== */
 :root,
 [data-theme="dark"] {
-  --theme-primary: #c9a84c;
+  --theme-primary: #e5c158;
   --theme-accent: #facc15;
-  --theme-primary-rgb: 201, 168, 76;
-  --bg-window: #0b0b0c;
-  --bg-panel: #111113;
-  --bg-surface: #161619;
-  --bg-card: #121215;
-  --bg-card-hover: #1a1a1f;
-  --border-subtle: #42424a;
-  --border-strong: #d4d4d8;
-  --shadow-hard: #33333b;
-  --shadow-accent: #c9a84c;
-  --text-primary: #f4f4f5;
-  --text-muted: #a1a1aa;
-  --active-bg: #c9a84c;
-  --active-fg: #0b0b0c;
+  --theme-primary-rgb: 229, 193, 88;
+  --bg-window: #080808;
+  --bg-panel: #0c0c0c;
+  --bg-surface: #121212;
+  --bg-card: #0e0e0e;
+  --bg-card-hover: #171717;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --border-subtle: #d4d4d4;
+  --border-strong: #ffffff;
+  --shadow-hard: #3a3a3a;
+  --shadow-accent: #e5c158;
+  --text-primary: #ffffff;
+  --text-muted: #b3b3b3;
+  --active-bg: #e5c158;
+  --active-fg: #000000;
 }
 
 [data-theme="light"] {
-  --theme-primary: #b4820a;
-  --theme-accent: #d97706;
-  --theme-primary-rgb: 180, 130, 10;
-  --bg-window: #f3f1ea;
-  --bg-panel: #eae7dd;
-  --bg-surface: #e4e0d5;
+  --theme-primary: #a37400;
+  --theme-accent: #ca8a04;
+  --theme-primary-rgb: 163, 116, 0;
+  --bg-window: #edeae0;
+  --bg-panel: #e4e0d3;
+  --bg-surface: #dcd7c8;
   --bg-card: #ffffff;
-  --bg-card-hover: #f9f7f2;
-  --border-subtle: #111111;
-  --border-strong: #111111;
-  --shadow-hard: #111111;
-  --shadow-accent: #111111;
-  --text-primary: #111111;
-  --text-muted: #3f3f46;
-  --active-bg: #111111;
+  --bg-card-hover: #f7f5ef;
+  --grid-line: rgba(0, 0, 0, 0.07);
+  --border-subtle: #000000;
+  --border-strong: #000000;
+  --shadow-hard: #000000;
+  --shadow-accent: #000000;
+  --text-primary: #000000;
+  --text-muted: #2e2e2e;
+  --active-bg: #000000;
   --active-fg: #ffffff;
 }
 
 /* ========================================
-   Base & Raw Monospace/Brutalist Typography
+   Raw Square Scrollbars
    ======================================== */
 * {
   scrollbar-width: thin;
@@ -72,13 +75,13 @@
 }
 
 *::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 *::-webkit-scrollbar-track {
   background: var(--bg-window);
-  border-left: 1px solid var(--border-subtle);
+  border-left: 2px solid var(--border-subtle);
 }
 
 *::-webkit-scrollbar-thumb {
@@ -91,6 +94,22 @@ body {
   background: var(--bg-window);
   color: var(--text-primary);
   overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exposed architectural blueprint grid on main canvas */
+main#app-main-scroll {
+  background-color: var(--bg-window);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Brutalist display headings */
+h1, h2 {
+  font-family: 'Brutall', 'ReflowSans', sans-serif;
+  letter-spacing: 0.02em;
 }
 
 /* ========================================
@@ -102,20 +121,28 @@ body {
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.16s ease-out;
+  animation: fadeIn 0.15s ease-out;
 }
 
 /* ========================================
-   GLOBAL BRUTALIST GEOMETRY
-   Enforce stark 0px square corners everywhere
-   EXCEPT modals (curved corners preserved)
-   and circular avatars/indicators (.rounded-full).
+   UNYIELDING 0PX SQUARE BRUTALIST GEOMETRY
+   Applies across the entire workspace.
+   EXCEPTIONS:
+   - Modal dialogs keep curved corners (16px)
+   - Avatars & status dots keep rounded-full
    ======================================== */
 [data-theme] .rounded,
+[data-theme] .rounded-sm,
 [data-theme] .rounded-md,
 [data-theme] .rounded-lg,
 [data-theme] .rounded-xl,
-[data-theme] .rounded-2xl {
+[data-theme] .rounded-2xl,
+[data-theme] .rounded-3xl {
+  border-radius: 0px !important;
+}
+
+/* Strip soft pill shapes on tag/chip badges inside main */
+[data-theme] main span.rounded-full:not([class*="w-2"]):not([class*="w-3"]):not([class*="w-1"]) {
   border-radius: 0px !important;
 }
 
@@ -124,11 +151,11 @@ body {
 .fixed.inset-0 > div > div.rounded-2xl,
 .fixed.inset-0 > div > div.rounded-xl {
   border-radius: 16px !important;
-  border-width: 2px !important;
-  box-shadow: 6px 6px 0px var(--shadow-hard) !important;
+  border: 3px solid var(--border-strong) !important;
+  box-shadow: 8px 8px 0px var(--shadow-hard) !important;
 }
 
-/* Strip soft blurred shadows and gradients across standard UI */
+/* Replace soft blurred shadows with hard 0px-blur architectural offsets */
 [data-theme] main .shadow,
 [data-theme] main .shadow-sm,
 [data-theme] main .shadow-md,
@@ -138,19 +165,19 @@ body {
 }
 
 /* ========================================
-   Brutalist Cards & Structural Panels
+   Brutalist Cards, Panels & Buttons
    ======================================== */
 .glass-card {
-  background: var(--bg-card);
-  border: 2px solid var(--border-subtle);
+  background: var(--bg-card) !important;
+  border: 2px solid var(--border-subtle) !important;
   border-radius: 0px !important;
-  box-shadow: 4px 4px 0px var(--shadow-hard);
-  transition: border-color 0.1s ease, background-color 0.1s ease;
+  box-shadow: 5px 5px 0px var(--shadow-hard) !important;
+  transition: background-color 0.08s linear, border-color 0.08s linear;
 }
 
 .glass-card:hover {
-  background: var(--bg-card-hover);
-  border-color: var(--border-strong);
+  background: var(--bg-card-hover) !important;
+  border-color: var(--border-strong) !important;
 }
 
 .dispatch-frame,
@@ -158,8 +185,18 @@ body {
   background: var(--bg-surface);
   border: 2px solid var(--border-subtle);
   border-radius: 0px !important;
-  box-shadow: 3px 3px 0px var(--shadow-hard);
-  padding: 10px 14px;
+  box-shadow: 4px 4px 0px var(--shadow-hard);
+  padding: 12px 16px;
+}
+
+/* Mechanical tactile press on standard brutalist action buttons */
+main button:not(.card-btn):not(.glass-card) {
+  border-radius: 0px !important;
+  transition: transform 0.06s linear, box-shadow 0.06s linear, background-color 0.08s linear;
+}
+
+main button:not(.card-btn):not(.glass-card):active:not(:disabled) {
+  transform: translate(2px, 2px);
 }
 
 /* ========================================
@@ -167,7 +204,7 @@ body {
    ======================================== */
 aside {
   background: var(--bg-panel) !important;
-  border-right: 2px solid var(--border-subtle) !important;
+  border-right: 3px solid var(--border-strong) !important;
 }
 
 .sidebar-item {
@@ -176,7 +213,7 @@ aside {
   border: 2px solid transparent;
   border-radius: 0px !important;
   color: var(--text-muted);
-  transition: background-color 0.1s ease, color 0.1s ease, border-color 0.1s ease;
+  transition: background-color 0.08s linear, color 0.08s linear, border-color 0.08s linear;
 }
 
 .sidebar-item:hover {
@@ -188,8 +225,8 @@ aside {
 .sidebar-item.active {
   background: var(--active-bg) !important;
   color: var(--active-fg) !important;
-  border-color: var(--border-strong) !important;
-  box-shadow: 3px 3px 0px var(--shadow-hard);
+  border: 2px solid var(--border-strong) !important;
+  box-shadow: 4px 4px 0px var(--shadow-hard);
 }
 
 .sidebar-item.active * {
@@ -207,16 +244,17 @@ input[type="password"],
 select,
 textarea {
   border-radius: 0px !important;
-  border-width: 2px !important;
-  border-color: var(--border-subtle);
+  border: 2px solid var(--border-subtle) !important;
   background-color: var(--bg-surface);
   color: var(--text-primary);
+  box-shadow: 3px 3px 0px var(--shadow-hard);
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   border-color: var(--theme-primary) !important;
+  box-shadow: 3px 3px 0px var(--shadow-accent);
   outline: none;
 }
 
@@ -225,30 +263,37 @@ textarea:focus {
          cursor-pointer select-none;
   border: 2px solid var(--border-subtle);
   border-radius: 0px !important;
-  background: var(--bg-surface);
+  background: var(--bg-card);
   color: var(--text-primary);
-  transition: background-color 0.1s ease, border-color 0.1s ease;
+  box-shadow: 3px 3px 0px var(--shadow-hard);
+  transition: transform 0.06s linear, box-shadow 0.06s linear, background-color 0.08s linear;
 }
 
 .filter-chip:hover {
   border-color: var(--border-strong);
-  background: var(--bg-card-hover);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px var(--shadow-hard);
+}
+
+.filter-chip:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0px 0px 0px var(--shadow-hard);
 }
 
 .filter-chip.active {
   background: var(--active-bg);
   border-color: var(--border-strong);
   color: var(--active-fg);
-  box-shadow: 2px 2px 0px var(--shadow-hard);
+  box-shadow: 3px 3px 0px var(--shadow-hard);
 }
 
-.filter-chip[data-sin="wrath"].active { background: #dc2626; border-color: #dc2626; color: #ffffff; }
-.filter-chip[data-sin="lust"].active { background: #ea580c; border-color: #ea580c; color: #ffffff; }
-.filter-chip[data-sin="sloth"].active { background: #ca8a04; border-color: #ca8a04; color: #000000; }
-.filter-chip[data-sin="gluttony"].active { background: #16a34a; border-color: #16a34a; color: #ffffff; }
-.filter-chip[data-sin="gloom"].active { background: #0284c7; border-color: #0284c7; color: #ffffff; }
-.filter-chip[data-sin="pride"].active { background: #4f46e5; border-color: #4f46e5; color: #ffffff; }
-.filter-chip[data-sin="envy"].active { background: #9333ea; border-color: #9333ea; color: #ffffff; }
+.filter-chip[data-sin="wrath"].active { background: #dc2626; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="lust"].active { background: #ea580c; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="sloth"].active { background: #eab308; border-color: #000000; color: #000000; }
+.filter-chip[data-sin="gluttony"].active { background: #16a34a; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="gloom"].active { background: #0284c7; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="pride"].active { background: #4f46e5; border-color: #ffffff; color: #ffffff; }
+.filter-chip[data-sin="envy"].active { background: #9333ea; border-color: #ffffff; color: #ffffff; }
 
 .keyword-badge {
   @apply inline-flex items-center justify-center px-2 py-0.5 text-[11px] font-bold uppercase
@@ -274,8 +319,8 @@ textarea:focus {
 }
 
 .glow-owned {
-  border-color: #16a34a !important;
-  box-shadow: 4px 4px 0px #16a34a !important;
+  border-color: #22c55e !important;
+  box-shadow: 5px 5px 0px #22c55e !important;
 }
 
 /* ========================================
@@ -296,6 +341,11 @@ textarea:focus {
 [data-theme="dark"] .text-limbus-muted { color: var(--text-muted) !important; }
 [data-theme="dark"] .text-limbus-accent { color: var(--theme-primary) !important; }
 
+[data-theme="dark"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\]) {
+  border-color: var(--border-subtle) !important;
+  border-width: 2px !important;
+}
+
 [data-theme="light"] .bg-limbus-bg { background-color: var(--bg-window) !important; }
 [data-theme="light"] .bg-limbus-surface { background-color: var(--bg-panel) !important; }
 [data-theme="light"] .bg-limbus-card { background-color: var(--bg-card) !important; }
@@ -313,7 +363,8 @@ textarea:focus {
 }
 
 [data-theme="light"] :is(.border-neutral-800, .border-neutral-700, .border-\[\#222\], .border-\[\#2a2a2a\], .border-\[\#333\], .border-\[\#444\]) {
-  border-color: var(--border-subtle) !important;
+  border-color: #000000 !important;
+  border-width: 2px !important;
 }
 
 [data-theme="light"] :is(.text-white, .text-gray-100, .text-gray-200, .text-neutral-100, .text-neutral-200, .text-\[\#e5e5e5\], .text-\[\#f5ebd9\]) {
@@ -330,12 +381,12 @@ textarea:focus {
 
 /* Preserve Mephistopheles Bus Radio Bubble readability in both modes */
 .mephi-bubble {
-  background-color: #111113 !important;
-  border: 2px solid #c9a84c !important;
+  background-color: #0a0a0a !important;
+  border: 2px solid #ffffff !important;
   border-radius: 0px !important;
-  box-shadow: 4px 4px 0px #000000 !important;
+  box-shadow: 5px 5px 0px #e5c158 !important;
 }
 .mephi-bubble p,
 .mephi-comms-text {
-  color: #f4f4f5 !important;
+  color: #ffffff !important;
 }
