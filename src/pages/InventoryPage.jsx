@@ -147,8 +147,8 @@ export default function InventoryPage() {
 
   return (
     <div className="p-8 pb-32">
-      <h1 className="text-4xl font-black uppercase tracking-wider text-[#c9a84c] mb-8 border-b-2 border-[#333] pb-4">
-        Manager Inventory
+      <h1 className="text-4xl font-bold font-limbus lowercase text-[#c9a84c] mb-8 border-b-2 border-[#333] pb-4">
+        inventory
       </h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

@@ -3,16 +3,16 @@
 @tailwind utilities;
 
 @font-face {
-  font-family: 'Limbus';
-  src: url('/fonts/Limbus-Demo.otf') format('opentype');
+  font-family: 'Brutall';
+  src: url('/fonts/Brutall.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'ExcelsiorSans';
-  src: url('/fonts/ExcelsiorSans.ttf') format('truetype');
+  font-family: 'ReflowSans';
+  src: url('/fonts/ReflowSans.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
   font-display: swap;
@@ -87,11 +87,10 @@
 }
 
 body {
-  font-family: ui-monospace, 'Cascadia Mono', 'Consolas', 'ExcelsiorSans', monospace;
+  font-family: 'ReflowSans', 'Segoe UI', -apple-system, sans-serif;
   background: var(--bg-window);
   color: var(--text-primary);
   overflow: hidden;
-  letter-spacing: -0.01em;
 }
 
 /* ========================================
@@ -172,7 +171,7 @@ aside {
 }
 
 .sidebar-item {
-  @apply flex items-center gap-3 px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider
+  @apply flex items-center gap-3 px-3.5 py-2.5 text-xs font-bold tracking-wide
          cursor-pointer select-none;
   border: 2px solid transparent;
   border-radius: 0px !important;

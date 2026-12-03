@@ -127,7 +127,7 @@ export default function WantListPage() {
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="p-6 text-[#e5e5e5] min-h-full">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-4xl font-bold font-limbus text-[#c9a84c]">Want List & Shards</h1>
+        <h1 className="text-4xl font-bold font-limbus lowercase text-[#c9a84c]">wishlist</h1>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">

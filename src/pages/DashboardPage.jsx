@@ -203,17 +203,10 @@ export default function DashboardPage() {
           <div className="flex items-center gap-3">
             <h1 
               onClick={handleRewindClock}
-              className="text-4xl font-bold font-limbus text-[#c9a84c] cursor-pointer select-none hover:text-[#eab308] transition-colors flex items-center gap-2 group"
-              title="Click to wind Dante's clock head!"
+              className="text-4xl font-bold font-limbus lowercase text-[#c9a84c] cursor-pointer select-none hover:text-[#eab308] transition-colors flex items-center gap-2 group"
+              title="Click to wind Dante's clock"
             >
-              Command Dashboard
-              <span 
-                className={`text-2xl transition-transform duration-700 inline-block ${
-                  clockSpinning ? '-rotate-[720deg] scale-125' : 'group-hover:rotate-45'
-                }`}
-              >
-                ⏱️
-              </span>
+              main
             </h1>
           </div>
           <p className="text-limbus-muted font-medium mt-1 flex items-center gap-2">

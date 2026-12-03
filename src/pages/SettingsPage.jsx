@@ -280,11 +280,11 @@ export default function SettingsPage() {
       {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-neutral-800">
         <div>
-          <h1 className="text-3xl font-black font-limbus text-[#c9a84c] tracking-wide">
-            System Calibration Console
+          <h1 className="text-4xl font-bold font-limbus lowercase text-[#c9a84c]">
+            settings
           </h1>
           <p className="text-xs text-neutral-400 font-mono">
-            Executive Manager Preferences & Facility Customization
+            preferences & save data
           </p>
         </div>
 

@@ -300,7 +300,7 @@ export default function DeckBuilderPage() {
       {/* Page Title & Squad Selector Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 sm:mb-6">
         <div className="flex items-center gap-3">
-          <h1 className="text-xl sm:text-2xl font-bold tracking-tight">Deck Builder</h1>
+          <h1 className="text-3xl font-bold font-limbus lowercase text-[#c9a84c]">decks</h1>
           <span className="text-xs px-2 py-0.5 rounded-md bg-muted text-muted-foreground font-mono font-medium">
             {allSlottedList.length}/12 Sinners
           </span>

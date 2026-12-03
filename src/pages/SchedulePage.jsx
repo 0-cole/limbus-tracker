@@ -117,8 +117,8 @@ export default function SchedulePage() {
     <div className="p-4 sm:p-6 md:p-8 pb-32 max-w-[1600px] w-full mx-auto">
       <div className="flex flex-col sm:flex-row justify-between sm:items-end gap-4 mb-8 border-b-2 border-[#333] pb-4">
         <div className="flex items-center gap-3">
-          <h1 className="text-4xl font-black uppercase tracking-wider text-[#c9a84c]">
-            Mirror Dungeon Schedule
+          <h1 className="text-4xl font-bold font-limbus lowercase text-[#c9a84c]">
+            schedule
           </h1>
           <span className="text-xs uppercase font-black px-2.5 py-1 rounded bg-[#c9a84c]/20 border border-[#c9a84c]/50 text-[#c9a84c]">
             Season 8: Punctum

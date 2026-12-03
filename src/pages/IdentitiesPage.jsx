@@ -386,7 +386,7 @@ export default function IdentitiesPage() {
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="p-6 text-[#e5e5e5] min-h-full">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-4xl font-bold font-limbus text-[#c9a84c]">Identities</h1>
+        <h1 className="text-4xl font-bold font-limbus lowercase text-[#c9a84c]">identities</h1>
         <div className="flex gap-2">
           {['Newest', 'By Sinner', 'By Rarity', 'Name'].map(sort => (
             <button key={sort} onClick={() => setSortBy(sort)} className={`px-4 py-2 rounded glass-card text-sm font-bold transition-colors ${sortBy === sort ? 'text-[#c9a84c] border-[#c9a84c]' : 'text-[#737373] hover:text-white'}`}>

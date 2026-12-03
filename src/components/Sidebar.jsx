@@ -25,16 +25,16 @@ import ManagerAvatar from './ManagerAvatar';
 import { useStore } from '../stores/useStore';
 
 const navItems = [
-  { path: '/', icon: LayoutDashboard, label: 'Dashboard', description: 'Overview' },
-  { path: '/deckbuilder', icon: Swords, label: 'Deck Builder', description: 'Squad & Synergies' },
-  { path: '/mirror-grinder', icon: Zap, label: 'Charge Grinder', description: "Walpth's Masterpiece" },
-  { path: '/schedule', icon: Calendar, label: 'Schedule', description: 'Mirror Dungeon' },
-  { path: '/inventory', icon: Battery, label: 'Inventory', description: 'Economy & Shards' },
-  { path: '/want-list', icon: Heart, label: 'Wishlist', description: 'Targeted Goals' },
-  { path: '/identities', icon: Users, label: 'Identities', description: 'ID Database' },
-  { path: '/ego', icon: Sparkles, label: 'E.G.O', description: 'EGO Database' },
-  { path: '/changelog', icon: GitBranch, label: 'Changelog', description: 'Version History' },
-  { path: '/settings', icon: Settings, label: 'Settings', description: 'Preferences & System' },
+  { path: '/', icon: LayoutDashboard, label: 'main', description: 'overview' },
+  { path: '/deckbuilder', icon: Swords, label: 'decks', description: 'teams' },
+  { path: '/mirror-grinder', icon: Zap, label: 'grinder', description: 'walpth' },
+  { path: '/schedule', icon: Calendar, label: 'schedule', description: 'mirror dungeon' },
+  { path: '/inventory', icon: Battery, label: 'inventory', description: 'shards & crates' },
+  { path: '/want-list', icon: Heart, label: 'wishlist', description: 'targets' },
+  { path: '/identities', icon: Users, label: 'identities', description: 'all ids' },
+  { path: '/ego', icon: Sparkles, label: 'e.g.o', description: 'all egos' },
+  { path: '/changelog', icon: GitBranch, label: 'changelog', description: 'updates' },
+  { path: '/settings', icon: Settings, label: 'settings', description: 'preferences' },
 ];
 
 export default function Sidebar() {

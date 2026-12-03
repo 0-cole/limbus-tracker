@@ -43,8 +43,8 @@ export default {
         }
       },
       fontFamily: {
-        limbus: ['Limbus', 'sans-serif'],
-        sans: ['Cascadia Mono', 'Consolas', 'Segoe UI', 'monospace'],
+        limbus: ['Brutall', 'ReflowSans', 'sans-serif'],
+        sans: ['ReflowSans', 'Segoe UI', '-apple-system', 'sans-serif'],
       },
       animation: {
         'fadeIn': 'fadeIn 0.18s ease-out',

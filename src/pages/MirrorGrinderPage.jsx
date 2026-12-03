@@ -37,12 +37,12 @@ export default function MirrorGrinderPage() {
         />
 
         <div className="pr-28 sm:pr-32 space-y-3">
-          <div className="text-xs font-mono uppercase tracking-wider text-limbus-accent">
-            External Tool Recommendation
+          <div className="text-xs font-mono text-limbus-muted">
+            walpth / charge-grinder
           </div>
 
-          <h1 className="text-2xl sm:text-3xl font-bold font-limbus text-limbus-text">
-            Walpth&apos;s Charge-Grinder
+          <h1 className="text-3xl font-bold font-limbus lowercase text-limbus-accent">
+            grinder
           </h1>
 
           <p className="text-sm text-limbus-muted leading-relaxed max-w-xl">
