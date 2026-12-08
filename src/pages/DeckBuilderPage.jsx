@@ -70,8 +70,14 @@ export default function DeckBuilderPage() {
   } = useStore();
 
   // Local UI State
-  const [selectedKeyword, setSelectedKeyword] = useState(null); // Active keyword focus filter
+  const [selectedKeywords, setSelectedKeywords] = useState([]); // Active keyword focus filters (multi-select)
   const [onlyOwned, setOnlyOwned] = useState(false);
+
+  const toggleKeyword = (kw) => {
+    setSelectedKeywords(prev =>
+      prev.includes(kw) ? prev.filter(k => k !== kw) : [...prev, kw]
+    );
+  };
   const [selectorSinner, setSelectorSinner] = useState(null); // Sinner object when modal open
   const [dossierIdentity, setDossierIdentity] = useState(null); // Identity object for Tactical Dossier modal
   const [showClearConfirm, setShowClearConfirm] = useState(false);
@@ -87,7 +93,7 @@ export default function DeckBuilderPage() {
 
   // Selector Modal Filters
   const [pickerSearch, setPickerSearch] = useState('');
-  const [pickerKeyword, setPickerKeyword] = useState('All');
+  const [pickerKeywords, setPickerKeywords] = useState([]); // Empty array = All
   const [pickerAttackType, setPickerAttackType] = useState('All');
   const [pickerAffiliation, setPickerAffiliation] = useState('All');
   const [pickerRarity, setPickerRarity] = useState('All');
@@ -121,8 +127,8 @@ export default function DeckBuilderPage() {
 
   // LimbusDeck 5-Axis Synergy Analysis & Passive Feasibility
   const limbusDeckAnalysis = useMemo(() => {
-    return analyzeParty(allSlottedList, selectedKeyword ? [selectedKeyword] : []);
-  }, [allSlottedList, selectedKeyword]);
+    return analyzeParty(allSlottedList, selectedKeywords);
+  }, [allSlottedList, selectedKeywords]);
 
   const limbusDeckPassives = useMemo(() => {
     return checkPartyPassives(allSlottedList);
@@ -147,9 +153,10 @@ export default function DeckBuilderPage() {
       if (sKey) slotsMap[sKey] = id.name;
     }
     applySquadToDeck(slotsMap, party.nameEn || party.name || 'Meta Squad');
-    if (party.targetKeywords?.[0]) {
-      const capKw = party.targetKeywords[0].charAt(0).toUpperCase() + party.targetKeywords[0].slice(1).toLowerCase();
-      setSelectedKeyword(capKw);
+    if (party.targetKeywords?.length) {
+      setSelectedKeywords(
+        party.targetKeywords.map(k => k.charAt(0).toUpperCase() + k.slice(1).toLowerCase())
+      );
     }
   };
 
@@ -159,7 +166,7 @@ export default function DeckBuilderPage() {
       const sKey = normalizeSinnerId(id.sinner);
       if (sKey) slotsMap[sKey] = id.name;
     }
-    applySquadToDeck(slotsMap, `Optimal ${selectedKeyword || 'Meta'} Squad`);
+    applySquadToDeck(slotsMap, `Optimal ${selectedKeywords.length ? selectedKeywords.join(' + ') : 'Meta'} Squad`);
   };
 
   const handleApplyImportedSquad = ({ squad, primaryKeywords: impKeywords }) => {
@@ -169,9 +176,10 @@ export default function DeckBuilderPage() {
       if (sKey && item.identity?.name) slotsMap[sKey] = item.identity.name;
     }
     applySquadToDeck(slotsMap, 'Imported LimbusDeck Squad');
-    if (impKeywords?.[0]) {
-      const capKw = impKeywords[0].charAt(0).toUpperCase() + impKeywords[0].slice(1).toLowerCase();
-      setSelectedKeyword(capKw);
+    if (impKeywords?.length) {
+      setSelectedKeywords(
+        impKeywords.map(k => k.charAt(0).toUpperCase() + k.slice(1).toLowerCase())
+      );
     }
   };
 
@@ -227,10 +235,10 @@ export default function DeckBuilderPage() {
       // Filter by My Pool
       if (onlyOwned && !acquiredIds.has(id.name)) return false;
 
-      // Filter by Keyword
-      if (pickerKeyword !== 'All') {
+      // Filter by Keywords (matches any selected keyword)
+      if (pickerKeywords.length > 0) {
         const kws = detectKeywords(id);
-        if (!kws.includes(pickerKeyword)) return false;
+        if (!pickerKeywords.some(k => kws.includes(k))) return false;
       }
 
       // Filter by Attack Type
@@ -262,10 +270,17 @@ export default function DeckBuilderPage() {
 
       return true;
     }).sort((a, b) => {
-      // Sort acquired first, then rarity (3 > 2 > 1)
+      // Sort acquired first, then matching keyword count (when multi-selecting), then rarity (3 > 2 > 1)
       const aAcq = acquiredIds.has(a.name) ? 1 : 0;
       const bAcq = acquiredIds.has(b.name) ? 1 : 0;
       if (bAcq !== aAcq) return bAcq - aAcq;
+      if (pickerKeywords.length > 1) {
+        const aKws = detectKeywords(a);
+        const bKws = detectKeywords(b);
+        const aMatches = pickerKeywords.filter(k => aKws.includes(k)).length;
+        const bMatches = pickerKeywords.filter(k => bKws.includes(k)).length;
+        if (bMatches !== aMatches) return bMatches - aMatches;
+      }
       return (b.rarity || 0) - (a.rarity || 0);
     });
   }, [
@@ -273,7 +288,7 @@ export default function DeckBuilderPage() {
     identitiesData, 
     onlyOwned, 
     acquiredIds, 
-    pickerKeyword, 
+    pickerKeywords, 
     pickerAttackType, 
     pickerAffiliation, 
     pickerRarity, 
@@ -386,14 +401,14 @@ export default function DeckBuilderPage() {
             {/* Keyword Deck Focus Bar */}
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-sm font-semibold text-muted-foreground">Keyword Deck</span>
-              <div className="flex gap-1.5 flex-wrap">
+              <div className="flex gap-1.5 flex-wrap items-center">
                 {KEYWORDS.map(kw => {
                   const style = LIMBUSDECK_KEYWORD_STYLES[kw] || { bg: '#66666610', color: '#888', border: '#66666640', activeBg: '#666' };
-                  const isSelected = selectedKeyword === kw;
+                  const isSelected = selectedKeywords.includes(kw);
                   return (
                     <button
                       key={kw}
-                      onClick={() => setSelectedKeyword(isSelected ? null : kw)}
+                      onClick={() => toggleKeyword(kw)}
                       style={{
                         backgroundColor: isSelected ? style.activeBg : style.bg,
                         color: isSelected ? '#ffffff' : style.color,
@@ -405,6 +420,16 @@ export default function DeckBuilderPage() {
                     </button>
                   );
                 })}
+                {selectedKeywords.length > 0 && (
+                  <button
+                    onClick={() => setSelectedKeywords([])}
+                    className="px-2 py-1 rounded-full text-[11px] font-medium text-muted-foreground hover:text-foreground hover:bg-muted transition-colors cursor-pointer flex items-center gap-1"
+                    title="Clear selected keywords"
+                  >
+                    <X size={11} />
+                    <span>Clear</span>
+                  </button>
+                )}
               </div>
             </div>
 
@@ -489,8 +514,8 @@ export default function DeckBuilderPage() {
             {CANONICAL_SINNER_ORDER.map((sinnerKey, idx) => {
               const sinner = getSinnerInfo(sinnerKey);
               const assignedIdentity = slottedIdentitiesMap[sinnerKey];
-              const isHighlightKeyword = selectedKeyword && assignedIdentity 
-                ? detectKeywords(assignedIdentity).includes(selectedKeyword)
+              const isHighlightKeyword = selectedKeywords.length > 0 && assignedIdentity 
+                ? detectKeywords(assignedIdentity).some(k => selectedKeywords.includes(k))
                 : false;
 
               if (!assignedIdentity) {
@@ -502,7 +527,7 @@ export default function DeckBuilderPage() {
                     tabIndex={0}
                     onClick={() => {
                       setSelectorSinner(sinner);
-                      setPickerKeyword(selectedKeyword || 'All');
+                      setPickerKeywords([...selectedKeywords]);
                     }}
                     className="relative rounded-xl border-2 p-2 text-left transition-all duration-200 overflow-hidden border-dashed border-muted-foreground/20 hover:border-muted-foreground/40 hover:bg-muted/30 cursor-pointer group"
                     aria-label={sinner.name}
@@ -562,7 +587,7 @@ export default function DeckBuilderPage() {
                     className="flex items-start gap-2 cursor-pointer"
                     onClick={() => {
                       setSelectorSinner(sinner);
-                      setPickerKeyword(selectedKeyword || 'All');
+                      setPickerKeywords([...selectedKeywords]);
                     }}
                     title="Click to swap identity"
                   >
@@ -680,7 +705,7 @@ export default function DeckBuilderPage() {
             <div className="space-y-4">
               <SynergyRadarChart 
                 analysis={limbusDeckAnalysis} 
-                targetKeyword={selectedKeyword} 
+                targetKeyword={selectedKeywords.length > 0 ? selectedKeywords.join(' / ') : null} 
               />
               <div data-slot="card" className="flex flex-col gap-4 rounded-xl border bg-card p-4 text-card-foreground shadow-sm">
                 <div className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Tactical Squad Breakdown</div>
@@ -1071,15 +1096,29 @@ export default function DeckBuilderPage() {
 
                 {/* Keyword & Attack Type Rows */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  {/* Keyword Pills */}
+                  {/* Keyword Pills (Multi-Select) */}
                   <div className="flex flex-wrap items-center gap-1">
                     <span className="text-[10px] font-semibold text-muted-foreground uppercase mr-1">Keyword:</span>
-                    {['All', ...KEYWORDS].map(kw => {
-                      const isSelected = pickerKeyword === kw;
+                    <button
+                      onClick={() => setPickerKeywords([])}
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
+                        pickerKeywords.length === 0
+                          ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
+                          : 'bg-card text-muted-foreground hover:text-foreground border border-border'
+                      }`}
+                    >
+                      All
+                    </button>
+                    {KEYWORDS.map(kw => {
+                      const isSelected = pickerKeywords.includes(kw);
                       return (
                         <button
                           key={kw}
-                          onClick={() => setPickerKeyword(kw)}
+                          onClick={() =>
+                            setPickerKeywords(prev =>
+                              prev.includes(kw) ? prev.filter(k => k !== kw) : [...prev, kw]
+                            )
+                          }
                           className={`px-2 py-0.5 rounded-md text-[11px] font-medium transition-all cursor-pointer ${
                             isSelected
                               ? 'bg-primary text-primary-foreground font-semibold shadow-xs'
