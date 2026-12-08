@@ -17,7 +17,10 @@ import {
   Loader2,
   Settings,
   Swords,
-  Zap
+  Zap,
+  Wrench,
+  HelpCircle,
+  Search
 } from 'lucide-react';
 import AuthModal from './AuthModal';
 import { syncEngine } from '../services/syncEngine';
@@ -27,17 +30,20 @@ import { useStore } from '../stores/useStore';
 const navItems = [
   { path: '/', icon: LayoutDashboard, label: 'main', description: 'cycle & status' },
   { path: '/deckbuilder', icon: Swords, label: 'decks', description: 'loadouts' },
+  { path: '/tools', icon: Wrench, label: 'tools', description: 'calculators' },
+  { path: '/grinder-redirect', hidden: true },
   { path: '/mirror-grinder', icon: Zap, label: 'grinder', description: 'automation' },
   { path: '/schedule', icon: Calendar, label: 'schedule', description: 'md quota' },
   { path: '/inventory', icon: Battery, label: 'inventory', description: 'shards & crates' },
   { path: '/want-list', icon: Heart, label: 'wishlist', description: 'targets' },
   { path: '/identities', icon: Users, label: 'identities', description: 'id index' },
   { path: '/ego', icon: Sparkles, label: 'e.g.o', description: 'ego index' },
+  { path: '/drills', icon: HelpCircle, label: 'drills', description: 'daily quiz' },
   { path: '/changelog', icon: GitBranch, label: 'records', description: 'changelog' },
   { path: '/settings', icon: Settings, label: 'settings', description: 'config' },
-];
+].filter(item => !item.hidden);
 
-export default function Sidebar() {
+export default function Sidebar({ onOpenCommandPalette }) {
   const managerProfile = useStore((s) => s.managerProfile);
   const [collapsed, setCollapsed] = useState(false);
   const [clickCount, setClickCount] = useState(0);
@@ -180,6 +186,30 @@ export default function Sidebar() {
           </div>
         )}
       </div>
+
+      {/* Quick Command Palette Trigger */}
+      {onOpenCommandPalette && (
+        <div className="px-2.5 pt-2.5">
+          <button
+            type="button"
+            onClick={onOpenCommandPalette}
+            className={`w-full flex items-center gap-2.5 px-3 py-2 bg-[var(--bg-recess)] border border-limbus-border hover:border-[var(--border-strong)] text-limbus-muted hover:text-limbus-text transition-colors cursor-pointer ${
+              collapsed ? 'justify-center px-0' : 'justify-between'
+            }`}
+            title="Command Palette (Ctrl+K)"
+          >
+            <span className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-wider">
+              <Search size={13} />
+              {!collapsed && <span>Search</span>}
+            </span>
+            {!collapsed && (
+              <span className="text-[10px] font-mono border border-limbus-border px-1.5 py-0.5 leading-none">
+                Ctrl+K
+              </span>
+            )}
+          </button>
+        </div>
+      )}
 
       {/* Navigation */}
       <nav className="flex-1 py-3 px-2.5 space-y-1 overflow-y-auto">

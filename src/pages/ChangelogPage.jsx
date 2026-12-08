@@ -24,6 +24,7 @@ function formatNotes(body) {
 // Kenneth (Records Oversight) version log entries
 // Keyed specifically to notable updates, bugs fixed, or features added
 const KENNETH_SPECIFIC_MEMOS = {
+  'v1.0.116': "Utility suite deployed. Added Tools hub with Shard Advisor (76 meta decks), Thread and EXP Luxcavation Planner, standalone Markov-chain Clash Calculator (fixed undefined paralysis variable), Enemy Weakness Counter Finder, Mirror Dungeon Tier IV and V E.G.O Gift Fusion reference, Season Rollover half-shard simulator, and local monochrome PNG Roster Card export. Added global Ctrl+K Command Palette and Drills daily deduction/skill quiz. Cleaned markdown backslashes in revision logs and tightened onboarding copy.",
   'v1.0.113': "Typography and visual architecture revised. Replaced condensed Brutall and Reflow Sans fonts with IBM Plex Sans and IBM Plex Mono to eliminate character crowding and missing glyphs. Replaced yellow accents, glowing alerts, and offset drop shadows with flat raw concrete slabs, 1px expansion-joint borders, and monochrome dark/light concrete palettes. Tightened interface copy across core views. Standardized all Records Oversight communications to direct administrative language.",
   'v1.0.112': "Brutalist visual pass applied. Solid 2px-3px borders enforced across cards, sidebar, inputs, and buttons. Main workspace set to a 32px blueprint grid with hard 5px zero-blur offset shadows and mechanical press snap. Pill corners removed outside avatars and status indicators. 16px curved frames restricted to modals.",
   'v1.0.111': "Interface typography standardized. Brutall assigned to display headings and Reflow Sans to body copy. Loud section headers replaced with understated lowercase labels across all views: main, decks, grinder, schedule, inventory, wishlist, identities, e.g.o, changelog, and settings.",
@@ -383,7 +384,11 @@ export default function ChangelogPage() {
                           <li key={i} className={`text-sm flex gap-2 ${isBullet ? 'text-gray-300' : 'text-gray-500'}`}>
                             {isBullet && <span className="text-[#c9a84c]/60 flex-shrink-0 mt-0.5 font-mono">›</span>}
                             <span dangerouslySetInnerHTML={{
-                              __html: text.replace(/\*\*(.+?)\*\*/g, '<strong class="text-white">$1</strong>')
+                              __html: text
+                                .replace(/\\+`/g, '`')
+                                .replace(/`([^`]+)`/g, '<code class="px-1 py-0.5 bg-[var(--bg-recess)] border border-limbus-border font-mono text-xs text-limbus-text">$1</code>')
+                                .replace(/\\([_*[\]()~>#+-=|{}.!])/g, '$1')
+                                .replace(/\*\*(.+?)\*\*/g, '<strong class="text-limbus-text">$1</strong>')
                             }} />
                           </li>
                         );

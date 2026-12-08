@@ -236,17 +236,16 @@ export default function OnboardingModal() {
                 </div>
                 <div className="space-y-3 pt-2">
                   {[
-                    { emoji: '', name: 'Dashboard', desc: 'High-level overview of your progress, daily checklist, and a snapshot of today\'s grind plan.' },
-                    { emoji: '', name: 'Schedule', desc: 'The heart of the app. Configure your BP level and Canto — it calculates exactly how many Mirror Dungeons you need to reach your Wishlist goals.' },
-                    { emoji: '', name: 'Inventory', desc: 'Track your Enkephalin (with live regen timer), Shards, Crates, and Enkephalin Modules.' },
-                    { emoji: '⭐', name: 'Wishlist', desc: 'Add Identities and E.G.O you want — they automatically feed into the Schedule calculator.' },
-                    { emoji: '', name: 'Databases', desc: 'Browse every Identity and E.G.O. Mark them as Acquired to keep your collection up to date.' },
-                  ].map(({ emoji, name, desc }) => (
-                    <div key={name} className="flex gap-3 bg-black/50 p-3 border border-[#333] rounded-lg">
-                      <div className="text-2xl w-8 flex-shrink-0 text-center">{emoji}</div>
+                    { name: 'Main', desc: 'Daily cycle status, missions, and Mirror Dungeon log.' },
+                    { name: 'Tools', desc: 'Shard advisor, Thread/EXP planner, clash odds, boss counters, and MD fusions.' },
+                    { name: 'Schedule', desc: 'Season roadmap calculated from Battle Pass level and Wishlist.' },
+                    { name: 'Inventory', desc: 'Enkephalin timer, modules, shards, and crates.' },
+                    { name: 'Indexes', desc: 'Track owned Identities and E.G.O. Press Ctrl+K anywhere to search.' },
+                  ].map(({ name, desc }) => (
+                    <div key={name} className="flex gap-3 bg-[var(--bg-recess)] p-3 border border-limbus-border">
                       <div>
-                        <div className="text-white font-bold text-sm">{name}</div>
-                        <div className="text-gray-400 text-xs mt-0.5">{desc}</div>
+                        <div className="text-limbus-text font-mono font-semibold text-xs uppercase tracking-wider">{name}</div>
+                        <div className="text-limbus-muted text-xs mt-0.5">{desc}</div>
                       </div>
                     </div>
                   ))}
@@ -275,9 +274,9 @@ export default function OnboardingModal() {
           ) : (
             <button 
               onClick={handleComplete}
-              className="px-6 py-2 bg-[#22c55e] text-black font-bold rounded hover:bg-[#34d399] transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(34,197,94,0.3)]"
+              className="px-6 py-2 bg-[var(--active-bg)] text-[var(--active-fg)] font-mono font-semibold text-xs uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer"
             >
-              <Check size={16} /> Let's Go!
+              <Check size={15} /> Complete Setup
             </button>
           )}
         </div>

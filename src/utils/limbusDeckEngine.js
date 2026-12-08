@@ -598,7 +598,7 @@ export function solveClash(sideA, sideB, options = {}) {
   for (let r = 1; r <= maxRounds && states.size > 0; r++) {
     const nextStates = new Map();
     for (const { ca, cb, qa, qb, m } of states.values()) {
-      const out = getOutcome(ca, qa, cb, pb);
+      const out = getOutcome(ca, qa, cb, qb);
       const nextQa = Math.max(0, qa - ca);
       const nextQb = Math.max(0, qb - cb);
 
