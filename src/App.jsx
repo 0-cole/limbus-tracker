@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Siren, AlertOctagon, X, ShieldAlert, Radio } from 'lucide-react';
 import GasterCrackScene from './components/GasterCrackScene.jsx';
 import GasterHeartArgLayer from './components/GasterHeartArgLayer.jsx';
+import GlobalQolControls from './components/GlobalQolControls.jsx';
 import Sidebar from './components/Sidebar';
 import DashboardPage from './pages/DashboardPage';
 import DeckBuilderPage from './pages/DeckBuilderPage.jsx';
@@ -234,6 +235,7 @@ export default function App() {
       <WalpurgisNotificationModal />
       <SyncConflictModal />
       <GasterHeartArgLayer />
+      <GlobalQolControls />
       <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
       {showTrumpetAlert && <SecondTrumpetModal onClose={() => setShowTrumpetAlert(false)} />}
       <div 

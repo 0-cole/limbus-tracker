@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useStore } from '../stores/useStore.js';
-import { Search, Plus, Trash2, Calculator, ChevronUp, ChevronDown, GripVertical } from 'lucide-react';
+import { Search, Plus, Trash2, Calculator, ChevronUp, ChevronDown, GripVertical, Copy, Check } from 'lucide-react';
 import { getEntityImageUrl } from '../utils/imageUtils.js';
 import { normalizeText, getSinnerSortIndex } from '../utils/textUtils.js';
 import { getOwnedShards, getShardabilityStatus } from '../utils/limbusCalculator.js';
@@ -26,6 +26,7 @@ export default function WantListPage() {
   const [dragOverIndex, setDragOverIndex] = useState(null);
   const [editingPriorityItem, setEditingPriorityItem] = useState(null);
   const [tempPriorityValue, setTempPriorityValue] = useState('');
+  const [copiedSummary, setCopiedSummary] = useState(false);
 
   const GRADE_ORDER = { ZAYIN: 1, TETH: 2, HE: 3, WAW: 4, ALEPH: 5 };
 
@@ -124,6 +125,23 @@ export default function WantListPage() {
     setEditingPriorityItem(null);
   };
 
+  const handleCopySummary = () => {
+    if (wantedItems.length === 0) return;
+    const totalMissing = wantedItems.reduce((acc, it) => acc + Math.max(0, it.req - it.allocated), 0);
+    const estCrates = Math.ceil(totalMissing / 2);
+    const lines = [
+      `Limbus Tracker — Wishlist Summary (${wantedItems.length} targets)`,
+      ...wantedItems.map(
+        (it, i) => `${i + 1}. ${it.name} (${it.sinner}) — ${it.allocated}/${it.req} shards (${Math.max(0, it.req - it.allocated)} needed)`
+      ),
+      `Total Remaining: ${totalMissing} shards (~${estCrates} nominable crates)`,
+    ];
+    navigator.clipboard?.writeText(lines.join('\n')).then(() => {
+      setCopiedSummary(true);
+      setTimeout(() => setCopiedSummary(false), 2200);
+    }).catch(() => {});
+  };
+
   return (
     <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="p-6 text-[#e5e5e5] min-h-full">
       <div className="flex justify-between items-center mb-6">
@@ -134,15 +152,28 @@ export default function WantListPage() {
         {/* Left Column: Shard Calculator & Current Want List */}
         <div className="space-y-6">
           <div className="glass-card p-6">
-            <div className="flex justify-between items-center mb-4">
+            <div className="flex justify-between items-center gap-2 mb-4 flex-wrap">
               <h2 className="text-sm font-semibold uppercase tracking-widest font-limbus flex items-center gap-2 text-limbus-text">
                 <Calculator size={16} className="text-limbus-muted" /> Target Priority
               </h2>
-              {wantedItems.length > 1 && (
-                <span className="text-[11px] text-limbus-muted font-mono">
-                  Drag or click # to reorder
-                </span>
-              )}
+              <div className="flex items-center gap-3">
+                {wantedItems.length > 1 && (
+                  <span className="text-[11px] text-limbus-muted font-mono">
+                    Drag or click # to reorder
+                  </span>
+                )}
+                {wantedItems.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleCopySummary}
+                    className="btn-inline flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono bg-limbus-surface border border-limbus-border hover:border-[var(--border-strong)] text-limbus-text cursor-pointer"
+                    title="Copy shard breakdown to clipboard"
+                  >
+                    {copiedSummary ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
+                    <span>{copiedSummary ? 'Copied' : 'Copy Summary'}</span>
+                  </button>
+                )}
+              </div>
             </div>
             
             {wantedItems.length === 0 ? (

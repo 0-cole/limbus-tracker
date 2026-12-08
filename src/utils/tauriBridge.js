@@ -45,6 +45,8 @@ export function initTauriBridge() {
     setGameLaunchPreference: async () => false,
     startGasterFullscreen: () => invoke('start_gaster_lock'),
     endGasterFullscreen: () => invoke('end_gaster_lock'),
+    dropArgFile: () => invoke('drop_arg_file'),
+    openDocumentsFolder: () => invoke('open_documents_folder'),
     crashApp: () => invoke('crash_app'),
     showNotification: async ({ title, body } = {}) => {
       try {

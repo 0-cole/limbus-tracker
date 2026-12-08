@@ -452,10 +452,35 @@ export default function EgoPage() {
         
         <div className="space-y-3 pt-2 border-t border-[#333]">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-xs text-[#737373] uppercase tracking-widest font-bold">Filters</span>
-            <button onClick={() => setFilters({ sinners: new Set(), grades: new Set(), sins: new Set() })} className="text-xs text-[#c9a84c] hover:text-white transition-colors border border-[#c9a84c] px-3 py-1 rounded-full">
-              Clear Filters
-            </button>
+            {(() => {
+              const activeCount =
+                filters.sinners.size +
+                filters.grades.size +
+                filters.sins.size +
+                (search.trim() ? 1 : 0) +
+                (showAcquiredOnly ? 1 : 0);
+              return (
+                <>
+                  <span className="text-xs text-[#737373] uppercase tracking-widest font-bold">
+                    Filters {activeCount > 0 ? `(${activeCount} active)` : ''}
+                  </span>
+                  <button
+                    onClick={() => {
+                      setFilters({ sinners: new Set(), grades: new Set(), sins: new Set() });
+                      setSearch('');
+                      setShowAcquiredOnly(false);
+                    }}
+                    className={`text-xs transition-colors border px-3 py-1 rounded-full cursor-pointer ${
+                      activeCount > 0
+                        ? 'bg-[#c9a84c] text-black border-[#c9a84c] font-bold hover:opacity-90'
+                        : 'text-[#c9a84c] hover:text-white border-[#c9a84c]'
+                    }`}
+                  >
+                    {activeCount > 0 ? `Reset Filters (${activeCount})` : 'Clear Filters'}
+                  </button>
+                </>
+              );
+            })()}
           </div>
 
           <div className="flex flex-wrap gap-2 items-center text-sm">

@@ -184,7 +184,17 @@ export default function InventoryPage() {
                 ) : (
                   <>
                     <p>Next point: <span className="text-emerald-400 font-bold">+{countdown.nextPointStr}</span></p>
-                    <p>Full Cap at: <span className="text-white font-bold">{countdown.fullTimeStr}</span></p>
+                    <p>
+                      Full Cap in: <span className="text-white font-bold">{countdown.fullTimeStr}</span>
+                      {(() => {
+                        const maxCap = inventory.maxEnkephalin || 119;
+                        const missing = Math.max(0, maxCap - currentEnkephalin);
+                        if (missing <= 0) return null;
+                        const fullAt = new Date(Date.now() + missing * 6 * 60 * 1000);
+                        const timeStr = fullAt.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+                        return <span className="text-emerald-400 ml-1.5">({timeStr})</span>;
+                      })()}
+                    </p>
                   </>
                 )}
               </div>

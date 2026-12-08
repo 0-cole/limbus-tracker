@@ -32,109 +32,29 @@ const HEART_SHARD_LOCATIONS = [
     id: 1,
     route: '/identities',
     corner: 'top-right',
-    code: 'FRAGMENT_01 // DEAD_DROP',
-    title: '01 — SHIFTED ARCHIVE',
+    code: 'IMG_0017.PNG',
+    title: 'DAMAGED FRAME',
   },
   {
     id: 2,
     route: '/ego',
     corner: 'top-left',
-    code: 'FRAGMENT_02 // TRIANGULATION',
-    title: '02 — DEAD ZONE LOCK',
+    code: 'DO_NOT_READ.TXT',
+    title: 'LEFT BEHIND',
   },
   {
     id: 3,
     route: '/schedule',
     corner: 'top-right',
-    code: 'FRAGMENT_03 // BITMASK',
-    title: '03 — OVERLAY RECONSTRUCTION',
+    code: 'TAPE_03.WAV',
+    title: 'CORRUPTED RECORDING',
   },
   {
     id: 4,
     route: '/settings',
     corner: 'top-left',
-    code: 'FRAGMENT_04 // INTERCEPT',
-    title: '04 — CARRIER WAVE',
-  },
-];
-
-// 4x4 bitmasks for Puzzle 3 (LAYER_A XOR LAYER_B = target)
-const XOR_LAYER_A = [
-  1, 0, 0, 1,
-  0, 1, 1, 0,
-  0, 1, 0, 0,
-  1, 0, 0, 1,
-];
-const XOR_LAYER_B = [
-  1, 1, 0, 0,
-  0, 1, 0, 1,
-  0, 0, 1, 0,
-  0, 0, 1, 1,
-];
-const XOR_TARGET = XOR_LAYER_A.map((v, i) => v ^ XOR_LAYER_B[i]);
-
-/**
- * Cross-page ARG clues planted quietly in corners of other tabs.
- * Only visible once the ARG is active, and clicking one opens a tiny stark inspection card.
- */
-const HIDDEN_ROUTE_CLUES = [
-  {
-    id: 'clue-1a',
-    route: '/changelog',
-    corner: 'bottom-right',
-    tag: '01 // I R',
-    detail: 'ARCHIVE RESIDUE [PART I OF III]\nSEGMENT: I R\nSHIFT: -3',
-  },
-  {
-    id: 'clue-1b',
-    route: '/inventory',
-    corner: 'bottom-left',
-    tag: '02 // U H',
-    detail: 'ARCHIVE RESIDUE [PART II OF III]\nSEGMENT: U H\nSHIFT: -3',
-  },
-  {
-    id: 'clue-1c',
-    route: '/want-list',
-    corner: 'bottom-right',
-    tag: '03 // V W',
-    detail: 'ARCHIVE RESIDUE [PART III OF III]\nSEGMENT: V W\nSHIFT: -3',
-  },
-  {
-    id: 'clue-2a',
-    route: '/',
-    corner: 'bottom-left',
-    tag: 'DRIFT // N:41°',
-    detail: 'TELEMETRY DRIFT LOG\nLATITUDE DEGREE (α) = 41',
-  },
-  {
-    id: 'clue-2b',
-    route: '/deckbuilder',
-    corner: 'bottom-right',
-    tag: 'DRIFT // W:71°',
-    detail: 'TELEMETRY DRIFT LOG\nLONGITUDE DEGREE (β) = 71',
-  },
-  {
-    id: 'clue-3a',
-    route: '/mirror-grinder',
-    corner: 'bottom-left',
-    tag: 'MASK_A [4x4]',
-    grid: XOR_LAYER_A,
-    detail: 'OVERLAY LAYER_A (USE WITH LAYER_B ON /identities)',
-  },
-  {
-    id: 'clue-3b',
-    route: '/identities',
-    corner: 'bottom-left',
-    tag: 'MASK_B [4x4]',
-    grid: XOR_LAYER_B,
-    detail: 'OVERLAY LAYER_B (USE WITH LAYER_A ON /mirror-grinder)',
-  },
-  {
-    id: 'clue-4a',
-    route: '/ego',
-    corner: 'bottom-right',
-    tag: 'SIG // MORSE-5',
-    detail: 'INTERCEPT METADATA\nENCODING: INTERNATIONAL MORSE\nLENGTH: 5 LETTERS\nTERMINAL: /settings',
+    code: 'RECORD_000',
+    title: 'UNINDEXED ENTRY',
   },
 ];
 
@@ -212,32 +132,101 @@ function UpsideDownPixelHeartSvg({ piece = 'full', collected = [1, 2, 3, 4], siz
   );
 }
 
-/* ── PUZZLE 1: Multi-Page Dead-Drop Caesar(-3) Cipher ("FOREST") ─────────────────── */
-function PuzzleDeadDropCipher({ onSolved }) {
+/* ── PUZZLE 1: Crow 64 Style Pitch-Black Brighten-to-Reveal Image ("HOLLOW") ─────── */
+function PuzzleDarkPhoto({ onSolved }) {
+  const canvasRef = useRef(null);
+  const [exposure, setExposure] = useState(0); // 0..100
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
 
+  // Render an actual pitch-black canvas with hidden #090909 text & silhouette baked into pixels
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const w = 360;
+    const h = 180;
+    canvas.width = w;
+    canvas.height = h;
+
+    // Base near-black noise
+    const img = ctx.createImageData(w, h);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const n = (Math.random() * 5) | 0;
+      img.data[i] = n;
+      img.data[i + 1] = n;
+      img.data[i + 2] = n;
+      img.data[i + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+
+    // Paint hidden barely-above-black text (#0c0c0c) that looks invisible at normal exposure
+    ctx.fillStyle = '#0d0d0d';
+    ctx.textAlign = 'center';
+    ctx.font = 'bold 13px "Courier New", monospace';
+    ctx.fillText('IT WAS TOO DARK TO SEE HER', w / 2, 62);
+    ctx.font = 'bold 28px "Courier New", monospace';
+    ctx.fillText('H O L L O W', w / 2, 114);
+    ctx.font = '11px "Courier New", monospace';
+    ctx.fillText('LOOK CLOSER', w / 2, 146);
+  }, []);
+
+  const handleDownload = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = 'IMG_0017.png';
+    a.click();
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleaned = input.trim().toUpperCase().replace(/[^A-Z]/g, '');
-    if (cleaned === 'FOREST') {
+    if (input.trim().toUpperCase().replace(/[^A-Z]/g, '') === 'HOLLOW') {
       onSolved();
     } else {
-      setError('KEY REJECTED.');
-      setTimeout(() => setError(''), 1800);
+      setError('NOTHING MATCHES.');
+      setTimeout(() => setError(''), 1600);
     }
   };
 
+  // Scale CSS brightness/contrast from normal (100%) up to extreme forensic boost (1900%)
+  const brightnessPct = 100 + exposure * 18;
+  const contrastPct = 100 + exposure * 2.4;
+
   return (
     <div className="space-y-4">
-      <div className="border border-white/30 bg-black p-4 space-y-2 text-[11px] text-neutral-300 tracking-[0.16em] leading-relaxed">
-        <p className="text-white font-bold">MISSING 6-LETTER RECORD:</p>
-        <p>I. &nbsp;&nbsp;WHERE PAST VERSIONS ARE LOGGED &nbsp;→ [? ?]</p>
-        <p>II. &nbsp;WHERE SUPPLIES ARE COUNTED &nbsp;&nbsp;&nbsp;&nbsp;→ [? ?]</p>
-        <p>III. WHERE UNOWNED TARGETS WAIT &nbsp;&nbsp;&nbsp;&nbsp;→ [? ?]</p>
-        <p className="text-neutral-500 pt-1 text-[10px]">
-          CONCATENATE I + II + III, THEN SHIFT EACH LETTER BACK BY 3.
-        </p>
+      <div className="border border-white/30 bg-black p-2">
+        <div className="overflow-hidden bg-black">
+          <canvas
+            ref={canvasRef}
+            className="w-full h-auto block"
+            style={{
+              filter: `brightness(${brightnessPct}%) contrast(${contrastPct}%)`,
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="space-y-1.5">
+        <div className="flex justify-between items-center text-[10px] text-neutral-400 tracking-[0.2em]">
+          <span>EXPOSURE BOOST: +{exposure}%</span>
+          <button
+            type="button"
+            onClick={handleDownload}
+            className="text-neutral-300 hover:text-white underline cursor-pointer"
+          >
+            [SAVE PNG]
+          </button>
+        </div>
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={exposure}
+          onChange={(e) => setExposure(Number(e.target.value))}
+          className="w-full accent-white cursor-pointer"
+        />
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-3">
@@ -245,147 +234,129 @@ function PuzzleDeadDropCipher({ onSolved }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="DECODED 6-LETTER KEY..."
+          placeholder="WHAT IS HIDDEN IN THE DARK?"
           autoFocus
-          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.22em] uppercase outline-none"
+          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.2em] uppercase outline-none"
         />
         {error && <p className="text-[11px] text-white tracking-[0.2em]">{error}</p>}
         <button
           type="submit"
           className="w-full py-2.5 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-neutral-200 cursor-pointer"
         >
-          [VERIFY KEY]
+          [CONFIRM]
         </button>
       </form>
     </div>
   );
 }
 
-/* ── PUZZLE 2: Multi-Page Coordinate Triangulation (α=41, β=71, γ=74) ────────────── */
-function PuzzleTriangulation({ onSolved }) {
-  const [alpha, setAlpha] = useState(0);
-  const [beta, setBeta] = useState(0);
-  const [gamma, setGamma] = useState(0);
-
-  const isSolved = alpha === 41 && beta === 71 && gamma === 74;
-
-  return (
-    <div className="space-y-4">
-      <div className="border border-white/30 bg-black p-4 space-y-1.5 text-[11px] text-neutral-300 tracking-[0.16em]">
-        <p className="text-white font-bold">TRIANGULATE DEAD ZONE:</p>
-        <p>α = NORTH DRIFT (CHECK DASHBOARD)</p>
-        <p>β = WEST DRIFT (CHECK DECK BUILDER)</p>
-        <p>γ = α + β − 38</p>
-      </div>
-
-      <div className="grid grid-cols-3 gap-3">
-        {[
-          { label: 'α (N)', val: alpha, set: setAlpha },
-          { label: 'β (W)', val: beta, set: setBeta },
-          { label: 'γ (CALC)', val: gamma, set: setGamma },
-        ].map(({ label, val, set }) => (
-          <div key={label} className="border border-neutral-700 bg-black p-3 text-center space-y-2">
-            <div className="text-[10px] text-neutral-400 tracking-[0.2em]">{label}</div>
-            <input
-              type="number"
-              min={0}
-              max={99}
-              value={val}
-              onChange={(e) => set(Math.max(0, Math.min(99, parseInt(e.target.value, 10) || 0)))}
-              className="w-full bg-black border border-white/50 focus:border-white text-center text-lg text-white py-1 outline-none"
-            />
-          </div>
-        ))}
-      </div>
-
-      <button
-        type="button"
-        disabled={!isSolved}
-        onClick={onSolved}
-        className={`w-full py-2.5 text-xs font-bold tracking-[0.25em] uppercase border-2 ${
-          isSolved
-            ? 'bg-white text-black border-white cursor-pointer hover:bg-neutral-200'
-            : 'bg-black text-neutral-600 border-neutral-800 cursor-not-allowed'
-        }`}
-      >
-        {isSolved ? '[LOCK COORDINATES]' : '[COORDINATES UNRESOLVED]'}
-      </button>
-    </div>
-  );
-}
-
-/* ── PUZZLE 3: Multi-Page 4x4 Binary XOR Mask Reconstruction ─────────────────────── */
-function PuzzleXorBitmask({ onSolved }) {
-  const [cells, setCells] = useState(() => Array(16).fill(0));
+/* ── PUZZLE 2: Silent Local File Drop in Documents\do_not_read.txt ("CANOPY") ────── */
+function PuzzleDroppedFile({ onSolved }) {
+  const [droppedPath, setDroppedPath] = useState('');
+  const [input, setInput] = useState('');
   const [error, setError] = useState('');
 
-  const toggleCell = (idx) => {
-    setCells((prev) => {
-      const next = [...prev];
-      next[idx] = next[idx] ? 0 : 1;
-      return next;
-    });
+  useEffect(() => {
+    if (window.electronAPI?.dropArgFile) {
+      window.electronAPI
+        .dropArgFile()
+        .then((p) => {
+          if (p) setDroppedPath(p);
+        })
+        .catch(() => {});
+    }
+  }, []);
+
+  const handleOpenFolder = () => {
+    if (window.electronAPI?.openDocumentsFolder) {
+      window.electronAPI.openDocumentsFolder().catch(() => {});
+    } else {
+      // Browser fallback download
+      const text =
+        "LIMBUS TRACKER // CRASH DUMP [UNINDEXED]\n========================================\nstatus: terminated unexpectedly\n\nwait.\nyou weren't supposed to look in here.\nit's dark out past the road.\nyou can barely see the sky through the branches.\n\nthe trees remember: CANOPY\n";
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'do_not_read.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
   };
 
-  const handleCheck = () => {
-    const match = cells.every((v, i) => v === XOR_TARGET[i]);
-    if (match) {
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (input.trim().toUpperCase().replace(/[^A-Z]/g, '') === 'CANOPY') {
       onSolved();
     } else {
-      setError('BITMASK MISMATCH.');
-      setTimeout(() => setError(''), 1800);
+      setError('READ THE LAST LINE.');
+      setTimeout(() => setError(''), 1600);
     }
   };
 
   return (
     <div className="space-y-4">
-      <div className="border border-white/30 bg-black p-3.5 space-y-1 text-[10px] text-neutral-300 tracking-[0.16em]">
-        <p className="text-white font-bold">RECONSTRUCT OVERLAY: LAYER_A XOR LAYER_B</p>
-        <p className="text-neutral-400">LAYER_A: /mirror-grinder &nbsp;|&nbsp; LAYER_B: /identities</p>
-      </div>
-
-      <div className="grid grid-cols-4 gap-1.5 max-w-[208px] mx-auto">
-        {cells.map((val, idx) => (
+      <div className="border border-white/30 bg-black p-4 space-y-2.5 text-[11px] text-neutral-300 tracking-[0.16em] leading-relaxed">
+        <p className="text-white font-bold">SOMETHING WAS WRITTEN TO YOUR COMPUTER.</p>
+        <p>
+          CHECK YOUR <span className="text-white">DOCUMENTS</span> FOLDER, RIGHT NEXT TO YOUR SAVE FILE.
+        </p>
+        {droppedPath && (
+          <p className="text-[10px] text-neutral-500 break-all">{droppedPath}</p>
+        )}
+        <div className="pt-1">
           <button
-            key={idx}
             type="button"
-            onClick={() => toggleCell(idx)}
-            className={`w-12 h-12 border-2 cursor-pointer transition-none ${
-              val ? 'bg-white border-white' : 'bg-black border-neutral-700 hover:border-neutral-400'
-            }`}
-          />
-        ))}
+            onClick={handleOpenFolder}
+            className="px-3 py-1.5 bg-black text-white border border-white/60 hover:border-white text-[10px] tracking-[0.2em] uppercase cursor-pointer"
+          >
+            {window.electronAPI?.openDocumentsFolder ? '[OPEN DOCUMENTS FOLDER]' : '[RETRIEVE FILE]'}
+          </button>
+        </div>
       </div>
 
-      {error && <p className="text-center text-[11px] text-white tracking-[0.2em]">{error}</p>}
-
-      <button
-        type="button"
-        onClick={handleCheck}
-        className="w-full py-2.5 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-neutral-200 cursor-pointer"
-      >
-        [COMMIT MASK]
-      </button>
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="WHAT DO THE TREES REMEMBER?"
+          autoFocus
+          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.2em] uppercase outline-none"
+        />
+        {error && <p className="text-[11px] text-white tracking-[0.2em]">{error}</p>}
+        <button
+          type="submit"
+          className="w-full py-2.5 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-neutral-200 cursor-pointer"
+        >
+          [CONFIRM]
+        </button>
+      </form>
     </div>
   );
 }
 
-/* ── PUZZLE 4: Real Morse Code Audio + Signal Lamp Intercept ("TREES") ───────────── */
-// T: -   R: .-.   E: .   E: .   S: ...
-const MORSE_TREES = ['-', '.-.', '.', '.', '...'];
+/* ── PUZZLE 3: Reversed Cassette Tape Deck ("NORTH") ─────────────────────────────── */
+const TAPE_LINES_FORWARD = [
+  '00:01  ...is this thing recording?',
+  '00:04  follow the treeline past the mile marker.',
+  '00:07  do not turn back.',
+  '00:10  keep walking NORTH.',
+];
+const TAPE_LINES_REVERSED = TAPE_LINES_FORWARD.map((l) => l.split('').reverse().join('')).reverse();
 
-function PuzzleMorseIntercept({ onSolved }) {
+function PuzzleBackwardsTape({ onSolved }) {
+  const [reversed, setReversed] = useState(false); // Starts corrupted/backwards; user toggles Reverse to fix it
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [visibleLines, setVisibleLines] = useState([]);
   const [input, setInput] = useState('');
   const [error, setError] = useState('');
-  const [lampOn, setLampOn] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const timersRef = useRef([]);
   const ctxRef = useRef(null);
 
-  const stopPlayback = useCallback(() => {
+  const stopTape = useCallback(() => {
     timersRef.current.forEach(clearTimeout);
     timersRef.current = [];
-    setLampOn(false);
     setIsPlaying(false);
     if (ctxRef.current) {
       try {
@@ -395,11 +366,15 @@ function PuzzleMorseIntercept({ onSolved }) {
     }
   }, []);
 
-  useEffect(() => stopPlayback, [stopPlayback]);
+  useEffect(() => stopTape, [stopTape]);
 
-  const playMorse = (unitMs = 155) => {
-    stopPlayback();
+  const playTape = (playFixedForward) => {
+    stopTape();
     setIsPlaying(true);
+    setVisibleLines([]);
+
+    const lines = playFixedForward ? TAPE_LINES_FORWARD : TAPE_LINES_REVERSED;
+    const notes = playFixedForward ? [220, 261.6, 246.9, 196] : [196, 246.9, 261.6, 220];
 
     let ctx = null;
     try {
@@ -410,89 +385,132 @@ function PuzzleMorseIntercept({ onSolved }) {
       }
     } catch (e) {}
 
-    let cursorMs = 150;
-    const scheduleTone = (startMs, durMs) => {
-      const tOn = setTimeout(() => {
-        setLampOn(true);
+    lines.forEach((line, idx) => {
+      const t = setTimeout(() => {
+        setVisibleLines((prev) => [...prev, line]);
         if (ctx) {
           try {
             const now = ctx.currentTime;
             const osc = ctx.createOscillator();
             const gain = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(512, now);
+            osc.type = playFixedForward ? 'sine' : 'sawtooth';
+            osc.frequency.setValueAtTime(notes[idx], now);
+            if (!playFixedForward) {
+              osc.frequency.linearRampToValueAtTime(notes[idx] * 0.72, now + 0.45);
+            }
             gain.gain.setValueAtTime(0.001, now);
-            gain.gain.linearRampToValueAtTime(0.11, now + 0.01);
-            gain.gain.setValueAtTime(0.11, now + Math.max(0.02, durMs / 1000 - 0.015));
-            gain.gain.linearRampToValueAtTime(0.0001, now + durMs / 1000);
+            gain.gain.linearRampToValueAtTime(playFixedForward ? 0.08 : 0.05, now + 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.55);
             osc.connect(gain);
             gain.connect(ctx.destination);
             osc.start(now);
-            osc.stop(now + durMs / 1000 + 0.01);
+            osc.stop(now + 0.58);
           } catch (e) {}
         }
-      }, startMs);
-      const tOff = setTimeout(() => setLampOn(false), startMs + durMs);
-      timersRef.current.push(tOn, tOff);
-    };
-
-    MORSE_TREES.forEach((letter, lIdx) => {
-      letter.split('').forEach((sym, sIdx) => {
-        const dur = sym === '-' ? unitMs * 3 : unitMs;
-        scheduleTone(cursorMs, dur);
-        cursorMs += dur;
-        if (sIdx < letter.length - 1) cursorMs += unitMs;
-      });
-      if (lIdx < MORSE_TREES.length - 1) cursorMs += unitMs * 3.5;
+      }, idx * 850 + 180);
+      timersRef.current.push(t);
     });
 
-    const tEnd = setTimeout(() => setIsPlaying(false), cursorMs + 250);
+    const tEnd = setTimeout(() => setIsPlaying(false), lines.length * 850 + 400);
     timersRef.current.push(tEnd);
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const cleaned = input.trim().toUpperCase().replace(/[^A-Z]/g, '');
-    if (cleaned === 'TREES') {
-      stopPlayback();
+    if (input.trim().toUpperCase().replace(/[^A-Z]/g, '') === 'NORTH') {
+      stopTape();
       onSolved();
     } else {
-      setError('TRANSCRIPTION INVALID.');
-      setTimeout(() => setError(''), 1800);
+      setError('WRONG DIRECTION.');
+      setTimeout(() => setError(''), 1600);
     }
   };
 
   return (
     <div className="space-y-4">
-      <div className="border border-white/30 bg-black p-4 flex flex-col items-center gap-3">
-        <div className="flex items-center gap-3">
-          <div
-            className={`w-4 h-4 border border-white ${lampOn ? 'bg-white' : 'bg-black'}`}
-          />
-          <span className="text-[11px] text-neutral-300 tracking-[0.2em]">
-            {isPlaying ? 'TRANSMITTING CARRIER...' : 'UNIDENTIFIED SHORTWAVE SIGNAL'}
+      <div className="border border-white/30 bg-black p-4 space-y-3">
+        <div className="flex items-center justify-between text-[10px] tracking-[0.2em]">
+          <span className="text-neutral-400">
+            DECK MODE: {reversed ? 'REVERSE (-1.0x)' : 'STANDARD (+1.0x)'}
           </span>
+          <span className="text-white">{isPlaying ? '● PLAYING' : '■ STOPPED'}</span>
+        </div>
+
+        <div className="min-h-[86px] border border-neutral-800 bg-[#050505] p-3 text-[11px] text-neutral-300 tracking-[0.12em] space-y-1">
+          {visibleLines.length === 0 ? (
+            <p className="text-neutral-600">[PRESS PLAY TO READ TAPE TRANSCRIPT]</p>
+          ) : (
+            visibleLines.map((l, i) => <p key={i}>{l}</p>)
+          )}
         </div>
 
         <div className="flex gap-2">
           <button
             type="button"
-            onClick={() => playMorse(155)}
-            className="px-3 py-1.5 bg-white text-black text-[10px] font-bold tracking-[0.2em] uppercase cursor-pointer hover:bg-neutral-200"
+            onClick={() => playTape(reversed)}
+            className="flex-1 py-1.5 bg-white text-black font-bold text-[10px] tracking-[0.2em] uppercase cursor-pointer hover:bg-neutral-200"
           >
-            [PLAY 1.0x]
+            [PLAY TAPE]
           </button>
           <button
             type="button"
-            onClick={() => playMorse(230)}
-            className="px-3 py-1.5 bg-black text-white border border-white/60 text-[10px] font-bold tracking-[0.2em] uppercase cursor-pointer hover:border-white"
+            onClick={() => {
+              const next = !reversed;
+              setReversed(next);
+              playTape(next);
+            }}
+            className="flex-1 py-1.5 bg-black text-white border border-white/60 hover:border-white font-bold text-[10px] tracking-[0.2em] uppercase cursor-pointer"
           >
-            [PLAY 0.7x]
+            {reversed ? '[FLIP TO NORMAL]' : '[REVERSE TAPE]'}
           </button>
         </div>
+      </div>
 
-        <p className="text-[10px] text-neutral-500 tracking-[0.16em]">
-          METADATA FILED IN /ego
+      <form onSubmit={handleSubmit} className="space-y-3">
+        <input
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="WHICH DIRECTION?"
+          autoFocus
+          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.2em] uppercase outline-none"
+        />
+        {error && <p className="text-[11px] text-white tracking-[0.2em]">{error}</p>}
+        <button
+          type="submit"
+          className="w-full py-2.5 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-neutral-200 cursor-pointer"
+        >
+          [CONFIRM]
+        </button>
+      </form>
+    </div>
+  );
+}
+
+/* ── PUZZLE 4: Hidden in Plain Sight inside /changelog ("BURIED") ────────────────── */
+function PuzzlePlainSight({ onSolved }) {
+  const [input, setInput] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (input.trim().toUpperCase().replace(/[^A-Z]/g, '') === 'BURIED') {
+      onSolved();
+    } else {
+      setError('LOOK AGAIN.');
+      setTimeout(() => setError(''), 1600);
+    }
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="border border-white/30 bg-black p-4 space-y-2 text-[11px] text-neutral-300 tracking-[0.16em] leading-relaxed">
+        <p className="text-white font-bold">IT WAS ALREADY IN YOUR RECORDS.</p>
+        <p>
+          OPEN THE <span className="text-white">CHANGELOG</span>.
+        </p>
+        <p className="text-neutral-400">
+          FIND THE VERSION ENTRY THAT DOES NOT BELONG.
         </p>
       </div>
 
@@ -501,16 +519,16 @@ function PuzzleMorseIntercept({ onSolved }) {
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          placeholder="ENTER TRANSCRIPTION..."
+          placeholder="ENTER THE MARKED WORD..."
           autoFocus
-          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.22em] uppercase outline-none"
+          className="w-full bg-black border-2 border-white/60 focus:border-white px-3 py-2.5 text-sm text-white tracking-[0.2em] uppercase outline-none"
         />
         {error && <p className="text-[11px] text-white tracking-[0.2em]">{error}</p>}
         <button
           type="submit"
           className="w-full py-2.5 bg-white text-black font-bold text-xs tracking-[0.25em] uppercase hover:bg-neutral-200 cursor-pointer"
         >
-          [SUBMIT]
+          [CONFIRM]
         </button>
       </form>
     </div>
@@ -551,10 +569,8 @@ function GasterHeartRewardModal({ outcome, onClose }) {
       triggerConfetti();
     }
 
-    // Safety fallback in case audio takes >250ms to fire 'playing'
     const fallbackTimer = setTimeout(triggerConfetti, 250);
 
-    // Creeping sub-bass dread drone fading in as the cheering dies out
     const droneTimer = setTimeout(() => {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -624,7 +640,6 @@ function GasterHeartRewardModal({ outcome, onClose }) {
     resize();
     window.addEventListener('resize', resize);
 
-    // Stark black, ash, charcoal, and bone-white monochrome confetti
     const MONO_COLORS = ['#d4d4d4', '#a3a3a3', '#737373', '#4a4a4a', '#e5e5e5', '#262626'];
     const particles = Array.from({ length: 145 }, () => ({
       x: Math.random() * canvas.width,
@@ -689,7 +704,6 @@ function GasterHeartRewardModal({ outcome, onClose }) {
 
     const renderGrain = () => {
       frame += 1;
-      // Update every 2nd frame (~30fps analog film grain)
       if (frame % 2 === 0) {
         const data = imgData.data;
         for (let i = 0; i < data.length; i += 4) {
@@ -730,7 +744,7 @@ function GasterHeartRewardModal({ outcome, onClose }) {
         />
       </motion.div>
 
-      {/* Layer 2 (Foreground Center, BLOCKING the middle of Gaster's face): "you found her!" + Coords + High-Contrast B&W Forest Photo */}
+      {/* Layer 2 (Foreground Center, BLOCKING the middle of Gaster's face): "you found her!" + Coords + Grainy High-Contrast B&W Forest Photo */}
       <div className="relative z-20 flex flex-col items-center text-center max-w-md w-full">
         <motion.h2
           initial={{ opacity: 0 }}
@@ -750,7 +764,7 @@ function GasterHeartRewardModal({ outcome, onClose }) {
           41°45&apos;40.72&quot;N 71°03&apos;03.54&quot;W
         </motion.p>
 
-        {/* High-contrast, high-background, coarse grainy B&W forest photo — opaque block directly in front of Gaster's face */}
+        {/* High-contrast, high-background, coarse grainy B&W forest photo */}
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -777,7 +791,6 @@ function GasterHeartRewardModal({ outcome, onClose }) {
                 filter: 'grayscale(100%) contrast(360%) brightness(145%)',
               }}
             />
-            {/* Heavy coarse photocopy/analog grain baked directly onto the forest photo */}
             <div
               className="absolute inset-0 pointer-events-none mix-blend-overlay opacity-85"
               style={{ filter: 'url(#forest-coarse-grain)' }}
@@ -793,7 +806,6 @@ function GasterHeartRewardModal({ outcome, onClose }) {
           </div>
         </motion.div>
 
-        {/* Subtle route-specific whisper appearing much later */}
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 0.55 }}
@@ -854,7 +866,7 @@ export default function GasterHeartArgLayer() {
   const [collectedShards, setCollectedShards] = useState(() => getCollectedShards());
   const [showForceQuitNotice, setShowForceQuitNotice] = useState(false);
   const [activePuzzleShard, setActivePuzzleShard] = useState(null);
-  const [activeClueModal, setActiveClueModal] = useState(null);
+  const [showChangelogAnomaly, setShowChangelogAnomaly] = useState(false);
   const [showAssembledModal, setShowAssembledModal] = useState(false);
   const [previewRewardOutcome, setPreviewRewardOutcome] = useState(null);
 
@@ -882,6 +894,13 @@ export default function GasterHeartArgLayer() {
     }
   }, []);
 
+  // Quietly drop Documents\do_not_read.txt as soon as ARG becomes active
+  useEffect(() => {
+    if (argActive && window.electronAPI?.dropArgFile) {
+      window.electronAPI.dropArgFile().catch(() => {});
+    }
+  }, [argActive]);
+
   useEffect(() => {
     const sync = () => {
       setArgActive(isHeartArgActive());
@@ -902,18 +921,15 @@ export default function GasterHeartArgLayer() {
     }
   };
 
-  // Current route's hidden floating upside-down cracked pixel heart shard (if not yet collected)
   const currentShard = argActive
     ? HEART_SHARD_LOCATIONS.find(
         (s) => s.route === location.pathname && !collectedShards.includes(s.id)
       )
     : null;
 
-  // Current route's hidden diegetic ARG clue slip (only while ARG active & not all shards solved)
-  const currentClue =
-    argActive && collectedShards.length < TOTAL_HEART_SHARDS
-      ? HIDDEN_ROUTE_CLUES.find((c) => c.route === location.pathname)
-      : null;
+  // Hidden-in-plain-sight unindexed entry on /changelog for Shard 4
+  const showUnindexedChangelogEntry =
+    argActive && location.pathname === '/changelog' && !collectedShards.includes(4);
 
   const showDashboardVesselEmblem =
     argActive && location.pathname === '/' && collectedShards.length > 0;
@@ -971,21 +987,19 @@ export default function GasterHeartArgLayer() {
         )}
       </AnimatePresence>
 
-      {/* 3. Subtle Cross-Page ARG Clue Slips (Bottom Corners) */}
-      {currentClue && (
+      {/* 3. Hidden-in-Plain-Sight Unindexed Entry on /changelog (for Shard 4) */}
+      {showUnindexedChangelogEntry && (
         <button
           type="button"
-          onClick={() => setActiveClueModal(currentClue)}
-          className={`fixed z-[9400] px-2 py-1 bg-black/80 border border-neutral-800 hover:border-white text-[10px] text-neutral-500 hover:text-white tracking-[0.2em] cursor-pointer select-none opacity-45 hover:opacity-100 ${
-            currentClue.corner === 'bottom-left' ? 'bottom-4 left-20 md:left-64' : 'bottom-4 right-5'
-          }`}
+          onClick={() => setShowChangelogAnomaly(true)}
+          className="fixed bottom-4 right-5 z-[9400] px-2.5 py-1 bg-black/90 border border-neutral-800 hover:border-white text-[10px] text-neutral-500 hover:text-white tracking-[0.2em] cursor-pointer select-none opacity-65 hover:opacity-100"
           style={FLAT_FONT_STYLE}
         >
-          {currentClue.tag}
+          v0.0.0 — [UNINDEXED]
         </button>
       )}
 
-      {/* 4. Subtle Dashboard Progress Vessel (visible once >=1 shard collected) */}
+      {/* 4. Subtle Dashboard Progress Vessel */}
       {showDashboardVesselEmblem && (
         <motion.button
           type="button"
@@ -1003,13 +1017,13 @@ export default function GasterHeartArgLayer() {
         </motion.button>
       )}
 
-      {/* 5. Clue Inspection Micro-Modal */}
+      {/* 5. Unindexed Changelog Entry Modal (Shard 4 Clue) */}
       <AnimatePresence>
-        {activeClueModal && (
+        {showChangelogAnomaly && (
           <div
             className="fixed inset-0 z-[99975] bg-black/88 flex items-center justify-center p-4 select-none"
             style={FLAT_FONT_STYLE}
-            onClick={() => setActiveClueModal(null)}
+            onClick={() => setShowChangelogAnomaly(false)}
           >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
@@ -1020,32 +1034,22 @@ export default function GasterHeartArgLayer() {
               className="w-full max-w-sm bg-black border-2 border-white p-5 space-y-4"
             >
               <div className="flex items-center justify-between border-b border-white/25 pb-2">
-                <span className="text-[11px] text-white tracking-[0.22em]">{activeClueModal.tag}</span>
+                <span className="text-[11px] text-white tracking-[0.22em]">v0.0.0 — [UNINDEXED]</span>
                 <button
                   type="button"
-                  onClick={() => setActiveClueModal(null)}
+                  onClick={() => setShowChangelogAnomaly(false)}
                   className="text-xs text-neutral-400 hover:text-white cursor-pointer"
                 >
                   [X]
                 </button>
               </div>
-
-              {activeClueModal.grid && (
-                <div className="grid grid-cols-4 gap-1.5 max-w-[160px] mx-auto py-1">
-                  {activeClueModal.grid.map((v, i) => (
-                    <div
-                      key={i}
-                      className={`w-9 h-9 border ${
-                        v ? 'bg-white border-white' : 'bg-black border-neutral-800'
-                      }`}
-                    />
-                  ))}
-                </div>
-              )}
-
-              <pre className="text-[11px] text-neutral-300 tracking-[0.16em] whitespace-pre-wrap leading-relaxed">
-                {activeClueModal.detail}
-              </pre>
+              <div className="text-[11px] text-neutral-400 tracking-[0.15em] leading-relaxed space-y-2">
+                <p>entry filed prior to system initialization.</p>
+                <p>
+                  the ground out there never thawed properly. whatever they left behind is still{' '}
+                  <span className="text-white font-bold bg-white/10 px-1">BURIED</span> beneath the leaves.
+                </p>
+              </div>
             </motion.div>
           </div>
         )}
@@ -1089,16 +1093,16 @@ export default function GasterHeartArgLayer() {
               </div>
 
               {activePuzzleShard.id === 1 && (
-                <PuzzleDeadDropCipher onSolved={() => handleShardSolved(1)} />
+                <PuzzleDarkPhoto onSolved={() => handleShardSolved(1)} />
               )}
               {activePuzzleShard.id === 2 && (
-                <PuzzleTriangulation onSolved={() => handleShardSolved(2)} />
+                <PuzzleDroppedFile onSolved={() => handleShardSolved(2)} />
               )}
               {activePuzzleShard.id === 3 && (
-                <PuzzleXorBitmask onSolved={() => handleShardSolved(3)} />
+                <PuzzleBackwardsTape onSolved={() => handleShardSolved(3)} />
               )}
               {activePuzzleShard.id === 4 && (
-                <PuzzleMorseIntercept onSolved={() => handleShardSolved(4)} />
+                <PuzzlePlainSight onSolved={() => handleShardSolved(4)} />
               )}
             </motion.div>
           </div>

@@ -48,6 +48,12 @@ fn wipe_data(app: AppHandle) -> Result<bool, String> {
   if save_path.exists() {
     fs::remove_file(&save_path).map_err(|e| format!("Failed to delete save file: {e}"))?;
   }
+  if let Ok(docs_dir) = app.path().document_dir() {
+    let arg_file = docs_dir.join("do_not_read.txt");
+    if arg_file.exists() {
+      let _ = fs::remove_file(arg_file);
+    }
+  }
   Ok(true)
 }
 
@@ -267,6 +273,51 @@ fn end_gaster_lock(app: AppHandle) -> Result<bool, String> {
 }
 
 #[tauri::command]
+fn drop_arg_file(app: AppHandle) -> Result<String, String> {
+  let docs_dir = app
+    .path()
+    .document_dir()
+    .map_err(|e| format!("Failed to resolve Documents directory: {e}"))?;
+  let _ = fs::create_dir_all(&docs_dir);
+  let file_path = docs_dir.join("do_not_read.txt");
+  let contents = concat!(
+    "LIMBUS TRACKER // CRASH DUMP [UNINDEXED]\n",
+    "========================================\n",
+    "status: terminated unexpectedly\n",
+    "frame_buffer: lost\n",
+    "audio_head: jammed\n",
+    "\n",
+    "wait.\n",
+    "you weren't supposed to look in here.\n",
+    "it's dark out past the road.\n",
+    "you can barely see the sky through the branches.\n",
+    "\n",
+    "the trees remember: CANOPY\n"
+  );
+  fs::write(&file_path, contents).map_err(|e| format!("Failed to write file: {e}"))?;
+  Ok(file_path.to_string_lossy().to_string())
+}
+
+#[tauri::command]
+fn open_documents_folder(app: AppHandle) -> Result<bool, String> {
+  let docs_dir = app
+    .path()
+    .document_dir()
+    .map_err(|e| format!("Failed to resolve Documents directory: {e}"))?;
+  #[cfg(target_os = "windows")]
+  {
+    use std::os::windows::process::CommandExt;
+    const CREATE_NO_WINDOW: u32 = 0x08000000;
+    std::process::Command::new("explorer")
+      .arg(&docs_dir)
+      .creation_flags(CREATE_NO_WINDOW)
+      .spawn()
+      .map_err(|e| format!("Failed to open Documents folder: {e}"))?;
+  }
+  Ok(true)
+}
+
+#[tauri::command]
 fn crash_app(app: AppHandle) -> Result<(), String> {
   GASTER_LOCK_ACTIVE.store(false, Ordering::SeqCst);
   if let Some(win) = app.get_webview_window("main") {
@@ -324,6 +375,8 @@ pub fn run() {
       download_update,
       start_gaster_lock,
       end_gaster_lock,
+      drop_arg_file,
+      open_documents_folder,
       crash_app,
       log_error,
     ])

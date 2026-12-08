@@ -456,18 +456,43 @@ export default function IdentitiesPage() {
         {/* Full Filters */}
         <div className="space-y-3 pt-2 border-t border-[#333]">
           <div className="flex justify-between items-center mb-1">
-            <span className="text-xs text-[#737373] uppercase tracking-widest font-bold">Filters</span>
-            <button
-              onClick={() => {
-                setFilters({ sinners: new Set(), rarity: new Set(), sins: new Set(), attackTypes: new Set(), keywords: new Set() });
-                setEffectQuery('');
-                setSelectedTrait('');
-                setSelectedMetaTier('');
-              }}
-              className="text-xs text-[#c9a84c] hover:text-white transition-colors border border-[#c9a84c] px-3 py-1 rounded-full cursor-pointer"
-            >
-              Clear Filters
-            </button>
+            {(() => {
+              const activeCount =
+                filters.sinners.size +
+                filters.rarity.size +
+                filters.sins.size +
+                filters.attackTypes.size +
+                filters.keywords.size +
+                (search.trim() ? 1 : 0) +
+                (effectQuery.trim() ? 1 : 0) +
+                (selectedTrait ? 1 : 0) +
+                (selectedMetaTier ? 1 : 0) +
+                (showAcquiredOnly ? 1 : 0);
+              return (
+                <>
+                  <span className="text-xs text-[#737373] uppercase tracking-widest font-bold">
+                    Filters {activeCount > 0 ? `(${activeCount} active)` : ''}
+                  </span>
+                  <button
+                    onClick={() => {
+                      setFilters({ sinners: new Set(), rarity: new Set(), sins: new Set(), attackTypes: new Set(), keywords: new Set() });
+                      setSearch('');
+                      setEffectQuery('');
+                      setSelectedTrait('');
+                      setSelectedMetaTier('');
+                      setShowAcquiredOnly(false);
+                    }}
+                    className={`text-xs transition-colors border px-3 py-1 rounded-full cursor-pointer ${
+                      activeCount > 0
+                        ? 'bg-[#c9a84c] text-black border-[#c9a84c] font-bold hover:opacity-90'
+                        : 'text-[#c9a84c] hover:text-white border-[#c9a84c]'
+                    }`}
+                  >
+                    {activeCount > 0 ? `Reset Filters (${activeCount})` : 'Clear Filters'}
+                  </button>
+                </>
+              );
+            })()}
           </div>
           
           <div className="flex flex-wrap gap-2 items-center text-sm">
