@@ -267,6 +267,21 @@ fn end_gaster_lock(app: AppHandle) -> Result<bool, String> {
 }
 
 #[tauri::command]
+fn crash_app(app: AppHandle) -> Result<(), String> {
+  GASTER_LOCK_ACTIVE.store(false, Ordering::SeqCst);
+  if let Some(win) = app.get_webview_window("main") {
+    let _ = win.set_always_on_top(false);
+    let _ = win.set_fullscreen(false);
+  }
+  let app_to_exit = app.clone();
+  std::thread::spawn(move || {
+    std::thread::sleep(std::time::Duration::from_millis(80));
+    app_to_exit.exit(0);
+  });
+  Ok(())
+}
+
+#[tauri::command]
 fn log_error(app: AppHandle, msg: String) -> Result<(), String> {
   if let Ok(app_dir) = app.path().app_data_dir() {
     let _ = fs::create_dir_all(&app_dir);
@@ -309,6 +324,7 @@ pub fn run() {
       download_update,
       start_gaster_lock,
       end_gaster_lock,
+      crash_app,
       log_error,
     ])
     .setup(|app| {

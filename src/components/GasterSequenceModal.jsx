@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
 import { useStore } from '../stores/useStore.js';
 import { markGasterCutsceneStarted, markGasterCutsceneCompleted } from '../utils/gasterArgState.js';
 import gasterFlashbackAudio from '../assets/gaster_flashback.mp3';
@@ -28,31 +27,59 @@ function charToWingdings(char) {
   return WINGDINGS_MAP[char] || char;
 }
 
+const FLAT_FONT_STYLE = {
+  fontFamily: "'Determination Mono', '8bitoperator JVE', 'Lucida Console', 'Courier New', monospace",
+  WebkitFontSmoothing: 'none',
+  MozOsxFontSmoothing: 'grayscale',
+  fontSmooth: 'never',
+  textShadow: 'none',
+};
+
 export default function GasterSequenceModal({ onClose }) {
-  const navigate = useNavigate();
   const managerProfile = useStore((s) => s.managerProfile);
   const cleanManagerName = (managerProfile?.callSign || 'Dante').toUpperCase();
   const [username, setUsername] = useState('DANTE');
-  const [phase, setPhase] = useState('intro'); // 'intro' (5s) | 'text' | 'watching' | 'static' | 'crack'
+  // 'intro' (5s) | 'text' | 'watching' | 'brighten' | 'vhs_glitch' | 'crack'
+  const [phase, setPhase] = useState('intro');
   const [currentLineIndex, setCurrentLineIndex] = useState(0);
   const [renderedWords, setRenderedWords] = useState([]);
   const [textOpacity, setTextOpacity] = useState(1);
   const [isWaitingForClick, setIsWaitingForClick] = useState(false);
   const [showGreyGradient, setShowGreyGradient] = useState(false);
-  const [staticOpacity, setStaticOpacity] = useState(0);
+
+  // Walten Files corrupted VHS frame-freeze / tracking stutter state
+  const [vhsFrame, setVhsFrame] = useState({
+    x: 0,
+    y: 0,
+    skewX: 0,
+    invert: false,
+    frozen: false,
+    tearTop: 25,
+    tearShift: 0,
+    tearHeight: 14,
+    tear2Top: 65,
+    tear2Shift: 0,
+    tear2Height: 10,
+    brightness: 360,
+    contrast: 280,
+  });
 
   const audioCtxRef = useRef(null);
   const clickBufferRef = useRef(null);
+  const bgAudioBufRef = useRef(null);
   const bgMusicSourceRef = useRef(null);
+  const bgMusicStartTimeRef = useRef(0);
+  const vhsStutterSourceRef = useRef(null);
   const skipCurrentStepRef = useRef(false);
-  const staticCanvasRef = useRef(null);
 
-  // Capitalize player PC username
   const cleanUsername = (username || 'DANTE').toUpperCase();
 
-  // 1. Initialize Web Audio, seamless music loop, and 5s intro prelude
+  // 1. Initialize Web Audio, seamless music loop, fullscreen/focus lock, and 5s intro prelude
   useEffect(() => {
     let isCancelled = false;
+
+    // Mark cutscene in-progress so an Alt+F4 / force-quit is detected on next launch
+    markGasterCutsceneStarted();
 
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -68,7 +95,7 @@ export default function GasterSequenceModal({ onClose }) {
         }
         clickBufferRef.current = clickBuf;
 
-        // Fetch and decode Toby Fox Flashback Excerpt for 100% SEAMLESS, ZERO-GAP LOOPING!
+        // Fetch and decode Flashback Excerpt for seamless loop + exact VHS segment stutter
         fetch(gasterFlashbackAudio)
           .then((res) => res.arrayBuffer())
           .then((ab) => ctx.decodeAudioData(ab))
@@ -79,7 +106,6 @@ export default function GasterSequenceModal({ onClose }) {
             const numChannels = audioBuf.numberOfChannels;
             const ch0 = audioBuf.getChannelData(0);
 
-            // 1. Detect start of music past MP3 encoder silence
             let startSample = 0;
             for (let i = 0; i < Math.min(ch0.length, sampleRate); i++) {
               if (Math.abs(ch0[i]) > 0.0005) {
@@ -87,7 +113,6 @@ export default function GasterSequenceModal({ onClose }) {
                 break;
               }
             }
-            // Align start to zero-crossing
             for (let i = startSample; i < startSample + 100 && i < ch0.length - 1; i++) {
               if ((ch0[i] >= 0 && ch0[i + 1] < 0) || (ch0[i] <= 0 && ch0[i + 1] > 0)) {
                 startSample = i;
@@ -95,8 +120,6 @@ export default function GasterSequenceModal({ onClose }) {
               }
             }
 
-            // 2. Deltarune Flashback Excerpt is an exact 32.0s musical loop
-            // Stripping the trailing 4.76s of silence in the raw MP3 gives an instant, gapless loop!
             const loopSamples = Math.round(32.0 * sampleRate);
             let endSample = Math.min(startSample + loopSamples, ch0.length);
             for (let i = Math.max(0, endSample - 50); i < Math.min(ch0.length - 1, endSample + 50); i++) {
@@ -116,22 +139,22 @@ export default function GasterSequenceModal({ onClose }) {
               }
             }
 
+            bgAudioBufRef.current = trimmedBuf;
+
             const srcNode = ctx.createBufferSource();
             srcNode.buffer = trimmedBuf;
-            srcNode.loop = true; // Flawless zero-gap loop on exact 32.0s buffer
+            srcNode.loop = true;
             const gainNode = ctx.createGain();
             gainNode.gain.setValueAtTime(0.28, ctx.currentTime);
             srcNode.connect(gainNode);
             gainNode.connect(ctx.destination);
+            bgMusicStartTimeRef.current = ctx.currentTime;
             srcNode.start(0);
             bgMusicSourceRef.current = srcNode;
           })
           .catch(() => {});
       }
     } catch (e) {}
-
-    // Mark cutscene as in-progress immediately so a force-quit (Alt+F4 / Task Manager) is detected on next launch
-    markGasterCutsceneStarted();
 
     // Force fullscreen + focus lock via Tauri/Electron (and browser Fullscreen fallback) immediately
     const enforceLock = () => {
@@ -146,16 +169,13 @@ export default function GasterSequenceModal({ onClose }) {
     };
     enforceLock();
 
-    const handleWindowBlur = () => {
-      enforceLock();
-    };
+    const handleWindowBlur = () => enforceLock();
     const handleFullscreenChange = () => {
       if (!window.electronAPI?.startGasterFullscreen && !document.fullscreenElement) {
         document.documentElement?.requestFullscreen?.().catch(() => {});
       }
     };
     const handleKeyDown = (e) => {
-      // Prevent escaping fullscreen during the cutscene (Alt+F4 is allowed so force-quit ARG triggers on next launch)
       if (e.key === 'Escape' || e.key === 'F11') {
         e.preventDefault();
         e.stopPropagation();
@@ -165,28 +185,13 @@ export default function GasterSequenceModal({ onClose }) {
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     window.addEventListener('keydown', handleKeyDown, true);
 
-    // Slow, gradual fade-in to the dark grey radial gradient
     const gradTimer = setTimeout(() => {
       setShowGreyGradient(true);
     }, 600);
 
-    // Exactly 5 seconds delay before the first text begins
     const introTimer = setTimeout(() => {
       setPhase('text');
     }, 5000);
-
-    // Listen for sequence completion from Electron window crack
-    if (window.electronAPI?.onGasterComplete) {
-      window.electronAPI.onGasterComplete(() => {
-        window.electronAPI?.endGasterFullscreen?.().catch?.(() => {});
-        markGasterCutsceneCompleted();
-        try {
-          sessionStorage.setItem('limbus_gaster_apology_pending', 'true');
-        } catch (e) {}
-        navigate('/?incident=gaster_anomaly');
-        if (onClose) onClose();
-      });
-    }
 
     return () => {
       isCancelled = true;
@@ -200,17 +205,16 @@ export default function GasterSequenceModal({ onClose }) {
       } else if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
-      if (bgMusicSourceRef.current) {
-        try {
-          bgMusicSourceRef.current.stop();
-        } catch (e) {}
-        bgMusicSourceRef.current = null;
-      }
-      window.electronAPI?.removeGasterComplete?.();
+      try {
+        bgMusicSourceRef.current?.stop();
+        vhsStutterSourceRef.current?.stop();
+      } catch (e) {}
+      bgMusicSourceRef.current = null;
+      vhsStutterSourceRef.current = null;
     };
-  }, [navigate, onClose]);
+  }, []);
 
-  // Fetch actual Windows username via Electron preload
+  // Fetch actual Windows username
   useEffect(() => {
     let mounted = true;
     if (window.electronAPI?.getSystemUsername) {
@@ -223,7 +227,7 @@ export default function GasterSequenceModal({ onClose }) {
     return () => { mounted = false; };
   }, []);
 
-  // Fast typewriter click
+  // Typewriter click
   const playTypewriterClick = () => {
     try {
       const ctx = audioCtxRef.current;
@@ -259,36 +263,84 @@ export default function GasterSequenceModal({ onClose }) {
     } catch (e) {}
   };
 
-  // Loud static noise generator during the static phase
-  const playStaticNoise = () => {
+  // Glass shatter + resonant sub thump when the screen cracks apart
+  const playGlassShatter = () => {
     try {
       const ctx = audioCtxRef.current;
       if (!ctx) return;
       if (ctx.state === 'suspended') ctx.resume();
       const now = ctx.currentTime;
-      const bufferSize = Math.floor(ctx.sampleRate * 2.8);
+
+      const bufferSize = Math.floor(ctx.sampleRate * 0.65);
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < bufferSize; i++) {
-        data[i] = Math.random() * 2 - 1;
+        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.085));
       }
       const noise = ctx.createBufferSource();
       noise.buffer = buffer;
       const filter = ctx.createBiquadFilter();
-      filter.type = 'bandpass';
-      filter.frequency.setValueAtTime(2200, now);
+      filter.type = 'highpass';
+      filter.frequency.setValueAtTime(1750, now);
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.04, now);
-      gain.gain.linearRampToValueAtTime(0.7, now + 2.3);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 2.7);
+      gain.gain.setValueAtTime(0.8, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
       noise.connect(filter);
       filter.connect(gain);
       gain.connect(ctx.destination);
       noise.start(now);
+
+      const bass = ctx.createOscillator();
+      const bassGain = ctx.createGain();
+      bass.type = 'sine';
+      bass.frequency.setValueAtTime(78, now);
+      bass.frequency.exponentialRampToValueAtTime(22, now + 0.55);
+      bassGain.gain.setValueAtTime(0.65, now);
+      bassGain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+      bass.connect(bassGain);
+      bassGain.connect(ctx.destination);
+      bass.start(now);
+      bass.stop(now + 0.58);
     } catch (e) {}
   };
 
-  // 22 Dialogue Lines with exact customizations
+  // Start / jump a Walten Files corrupted-VHS stuck-tape audio loop on the exact current music segment
+  const triggerVhsMusicStutter = (baseOffset, sliceDur = 0.17, playbackRate = 1.0) => {
+    try {
+      const ctx = audioCtxRef.current;
+      const buf = bgAudioBufRef.current;
+      if (!ctx || !buf) return;
+      if (ctx.state === 'suspended') ctx.resume();
+
+      if (vhsStutterSourceRef.current) {
+        try {
+          vhsStutterSourceRef.current.stop();
+        } catch (e) {}
+        vhsStutterSourceRef.current = null;
+      }
+
+      const maxStart = Math.max(0, buf.duration - sliceDur - 0.05);
+      const start = Math.max(0, Math.min(maxStart, baseOffset));
+
+      const src = ctx.createBufferSource();
+      src.buffer = buf;
+      src.loop = true;
+      src.loopStart = start;
+      src.loopEnd = Math.min(buf.duration, start + sliceDur);
+      src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
+
+      // Harsh slightly clipped VHS tape saturation
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.46, ctx.currentTime);
+
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(0, start);
+      vhsStutterSourceRef.current = src;
+    } catch (e) {}
+  };
+
+  // 23 Dialogue Lines (music stays playing into the final line so VHS corruption freezes & replays the live segment)
   const dialogueLines = [
     { text: "VERY.. VERY.. INTERESTING.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
     { text: "A NEW WORLD.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
@@ -312,10 +364,9 @@ export default function GasterSequenceModal({ onClose }) {
     { text: "YOU NEVER OPENED THIS PROGRAM.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
     { text: "NOBODY WILL BELIEVE YOU ANYWAY", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
     { text: "BECAUSE.. AS WE KNOW..", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "ITS RUDE TO TALK ABOUT SOMEONE WHO'S LISTENING.", alreadyEnglish: true, isListening: true, isBold: true, stopMusic: true }
+    { text: "ITS RUDE TO TALK ABOUT SOMEONE WHO'S LISTENING.", alreadyEnglish: true, isListening: true, isBold: true }
   ];
 
-  // Helper to construct words structure to prevent awkward mid-word breaks
   const buildWordsStructure = (text, alreadyEnglish) => {
     const rawWords = text.split(' ');
     return rawWords.map((rawWord) => ({
@@ -337,17 +388,6 @@ export default function GasterSequenceModal({ onClose }) {
     if (!currentLine) {
       setPhase('watching');
       return;
-    }
-
-    // Line 22: Music stops dead, but screen DOES NOT cut to black
-    if (currentLine.stopMusic) {
-      if (bgMusicSourceRef.current) {
-        try {
-          bgMusicSourceRef.current.stop();
-        } catch (e) {}
-        bgMusicSourceRef.current = null;
-      }
-      // Note: Gradient remains active, no sudden cut to black!
     }
 
     setTextOpacity(1);
@@ -403,7 +443,6 @@ export default function GasterSequenceModal({ onClose }) {
             playTranslateSound();
 
             let translateDelay = 38;
-            // Extra slow pacing on "OUR.." WHEN IT IS BEING TRANSLATED ONLY!
             if (currentLine.slowTranslatePrefix && charGlobalIndex < 5) {
               translateDelay = 350;
             }
@@ -427,7 +466,6 @@ export default function GasterSequenceModal({ onClose }) {
       if (isCancelled) return;
 
       if (currentLine.isListening) {
-        // Automatically pull back the screen right after typing finishes! Text does NOT disappear!
         setTimeout(() => {
           if (!isCancelled) {
             setPhase('watching');
@@ -436,7 +474,6 @@ export default function GasterSequenceModal({ onClose }) {
         return;
       }
 
-      // Line ready: wait for click
       setIsWaitingForClick(true);
     };
 
@@ -447,18 +484,14 @@ export default function GasterSequenceModal({ onClose }) {
     };
   }, [currentLineIndex, phase, cleanUsername]);
 
-  // Click to advance dialogue or advance to watching phase
+  // Click anywhere to advance dialogue
   const handleAdvance = () => {
     if (phase !== 'text') return;
 
     const currentLine = dialogueLines[currentLineIndex];
-    if (currentLine?.isListening) {
-      // Do nothing on click for final line; it auto-pulls screen without disappearing
-      return;
-    }
+    if (currentLine?.isListening) return;
 
     if (!isWaitingForClick) {
-      // Fast forward line
       skipCurrentStepRef.current = true;
       return;
     }
@@ -470,233 +503,361 @@ export default function GasterSequenceModal({ onClose }) {
       if (currentLineIndex < dialogueLines.length - 1) {
         setCurrentLineIndex((prev) => prev + 1);
       } else {
-        // Advance to Gaster watching phase!
         setPhase('watching');
       }
     }, 280);
   };
 
-  // Phase: Gaster Watching & CapCut-style Creeping Static Ramping
+  // Phase 2 -> 3 -> 4 -> 5: Watching -> Brighten Gaster -> Walten Files VHS Corruption -> Screen Cracks & App Crashes
   useEffect(() => {
     if (phase === 'watching') {
-      // Screen slides left over 4.0s to slowly reveal Gaster.
-      // Static starts a couple seconds AFTER Gaster slowly appears (4.0s slide + 2.0s pause = 6.0s)
-      const staticTimer = setTimeout(() => {
-        setPhase('static');
-        playStaticNoise();
-
-        // Slow, chilling creeping crawl over 5.2 seconds (gradual CapCut grain rise)
-        const startTime = Date.now();
-        const duration = 5200;
-        const rampInterval = setInterval(() => {
-          const elapsed = Date.now() - startTime;
-          const progress = Math.min(elapsed / duration, 1);
-          setStaticOpacity(progress);
-          if (progress >= 1) {
-            clearInterval(rampInterval);
-          }
-        }, 30);
-
-        // Climax: Screen cracks in half once static reaches peak!
-        const crackTimer = setTimeout(() => {
-          clearInterval(rampInterval);
-          setPhase('crack');
-          if (window.electronAPI?.triggerGasterWindowCrack) {
-            window.electronAPI.triggerGasterWindowCrack();
-          } else {
-            // Tauri / Web fallback completion
-            setTimeout(() => {
-              markGasterCutsceneCompleted();
-              try {
-                sessionStorage.setItem('limbus_gaster_apology_pending', 'true');
-              } catch (e) {}
-              navigate('/?incident=gaster_anomaly');
-              if (onClose) onClose();
-            }, 3500);
-          }
-        }, 5300);
-
-        return () => {
-          clearInterval(rampInterval);
-          clearTimeout(crackTimer);
-        };
-      }, 6000);
-
-      return () => clearTimeout(staticTimer);
+      // Screen slides left over 3.8s revealing Gaster; then Gaster gets blindingly bright
+      const brightenTimer = setTimeout(() => {
+        setPhase('brighten');
+      }, 4200);
+      return () => clearTimeout(brightenTimer);
     }
-  }, [phase, navigate, onClose]);
 
-  // Procedural 60 FPS TV Static Noise Canvas
-  useEffect(() => {
-    if (phase !== 'static' || !staticCanvasRef.current) return;
-    let animId;
-    const canvas = staticCanvasRef.current;
-    const ctx = canvas.getContext('2d');
-    canvas.width = 320;
-    canvas.height = 180;
-    const imgData = ctx.createImageData(320, 180);
+    if (phase === 'brighten') {
+      // Gaster gets extremely bright over 2.3s, then the whole app corrupts like a broken Walten Files VHS tape
+      const vhsTimer = setTimeout(() => {
+        setPhase('vhs_glitch');
+      }, 2300);
+      return () => clearTimeout(vhsTimer);
+    }
 
-    const renderNoise = () => {
-      const data = imgData.data;
-      for (let i = 0; i < data.length; i += 4) {
-        const val = (Math.random() * 255) | 0;
-        data[i] = val;
-        data[i + 1] = val;
-        data[i + 2] = val;
-        data[i + 3] = 255;
+    if (phase === 'vhs_glitch') {
+      // Capture exact current music segment and freeze-loop it like a jammed VHS head
+      const ctx = audioCtxRef.current;
+      const buf = bgAudioBufRef.current;
+      let frozenOffset = 4.0;
+      if (ctx && buf && buf.duration > 0) {
+        frozenOffset = (ctx.currentTime - bgMusicStartTimeRef.current) % buf.duration;
       }
-      ctx.putImageData(imgData, 0, 0);
-      animId = requestAnimationFrame(renderNoise);
-    };
 
-    renderNoise();
-    return () => cancelAnimationFrame(animId);
-  }, [phase]);
+      // Stop normal smooth playback
+      if (bgMusicSourceRef.current) {
+        try {
+          bgMusicSourceRef.current.stop();
+        } catch (e) {}
+        bgMusicSourceRef.current = null;
+      }
+
+      // Start stuck-tape audio loop on the exact current music segment
+      triggerVhsMusicStutter(frozenOffset, 0.18, 0.98);
+
+      let cancelled = false;
+      let tickTimeout = null;
+      let stepCount = 0;
+
+      // Irregular Walten Files frame-freeze & stutter loop (struggling to find the next VHS frame)
+      const scheduleNextStutter = () => {
+        if (cancelled) return;
+        stepCount += 1;
+
+        const isFreezeBeat = stepCount % 4 === 0;
+        const nextDelay = isFreezeBeat
+          ? 280 + Math.random() * 240 // Dead freeze trying to seek next frame
+          : 55 + Math.random() * 115; // Violent micro-stutter
+
+        // Nudge the stuck audio loop slightly on every few beats (skipped tape / warped speed)
+        if (stepCount % 3 === 0) {
+          const jitterOffset = Math.max(0, frozenOffset + (Math.random() - 0.5) * 0.16);
+          const sliceDur = Math.random() < 0.4 ? 0.095 : 0.19;
+          const rate = Math.random() < 0.3 ? 0.88 : 1.02;
+          triggerVhsMusicStutter(jitterOffset, sliceDur, rate);
+        }
+
+        setVhsFrame({
+          x: isFreezeBeat ? (Math.random() - 0.5) * 28 : (Math.random() - 0.5) * 18,
+          y: isFreezeBeat ? (Math.random() - 0.5) * 22 : (Math.random() - 0.5) * 14,
+          skewX: isFreezeBeat ? (Math.random() - 0.5) * 7 : (Math.random() - 0.5) * 4,
+          invert: Math.random() < 0.22,
+          frozen: isFreezeBeat,
+          tearTop: Math.floor(Math.random() * 75),
+          tearShift: (Math.random() - 0.5) * 70,
+          tearHeight: 6 + Math.floor(Math.random() * 18),
+          tear2Top: Math.floor(Math.random() * 82),
+          tear2Shift: (Math.random() - 0.5) * 55,
+          tear2Height: 4 + Math.floor(Math.random() * 12),
+          brightness: 320 + Math.floor(Math.random() * 140),
+          contrast: 260 + Math.floor(Math.random() * 120),
+        });
+
+        tickTimeout = setTimeout(scheduleNextStutter, nextDelay);
+      };
+
+      scheduleNextStutter();
+
+      // After 4.6s of corrupted VHS stuttering, crack the screen apart and crash the app
+      const crackTimer = setTimeout(() => {
+        cancelled = true;
+        if (tickTimeout) clearTimeout(tickTimeout);
+        try {
+          vhsStutterSourceRef.current?.stop();
+        } catch (e) {}
+        vhsStutterSourceRef.current = null;
+        setPhase('crack');
+      }, 4600);
+
+      return () => {
+        cancelled = true;
+        if (tickTimeout) clearTimeout(tickTimeout);
+        clearTimeout(crackTimer);
+      };
+    }
+
+    if (phase === 'crack') {
+      // Shatter audio immediately, mark completed (NO apology modal), break screen apart, and crash app
+      playGlassShatter();
+      markGasterCutsceneCompleted();
+
+      const crashTimer = setTimeout(() => {
+        if (window.electronAPI?.endGasterFullscreen) {
+          window.electronAPI.endGasterFullscreen().catch(() => {});
+        }
+        if (window.electronAPI?.crashApp) {
+          window.electronAPI.crashApp().catch(() => {
+            if (onClose) onClose();
+          });
+        } else {
+          // Browser-only fallback if not inside Tauri/Electron
+          if (onClose) onClose();
+        }
+      }, 1550);
+
+      return () => clearTimeout(crashTimer);
+    }
+  }, [phase, onClose]);
 
   const currentLineConfig = dialogueLines[currentLineIndex];
   const isDeltarune = currentLineConfig?.isDeltarune;
   const isListening = currentLineConfig?.isListening;
   const isBold = currentLineConfig?.isBold;
 
+  const isGasterVisible = phase === 'watching' || phase === 'brighten' || phase === 'vhs_glitch';
+  const isBrightening = phase === 'brighten' || phase === 'vhs_glitch';
+  const isVhsGlitch = phase === 'vhs_glitch';
+
   return (
     <div
       onClick={handleAdvance}
-      className="fixed inset-0 z-[99999] bg-black overflow-hidden select-none font-mono cursor-pointer"
+      className="fixed inset-0 z-[99999] bg-black overflow-hidden select-none border-0 outline-none shadow-none cursor-pointer"
+      style={FLAT_FONT_STYLE}
     >
-      {/* 1. Behind the screen on the right: Life-Sized Unlit Gaster (Shipwrecked 64 style) - Narrow 25% Screen Margin */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{
-          opacity: phase === 'watching' || phase === 'static' ? 1 : 0
-        }}
-        transition={{ duration: 4.0, ease: 'easeInOut' }}
-        className="absolute right-0 top-0 bottom-0 w-[25vw] h-full flex items-center justify-center overflow-hidden pointer-events-none z-10 bg-black"
-      >
-        <img
-          src={gasterImage}
-          alt="Gaster Lurking"
-          className="h-full w-full object-contain select-none pointer-events-none"
-          style={{
-            // Raw, unlit, zero halo, zero glow - pure Shipwrecked 64 uncanny dread
-            filter: 'contrast(135%) brightness(90%)'
-          }}
-        />
-      </motion.div>
-
-      {/* 2. Main Program Window Layer (Slides left over 4.0s to reveal Gaster behind it; NO line border, NO cut to black) */}
-      <motion.div
-        initial={{ x: '0vw' }}
-        animate={{
-          x: phase === 'watching' || phase === 'static' ? '-25vw' : '0vw'
-        }}
-        transition={{ duration: 4.0, ease: 'easeInOut' }}
-        className="absolute inset-0 z-20 flex items-center justify-center overflow-hidden bg-black shadow-[30px_0_90px_rgba(0,0,0,0.95)]"
-      >
-        {/* Depths of Deltarune: Ebbing & Flowing Dark Grey Radial Gradient (STAYS ACTIVE, NEVER CUTS TO BLACK) */}
-        <AnimatePresence>
-          {showGreyGradient && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: [0, 0.45, 0.7, 0.5, 0.7],
-                scale: [1, 1.08, 1, 1.05, 1]
-              }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 6, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' },
-                scale: { duration: 8, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' }
-              }}
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background:
-                  'radial-gradient(circle at 50% 50%, #101014 0%, #08080a 55%, #000000 100%)'
-              }}
-            />
-          )}
-        </AnimatePresence>
-
-        {/* PHASE 1 & 2: Dialogue Sequence & Persistent Final Line */}
-        {(phase === 'text' || phase === 'watching' || phase === 'static') && (
-          <div
-            className="relative z-20 flex flex-col items-center justify-center p-8 max-w-5xl text-center transition-opacity duration-300 w-full"
-            style={{ opacity: textOpacity }}
+      {/* Main Scene Wrapper (freezes, stutters, and tears during Walten Files VHS corruption) */}
+      {phase !== 'crack' && (
+        <div
+          className="absolute inset-0 bg-black overflow-hidden border-0 outline-none shadow-none"
+          style={
+            isVhsGlitch
+              ? {
+                  transform: `translate3d(${vhsFrame.x}px, ${vhsFrame.y}px, 0) skewX(${vhsFrame.skewX}deg)`,
+                  filter: vhsFrame.invert
+                    ? 'invert(100%) contrast(260%)'
+                    : 'contrast(185%)',
+                }
+              : undefined
+          }
+        >
+          {/* 1. Behind the screen on the right: Gaster (ramps up to blinding brightness before VHS glitch) */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{
+              opacity: isGasterVisible ? 1 : 0,
+            }}
+            transition={{ duration: phase === 'watching' ? 3.8 : 0.15, ease: 'easeInOut' }}
+            className="absolute right-0 top-0 bottom-0 w-[25vw] h-full flex items-center justify-center overflow-hidden pointer-events-none z-10 bg-black border-0 outline-none shadow-none"
           >
-            {/* Word-wrapped container: Dead-flat, unlit, stark monochrome Undertale/Gaster typography */}
-            <div
-              className={`flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-8 gap-y-4 max-w-5xl text-center px-4 ${
-                isListening ? 'whitespace-nowrap flex-nowrap' : ''
-              }`}
-              style={{
-                fontFamily: "'Determination Mono', '8bitoperator JVE', 'Lucida Console', 'Courier New', monospace",
-                WebkitFontSmoothing: 'none',
-                MozOsxFontSmoothing: 'grayscale',
-                fontSmooth: 'never',
-                textShadow: 'none'
+            <motion.img
+              src={gasterImage}
+              alt=""
+              animate={{
+                filter: isVhsGlitch
+                  ? `grayscale(100%) contrast(${vhsFrame.contrast}%) brightness(${vhsFrame.brightness}%)`
+                  : isBrightening
+                  ? 'grayscale(100%) contrast(280%) brightness(380%)'
+                  : 'contrast(135%) brightness(90%)',
               }}
-            >
-              {renderedWords.map((word, wIdx) => (
-                <span key={wIdx} className="inline-flex whitespace-nowrap">
-                  {word.chars.map((charItem, cIdx) => (
-                    <span
-                      key={cIdx}
-                      className={`inline-block drop-shadow-none ${
-                        charItem.isWingdings
-                          ? 'text-white text-3xl sm:text-5xl md:text-6xl scale-125 leading-none mx-[0.05em]'
-                          : isListening
-                          ? 'font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-[0.22em] whitespace-nowrap'
-                          : isBold
-                          ? 'font-bold text-2xl sm:text-4xl text-white tracking-[0.22em]'
-                          : isDeltarune
-                          ? 'font-bold text-3xl sm:text-5xl text-white tracking-[0.28em]'
-                          : 'font-normal text-2xl sm:text-4xl text-white tracking-[0.2em]'
-                      }`}
-                      style={{
-                        textShadow: 'none',
-                        filter: charItem.isWingdings
-                          ? 'grayscale(100%) contrast(300%) brightness(125%)'
-                          : 'none'
-                      }}
-                    >
-                      {charItem.current === ' ' ? '\u00A0' : charItem.current}
+              transition={{
+                duration: phase === 'brighten' ? 2.2 : 0.05,
+                ease: 'easeIn',
+              }}
+              className="h-full w-full object-contain select-none pointer-events-none border-0 outline-none"
+            />
+          </motion.div>
+
+          {/* 2. Main Dialogue Layer (Slides left seamlessly with ZERO border or edge shadow) */}
+          <motion.div
+            initial={{ x: '0vw' }}
+            animate={{
+              x: isGasterVisible ? '-25vw' : '0vw',
+            }}
+            transition={{ duration: 3.8, ease: 'easeInOut' }}
+            className="absolute inset-0 z-20 flex items-center justify-center overflow-hidden bg-black border-0 outline-none shadow-none"
+          >
+            {/* Subtle Ebbing Dark Grey Radial Gradient */}
+            <AnimatePresence>
+              {showGreyGradient && (
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity: [0, 0.45, 0.7, 0.5, 0.7],
+                    scale: [1, 1.08, 1, 1.05, 1],
+                  }}
+                  exit={{ opacity: 0 }}
+                  transition={{
+                    opacity: { duration: 6, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' },
+                    scale: { duration: 8, repeat: Infinity, repeatType: 'reverse', ease: 'easeInOut' },
+                  }}
+                  className="absolute inset-0 pointer-events-none border-0 outline-none"
+                  style={{
+                    background:
+                      'radial-gradient(circle at 50% 50%, #101014 0%, #08080a 55%, #000000 100%)',
+                  }}
+                />
+              )}
+            </AnimatePresence>
+
+            {/* Dead-Flat Dialogue Typography (NO typing cursor bar, NO click-to-advance prompt) */}
+            {(phase === 'text' || isGasterVisible) && (
+              <div
+                className="relative z-20 flex flex-col items-center justify-center p-8 max-w-5xl text-center transition-opacity duration-300 w-full border-0 outline-none"
+                style={{ opacity: textOpacity }}
+              >
+                <div
+                  className={`flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-8 gap-y-4 max-w-5xl text-center px-4 ${
+                    isListening ? 'whitespace-nowrap flex-nowrap' : ''
+                  }`}
+                  style={FLAT_FONT_STYLE}
+                >
+                  {renderedWords.map((word, wIdx) => (
+                    <span key={wIdx} className="inline-flex whitespace-nowrap">
+                      {word.chars.map((charItem, cIdx) => (
+                        <span
+                          key={cIdx}
+                          className={`inline-block drop-shadow-none ${
+                            charItem.isWingdings
+                              ? 'text-white text-3xl sm:text-5xl md:text-6xl scale-125 leading-none mx-[0.05em]'
+                              : isListening
+                              ? 'font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-[0.22em] whitespace-nowrap'
+                              : isBold
+                              ? 'font-bold text-2xl sm:text-4xl text-white tracking-[0.22em]'
+                              : isDeltarune
+                              ? 'font-bold text-3xl sm:text-5xl text-white tracking-[0.28em]'
+                              : 'font-normal text-2xl sm:text-4xl text-white tracking-[0.2em]'
+                          }`}
+                          style={{
+                            textShadow: 'none',
+                            filter: charItem.isWingdings
+                              ? 'grayscale(100%) contrast(300%) brightness(125%)'
+                              : 'none',
+                          }}
+                        >
+                          {charItem.current === ' ' ? '\u00A0' : charItem.current}
+                        </span>
+                      ))}
                     </span>
                   ))}
-                </span>
-              ))}
-              {/* Flat stark Undertale block cursor - ONLY during text entry */}
-              {phase === 'text' && (
-                <span className="inline-block w-3 h-6 sm:h-8 bg-white ml-2 align-middle" />
+                </div>
+              </div>
+            )}
+          </motion.div>
+
+          {/* 3. Walten Files Corrupted VHS Tracking Tears & Frame-Drop Overlays */}
+          {isVhsGlitch && (
+            <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden">
+              {/* Horizontal VHS tracking tear band 1 */}
+              <div
+                className="absolute left-0 right-0 bg-white/15 mix-blend-difference"
+                style={{
+                  top: `${vhsFrame.tearTop}%`,
+                  height: `${vhsFrame.tearHeight}%`,
+                  transform: `translateX(${vhsFrame.tearShift}px)`,
+                }}
+              />
+              {/* Horizontal VHS tracking tear band 2 */}
+              <div
+                className="absolute left-0 right-0 bg-black/80 border-y border-white/30"
+                style={{
+                  top: `${vhsFrame.tear2Top}%`,
+                  height: `${vhsFrame.tear2Height}%`,
+                  transform: `translateX(${vhsFrame.tear2Shift}px)`,
+                }}
+              />
+              {/* Heavy VHS horizontal tracking scanlines */}
+              <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.55)_0px,rgba(0,0,0,0.55)_2px,transparent_2px,transparent_4px)]" />
+              {/* Brief blown-out VHS tracking dropout flash when frozen */}
+              {vhsFrame.frozen && (
+                <div className="absolute inset-x-0 bottom-6 px-8 flex justify-between text-[11px] text-white/70 tracking-[0.3em]">
+                  <span>TRK // ERR_SEEK</span>
+                  <span>00:00:17</span>
+                </div>
               )}
             </div>
+          )}
+        </div>
+      )}
 
-            {/* Click to Advance Indicator - ONLY when waiting for click and not on final line */}
-            {isWaitingForClick && !isListening && (
-              <motion.div
-                initial={{ opacity: 0, y: 5 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="mt-12 flex items-center gap-2 text-xs font-mono text-neutral-500 tracking-[0.3em] uppercase"
-                style={{ textShadow: 'none' }}
-              >
-                <span>▼ [CLICK TO ADVANCE]</span>
-              </motion.div>
-            )}
-          </div>
-        )}
-      </motion.div>
-
-      {/* PHASE 3: CapCut Grain-Style TV Static Ramping up over 2.5s */}
-      {phase === 'static' && (
-        <div
-          className="fixed inset-0 z-50 w-screen h-screen pointer-events-none transition-opacity"
-          style={{ opacity: staticOpacity }}
-        >
-          {/* Real-time high-density TV static noise canvas */}
-          <canvas
-            ref={staticCanvasRef}
-            className="w-full h-full object-cover mix-blend-screen"
-            style={{ imageRendering: 'pixelated' }}
+      {/* 4. Screen Cracks Apart into 4 Jagged Shards -> Hard Crash */}
+      {phase === 'crack' && (
+        <div className="fixed inset-0 w-screen h-screen overflow-hidden bg-black select-none pointer-events-none z-50">
+          {/* Shard 1: Top-Left */}
+          <motion.div
+            initial={{ x: 0, y: 0, rotate: 0 }}
+            animate={{ x: -340, y: 1200, rotate: -22 }}
+            transition={{ duration: 1.25, ease: [0.55, 0.05, 0.95, 0.4] }}
+            className="absolute inset-0 bg-[#0b0b0b]"
+            style={{ clipPath: 'polygon(0 0, 53% 0, 48% 52%, 0 55%)' }}
           />
-          {/* Subtle horizontal CRT scanlines */}
-          <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.5)_0px,rgba(0,0,0,0.5)_1px,transparent_1px,transparent_2px)] pointer-events-none" />
+          {/* Shard 2: Top-Right */}
+          <motion.div
+            initial={{ x: 0, y: 0, rotate: 0 }}
+            animate={{ x: 400, y: 1260, rotate: 26 }}
+            transition={{ duration: 1.3, ease: [0.55, 0.05, 0.95, 0.4] }}
+            className="absolute inset-0 bg-[#0b0b0b]"
+            style={{ clipPath: 'polygon(53% 0, 100% 0, 100% 50%, 48% 52%)' }}
+          />
+          {/* Shard 3: Bottom-Left */}
+          <motion.div
+            initial={{ x: 0, y: 0, rotate: 0 }}
+            animate={{ x: -240, y: 1180, rotate: -16 }}
+            transition={{ duration: 1.2, ease: [0.55, 0.05, 0.95, 0.4] }}
+            className="absolute inset-0 bg-[#0b0b0b]"
+            style={{ clipPath: 'polygon(0 55%, 48% 52%, 52% 100%, 0 100%)' }}
+          />
+          {/* Shard 4: Bottom-Right */}
+          <motion.div
+            initial={{ x: 0, y: 0, rotate: 0 }}
+            animate={{ x: 310, y: 1320, rotate: 20 }}
+            transition={{ duration: 1.32, ease: [0.55, 0.05, 0.95, 0.4] }}
+            className="absolute inset-0 bg-[#0b0b0b]"
+            style={{ clipPath: 'polygon(48% 52%, 100% 50%, 100% 100%, 52% 100%)' }}
+          />
+          {/* Stark White Jagged Fracture Lines */}
+          <motion.svg
+            initial={{ opacity: 1 }}
+            animate={{ opacity: 0 }}
+            transition={{ duration: 0.9, delay: 0.25 }}
+            className="absolute inset-0 w-full h-full pointer-events-none z-50"
+          >
+            <polyline
+              points="53vw,0 48vw,52vh 52vw,100vh"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="4"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+            <polyline
+              points="0,55vh 48vw,52vh 100vw,50vh"
+              fill="none"
+              stroke="#ffffff"
+              strokeWidth="4"
+              strokeLinecap="square"
+              strokeLinejoin="miter"
+            />
+          </motion.svg>
         </div>
       )}
     </div>

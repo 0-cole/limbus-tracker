@@ -451,6 +451,13 @@ ipcMain.handle('end-gaster-fullscreen', () => {
   return true;
 });
 
+ipcMain.handle('crash-app', () => {
+  releaseGasterLock();
+  isQuitting = true;
+  setTimeout(() => app.exit(0), 80);
+  return true;
+});
+
 ipcMain.handle('trigger-gaster-window-crack', async () => {
   if (!mainWindow || mainWindow.isDestroyed()) return;
 

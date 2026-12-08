@@ -15,6 +15,9 @@ import SchedulePage from './pages/SchedulePage';
 import ChangelogPage from './pages/ChangelogPage';
 import MirrorGrinderPage from './pages/MirrorGrinderPage.jsx';
 import SettingsPage from './pages/SettingsPage';
+import ToolsPage from './pages/ToolsPage.jsx';
+import DrillsPage from './pages/DrillsPage.jsx';
+import CommandPalette from './components/CommandPalette.jsx';
 import OnboardingModal from './components/OnboardingModal';
 import TutorialTour from './components/TutorialTour';
 import UpdateNotification from './components/UpdateNotification';
@@ -164,23 +167,21 @@ export default function App() {
   const isLoaded = useStore((s) => s.isLoaded);
   const appSettings = useStore((s) => s.appSettings);
   const [showTrumpetAlert, setShowTrumpetAlert] = useState(false);
+  const [cmdOpen, setCmdOpen] = useState(false);
   const konamiIndexRef = useRef(0);
 
   // If this window was spawned as the transparent Gaster crack overlay
   const searchParams = new URLSearchParams(window.location.search);
   const isCrackMode = searchParams.get('mode') === 'gaster_crack';
 
+  // Legacy Electron crack callback no longer opens a post-incident detail screen
   useEffect(() => {
     if (window.electronAPI?.onGasterComplete) {
-      window.electronAPI.onGasterComplete(() => {
-        sessionStorage.setItem('limbus_gaster_apology_pending', 'true');
-        navigate('/?incident=gaster_anomaly');
-      });
       return () => {
         window.electronAPI.removeGasterComplete?.();
       };
     }
-  }, [navigate]);
+  }, []);
 
   if (isCrackMode) {
     return <GasterCrackScene />;
@@ -198,6 +199,11 @@ export default function App() {
 
   useEffect(() => {
     const handleKeyDown = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCmdOpen((prev) => !prev);
+        return;
+      }
       if (['INPUT', 'TEXTAREA'].includes(e.target?.tagName)) return;
       const key = e.key.toLowerCase();
       const expected = KONAMI_SEQUENCE[konamiIndexRef.current];
@@ -228,13 +234,14 @@ export default function App() {
       <WalpurgisNotificationModal />
       <SyncConflictModal />
       <GasterHeartArgLayer />
+      <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
       {showTrumpetAlert && <SecondTrumpetModal onClose={() => setShowTrumpetAlert(false)} />}
       <div 
         data-theme={activeMode}
         data-compact={Boolean(appSettings?.compactMode)}
         className={`flex h-screen bg-limbus-bg text-limbus-text overflow-hidden ${appSettings?.compactMode ? 'compact-density' : ''}`}
       >
-        <Sidebar />
+        <Sidebar onOpenCommandPalette={() => setCmdOpen(true)} />
         <div className="flex-1 relative overflow-hidden flex flex-col">
           <main id="app-main-scroll" className="flex-1 overflow-y-auto overflow-x-hidden relative">
             <MephistophelesBorderTrack />
@@ -258,6 +265,8 @@ export default function App() {
                   <Route path="/identities" element={<IdentitiesPage />} />
                   <Route path="/ego" element={<EgoPage />} />
                   <Route path="/want-list" element={<WantListPage />} />
+                  <Route path="/tools" element={<ToolsPage />} />
+                  <Route path="/drills" element={<DrillsPage />} />
                   <Route path="/changelog" element={<ChangelogPage />} />
                   <Route path="/settings" element={<SettingsPage />} />
                 </Routes>
