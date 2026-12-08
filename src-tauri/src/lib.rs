@@ -1,6 +1,10 @@
 use std::fs;
 use std::path::PathBuf;
-use tauri::{AppHandle, Emitter, Manager};
+use std::sync::atomic::{AtomicBool, Ordering};
+use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+
+static GASTER_LOCK_ACTIVE: AtomicBool = AtomicBool::new(false);
+static GASTER_WATCHDOG_RUNNING: AtomicBool = AtomicBool::new(false);
 
 fn resolve_save_path(app: &AppHandle) -> Result<PathBuf, String> {
   let docs_dir = app
@@ -210,6 +214,59 @@ async fn download_update(app: AppHandle, url: String, filename: Option<String>) 
 }
 
 #[tauri::command]
+fn start_gaster_lock(app: AppHandle) -> Result<bool, String> {
+  GASTER_LOCK_ACTIVE.store(true, Ordering::SeqCst);
+
+  if let Some(win) = app.get_webview_window("main") {
+    let _ = win.unminimize();
+    let _ = win.show();
+    let _ = win.set_fullscreen(true);
+    let _ = win.set_always_on_top(true);
+    let _ = win.set_focus();
+  }
+
+  // Spawn a single lightweight focus/fullscreen watchdog while cutscene is active
+  if !GASTER_WATCHDOG_RUNNING.swap(true, Ordering::SeqCst) {
+    let app_handle = app.clone();
+    std::thread::spawn(move || {
+      while GASTER_LOCK_ACTIVE.load(Ordering::SeqCst) {
+        if let Some(win) = app_handle.get_webview_window("main") {
+          if win.is_minimized().unwrap_or(false) {
+            let _ = win.unminimize();
+          }
+          if !win.is_fullscreen().unwrap_or(true) {
+            let _ = win.set_fullscreen(true);
+          }
+          if !win.is_focused().unwrap_or(true) {
+            let _ = win.set_always_on_top(true);
+            let _ = win.show();
+            let _ = win.set_focus();
+          }
+        }
+        std::thread::sleep(std::time::Duration::from_millis(250));
+      }
+      GASTER_WATCHDOG_RUNNING.store(false, Ordering::SeqCst);
+    });
+  }
+
+  Ok(true)
+}
+
+#[tauri::command]
+fn end_gaster_lock(app: AppHandle) -> Result<bool, String> {
+  GASTER_LOCK_ACTIVE.store(false, Ordering::SeqCst);
+
+  if let Some(win) = app.get_webview_window("main") {
+    let _ = win.set_always_on_top(false);
+    let _ = win.set_fullscreen(false);
+    let _ = win.show();
+    let _ = win.set_focus();
+  }
+
+  Ok(true)
+}
+
+#[tauri::command]
 fn log_error(app: AppHandle, msg: String) -> Result<(), String> {
   if let Ok(app_dir) = app.path().app_data_dir() {
     let _ = fs::create_dir_all(&app_dir);
@@ -229,6 +286,17 @@ fn log_error(app: AppHandle, msg: String) -> Result<(), String> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
   tauri::Builder::default()
+    .on_window_event(|window, event| {
+      if GASTER_LOCK_ACTIVE.load(Ordering::SeqCst) {
+        if let WindowEvent::Focused(false) = event {
+          let _ = window.unminimize();
+          let _ = window.show();
+          let _ = window.set_fullscreen(true);
+          let _ = window.set_always_on_top(true);
+          let _ = window.set_focus();
+        }
+      }
+    })
     .invoke_handler(tauri::generate_handler![
       load_data,
       save_data,
@@ -239,6 +307,8 @@ pub fn run() {
       get_system_username,
       open_external_url,
       download_update,
+      start_gaster_lock,
+      end_gaster_lock,
       log_error,
     ])
     .setup(|app| {

@@ -9,6 +9,7 @@ import { getEnkephalinCapForLevel, recalculateEnkephalin } from '../utils/enkeph
 import { syncEngine } from '../services/syncEngine.js';
 import { imagePreloader } from '../utils/imagePreloader.js';
 import { detectKeywords } from '../utils/identityTactics.js';
+import { clearAllGasterData } from '../utils/gasterArgState.js';
 
 // Initial state values
 const defaultState = {
@@ -692,6 +693,7 @@ export const useStore = create((set, get) => ({
   resetAllData: async () => {
     try {
       localStorage.removeItem('limbus-tracker-data');
+      clearAllGasterData();
       if (window.electronAPI && window.electronAPI.wipeData) {
         await window.electronAPI.wipeData();
       }

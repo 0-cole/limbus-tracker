@@ -3,6 +3,7 @@ import { Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Siren, AlertOctagon, X, ShieldAlert, Radio } from 'lucide-react';
 import GasterCrackScene from './components/GasterCrackScene.jsx';
+import GasterHeartArgLayer from './components/GasterHeartArgLayer.jsx';
 import Sidebar from './components/Sidebar';
 import DashboardPage from './pages/DashboardPage';
 import DeckBuilderPage from './pages/DeckBuilderPage.jsx';
@@ -226,6 +227,7 @@ export default function App() {
       <Season8NoticeModal />
       <WalpurgisNotificationModal />
       <SyncConflictModal />
+      <GasterHeartArgLayer />
       {showTrumpetAlert && <SecondTrumpetModal onClose={() => setShowTrumpetAlert(false)} />}
       <div 
         data-theme={activeMode}

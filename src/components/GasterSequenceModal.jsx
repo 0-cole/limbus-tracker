@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../stores/useStore.js';
+import { markGasterCutsceneStarted, markGasterCutsceneCompleted } from '../utils/gasterArgState.js';
 import gasterFlashbackAudio from '../assets/gaster_flashback.mp3';
 import gasterImage from '../assets/gaster_image.jpg';
 
@@ -129,10 +130,40 @@ export default function GasterSequenceModal({ onClose }) {
       }
     } catch (e) {}
 
-    // Force windowed borderless fullscreen via Electron immediately
-    if (window.electronAPI?.startGasterFullscreen) {
-      window.electronAPI.startGasterFullscreen().catch(() => {});
-    }
+    // Mark cutscene as in-progress immediately so a force-quit (Alt+F4 / Task Manager) is detected on next launch
+    markGasterCutsceneStarted();
+
+    // Force fullscreen + focus lock via Tauri/Electron (and browser Fullscreen fallback) immediately
+    const enforceLock = () => {
+      if (window.electronAPI?.startGasterFullscreen) {
+        window.electronAPI.startGasterFullscreen().catch(() => {});
+      } else if (document.documentElement?.requestFullscreen && !document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+      try {
+        window.focus();
+      } catch (e) {}
+    };
+    enforceLock();
+
+    const handleWindowBlur = () => {
+      enforceLock();
+    };
+    const handleFullscreenChange = () => {
+      if (!window.electronAPI?.startGasterFullscreen && !document.fullscreenElement) {
+        document.documentElement?.requestFullscreen?.().catch(() => {});
+      }
+    };
+    const handleKeyDown = (e) => {
+      // Prevent escaping fullscreen during the cutscene (Alt+F4 is allowed so force-quit ARG triggers on next launch)
+      if (e.key === 'Escape' || e.key === 'F11') {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    };
+    window.addEventListener('blur', handleWindowBlur);
+    document.addEventListener('fullscreenchange', handleFullscreenChange);
+    window.addEventListener('keydown', handleKeyDown, true);
 
     // Slow, gradual fade-in to the dark grey radial gradient
     const gradTimer = setTimeout(() => {
@@ -147,8 +178,9 @@ export default function GasterSequenceModal({ onClose }) {
     // Listen for sequence completion from Electron window crack
     if (window.electronAPI?.onGasterComplete) {
       window.electronAPI.onGasterComplete(() => {
+        window.electronAPI?.endGasterFullscreen?.().catch?.(() => {});
+        markGasterCutsceneCompleted();
         try {
-          localStorage.setItem('limbus_gaster_triggered', 'true');
           sessionStorage.setItem('limbus_gaster_apology_pending', 'true');
         } catch (e) {}
         navigate('/?incident=gaster_anomaly');
@@ -160,6 +192,14 @@ export default function GasterSequenceModal({ onClose }) {
       isCancelled = true;
       clearTimeout(gradTimer);
       clearTimeout(introTimer);
+      window.removeEventListener('blur', handleWindowBlur);
+      document.removeEventListener('fullscreenchange', handleFullscreenChange);
+      window.removeEventListener('keydown', handleKeyDown, true);
+      if (window.electronAPI?.endGasterFullscreen) {
+        window.electronAPI.endGasterFullscreen().catch(() => {});
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
       if (bgMusicSourceRef.current) {
         try {
           bgMusicSourceRef.current.stop();
@@ -375,8 +415,10 @@ export default function GasterSequenceModal({ onClose }) {
 
         if (skipCurrentStepRef.current) {
           for (let w = 0; w < revealedWords.length; w++) {
-            revealedWords[w].chars[c].current = revealedWords[w].chars[c].orig;
-            revealedWords[w].chars[c].isWingdings = false;
+            for (let c = 0; c < revealedWords[w].chars.length; c++) {
+              revealedWords[w].chars[c].current = revealedWords[w].chars[c].orig;
+              revealedWords[w].chars[c].isWingdings = false;
+            }
           }
           setRenderedWords(revealedWords.map((rw) => ({ chars: [...rw.chars] })));
         }
@@ -462,10 +504,10 @@ export default function GasterSequenceModal({ onClose }) {
           if (window.electronAPI?.triggerGasterWindowCrack) {
             window.electronAPI.triggerGasterWindowCrack();
           } else {
-            // Web fallback
+            // Tauri / Web fallback completion
             setTimeout(() => {
+              markGasterCutsceneCompleted();
               try {
-                localStorage.setItem('limbus_gaster_triggered', 'true');
                 sessionStorage.setItem('limbus_gaster_apology_pending', 'true');
               } catch (e) {}
               navigate('/?incident=gaster_anomaly');
@@ -579,32 +621,40 @@ export default function GasterSequenceModal({ onClose }) {
             className="relative z-20 flex flex-col items-center justify-center p-8 max-w-5xl text-center transition-opacity duration-300 w-full"
             style={{ opacity: textOpacity }}
           >
-            {/* Word-wrapped container: Words NEVER break mid-word, spacious word gaps */}
+            {/* Word-wrapped container: Dead-flat, unlit, stark monochrome Undertale/Gaster typography */}
             <div
               className={`flex flex-wrap justify-center items-center gap-x-6 sm:gap-x-8 gap-y-4 max-w-5xl text-center px-4 ${
                 isListening ? 'whitespace-nowrap flex-nowrap' : ''
               }`}
+              style={{
+                fontFamily: "'Determination Mono', '8bitoperator JVE', 'Lucida Console', 'Courier New', monospace",
+                WebkitFontSmoothing: 'none',
+                MozOsxFontSmoothing: 'grayscale',
+                fontSmooth: 'never',
+                textShadow: 'none'
+              }}
             >
               {renderedWords.map((word, wIdx) => (
                 <span key={wIdx} className="inline-flex whitespace-nowrap">
                   {word.chars.map((charItem, cIdx) => (
                     <span
                       key={cIdx}
-                      className={`inline-block ${
+                      className={`inline-block drop-shadow-none ${
                         charItem.isWingdings
                           ? 'text-white text-3xl sm:text-5xl md:text-6xl scale-125 leading-none mx-[0.05em]'
                           : isListening
-                          ? 'font-black text-xl sm:text-2xl md:text-3xl text-white tracking-[0.2em] whitespace-nowrap drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]'
+                          ? 'font-bold text-xl sm:text-2xl md:text-3xl text-white tracking-[0.22em] whitespace-nowrap'
                           : isBold
-                          ? 'font-black text-2xl sm:text-4xl text-white tracking-widest drop-shadow-[0_0_15px_rgba(255,255,255,0.9)]'
+                          ? 'font-bold text-2xl sm:text-4xl text-white tracking-[0.22em]'
                           : isDeltarune
-                          ? 'font-black text-3xl sm:text-5xl text-white tracking-[0.25em] drop-shadow-[0_0_20px_rgba(255,255,255,0.9)]'
-                          : 'text-2xl sm:text-4xl text-gray-100 tracking-[0.16em] drop-shadow-[0_0_10px_rgba(255,255,255,0.6)]'
+                          ? 'font-bold text-3xl sm:text-5xl text-white tracking-[0.28em]'
+                          : 'font-normal text-2xl sm:text-4xl text-white tracking-[0.2em]'
                       }`}
                       style={{
+                        textShadow: 'none',
                         filter: charItem.isWingdings
                           ? 'grayscale(100%) contrast(300%) brightness(125%)'
-                          : undefined
+                          : 'none'
                       }}
                     >
                       {charItem.current === ' ' ? '\u00A0' : charItem.current}
@@ -612,9 +662,9 @@ export default function GasterSequenceModal({ onClose }) {
                   ))}
                 </span>
               ))}
-              {/* Blinking Undertale square cursor - ONLY during text entry */}
+              {/* Flat stark Undertale block cursor - ONLY during text entry */}
               {phase === 'text' && (
-                <span className="inline-block w-3 h-6 sm:h-8 bg-white ml-2 animate-pulse align-middle" />
+                <span className="inline-block w-3 h-6 sm:h-8 bg-white ml-2 align-middle" />
               )}
             </div>
 
@@ -623,7 +673,8 @@ export default function GasterSequenceModal({ onClose }) {
               <motion.div
                 initial={{ opacity: 0, y: 5 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="mt-12 flex items-center gap-2 text-xs font-mono text-gray-500 tracking-[0.3em] uppercase animate-pulse"
+                className="mt-12 flex items-center gap-2 text-xs font-mono text-neutral-500 tracking-[0.3em] uppercase"
+                style={{ textShadow: 'none' }}
               >
                 <span>▼ [CLICK TO ADVANCE]</span>
               </motion.div>

@@ -393,14 +393,62 @@ ipcMain.handle('get-data-path', () => {
 
 let savedBoundsBeforeGaster = null;
 let crackWindow = null;
+let gasterLockActive = false;
+let gasterFocusInterval = null;
+
+function releaseGasterLock() {
+  gasterLockActive = false;
+  if (gasterFocusInterval) {
+    clearInterval(gasterFocusInterval);
+    gasterFocusInterval = null;
+  }
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    mainWindow.setAlwaysOnTop(false);
+    mainWindow.setFullScreen(false);
+  }
+}
 
 ipcMain.handle('start-gaster-fullscreen', () => {
   if (mainWindow && !mainWindow.isDestroyed()) {
-    savedBoundsBeforeGaster = mainWindow.getBounds();
+    if (!gasterLockActive) {
+      savedBoundsBeforeGaster = mainWindow.getBounds();
+      gasterLockActive = true;
+      gasterFocusInterval = setInterval(() => {
+        if (!gasterLockActive || !mainWindow || mainWindow.isDestroyed()) return;
+        if (crackWindow && !crackWindow.isDestroyed()) {
+          crackWindow.setAlwaysOnTop(true, 'screen-saver');
+          crackWindow.focus();
+          return;
+        }
+        if (mainWindow.isMinimized()) mainWindow.restore();
+        if (!mainWindow.isFullScreen()) mainWindow.setFullScreen(true);
+        if (!mainWindow.isFocused()) {
+          mainWindow.setAlwaysOnTop(true, 'screen-saver');
+          mainWindow.show();
+          mainWindow.focus();
+        }
+      }, 250);
+    }
+    if (mainWindow.isMinimized()) mainWindow.restore();
     mainWindow.setFullScreen(true);
+    mainWindow.setAlwaysOnTop(true, 'screen-saver');
+    mainWindow.show();
+    mainWindow.focus();
     return true;
   }
   return false;
+});
+
+ipcMain.handle('end-gaster-fullscreen', () => {
+  releaseGasterLock();
+  if (mainWindow && !mainWindow.isDestroyed()) {
+    if (savedBoundsBeforeGaster) {
+      mainWindow.setBounds(savedBoundsBeforeGaster);
+    }
+    mainWindow.show();
+    mainWindow.focus();
+  }
+  return true;
 });
 
 ipcMain.handle('trigger-gaster-window-crack', async () => {
@@ -441,6 +489,7 @@ ipcMain.handle('trigger-gaster-window-crack', async () => {
 });
 
 ipcMain.handle('finish-gaster-window-crack', () => {
+  releaseGasterLock();
   if (crackWindow && !crackWindow.isDestroyed()) {
     crackWindow.close();
     crackWindow = null;

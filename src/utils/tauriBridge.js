@@ -43,6 +43,8 @@ export function initTauriBridge() {
     },
     getGameLaunchPreference: async () => false,
     setGameLaunchPreference: async () => false,
+    startGasterFullscreen: () => invoke('start_gaster_lock'),
+    endGasterFullscreen: () => invoke('end_gaster_lock'),
     showNotification: async ({ title, body } = {}) => {
       try {
         if (typeof Notification !== 'undefined') {
