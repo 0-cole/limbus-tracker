@@ -197,6 +197,30 @@ export default function InventoryPage() {
                     </p>
                   </>
                 )}
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    disabled={currentEnkephalin < 20}
+                    onClick={() => {
+                      if (currentEnkephalin < 20) return;
+                      const nextEnk = currentEnkephalin - 20;
+                      setCurrentEnkephalin(nextEnk);
+                      updateInventory({
+                        enkephalin: nextEnk,
+                        modules: (inventory.modules || 0) + 1,
+                      });
+                      saveStore();
+                    }}
+                    className={`px-2.5 py-1 text-[11px] font-mono border rounded transition-colors ${
+                      currentEnkephalin >= 20
+                        ? 'bg-[#1a1a1a] hover:bg-[#2a2a2a] border-[#c9a84c] text-[#c9a84c] cursor-pointer'
+                        : 'bg-black/40 border-[#2a2a2a] text-gray-600 cursor-not-allowed'
+                    }`}
+                    title="Convert 20 Enkephalin into 1 Enkephalin Module"
+                  >
+                    Convert 20 → +1 Module
+                  </button>
+                </div>
               </div>
             </div>
 

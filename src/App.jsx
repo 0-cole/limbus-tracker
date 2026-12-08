@@ -5,6 +5,7 @@ import { Siren, AlertOctagon, X, ShieldAlert, Radio } from 'lucide-react';
 import GasterCrackScene from './components/GasterCrackScene.jsx';
 import GasterHeartArgLayer from './components/GasterHeartArgLayer.jsx';
 import GlobalQolControls from './components/GlobalQolControls.jsx';
+import LiveActivityMonitor from './components/LiveActivityMonitor.jsx';
 import Sidebar from './components/Sidebar';
 import DashboardPage from './pages/DashboardPage';
 import DeckBuilderPage from './pages/DeckBuilderPage.jsx';
@@ -236,6 +237,7 @@ export default function App() {
       <SyncConflictModal />
       <GasterHeartArgLayer />
       <GlobalQolControls />
+      <LiveActivityMonitor />
       <CommandPalette isOpen={cmdOpen} onClose={() => setCmdOpen(false)} />
       {showTrumpetAlert && <SecondTrumpetModal onClose={() => setShowTrumpetAlert(false)} />}
       <div 
