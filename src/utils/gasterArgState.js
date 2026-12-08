@@ -1,4 +1,7 @@
 // Centralized Gaster Cutscene & Upside-Down Cracked White Pixel Heart ARG State
+import { supabase } from '../services/supabaseClient.js';
+import { getLocalDeviceId, getLocalDeviceName } from '../services/syncEngine.js';
+import { useStore } from '../stores/useStore.js';
 
 export const GASTER_KEYS = {
   TRIGGERED: 'limbus_gaster_triggered',
@@ -6,7 +9,11 @@ export const GASTER_KEYS = {
   OUTCOME: 'limbus_gaster_outcome', // 'force_quit' | 'completed'
   SHARDS: 'limbus_gaster_heart_shards', // JSON array of numbers: [1, 2, 3, 4]
   HEART_ASSEMBLED: 'limbus_gaster_heart_assembled', // 'force_quit' | 'completed'
+  RESET_EPOCH: 'limbus_gaster_reset_epoch',
 };
+
+// Bump this constant whenever you want to reset Gaster & ARG progress once for all users
+export const CURRENT_GASTER_EPOCH = 'epoch_2026_12_08_v2';
 
 export const TOTAL_HEART_SHARDS = 4;
 
@@ -16,9 +23,95 @@ function emitUpdate() {
   }
 }
 
+/**
+ * One-time global migration: resets any pre-epoch Gaster/ARG progress for all users
+ * when they first launch this build.
+ */
+export function ensureGasterResetEpoch() {
+  try {
+    if (localStorage.getItem(GASTER_KEYS.RESET_EPOCH) !== CURRENT_GASTER_EPOCH) {
+      Object.values(GASTER_KEYS).forEach((key) => {
+        if (key !== GASTER_KEYS.RESET_EPOCH) localStorage.removeItem(key);
+      });
+      sessionStorage.removeItem('limbus_gaster_apology_pending');
+      localStorage.setItem(GASTER_KEYS.RESET_EPOCH, CURRENT_GASTER_EPOCH);
+      emitUpdate();
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+/**
+ * Silently report current user's ARG milestone to Supabase `arg_progress` table
+ * so the creator can inspect progress across users. Fails silently if offline or table not created.
+ */
+export async function reportArgProgress(stageOverride = null) {
+  try {
+    const deviceId = getLocalDeviceId();
+    const deviceName = getLocalDeviceName();
+    const store = useStore.getState?.() || {};
+    const callSign = store.managerProfile?.callSign || 'Dante';
+    const shards = getCollectedShards();
+    const outcome = getGasterOutcome();
+    const inProgress = localStorage.getItem(GASTER_KEYS.IN_PROGRESS) === 'true';
+    const assembled = localStorage.getItem(GASTER_KEYS.HEART_ASSEMBLED);
+
+    let userEmail = null;
+    try {
+      const { data } = await supabase.auth.getUser();
+      userEmail = data?.user?.email || null;
+    } catch (_) {}
+
+    const stage =
+      stageOverride ||
+      (assembled || shards.length >= TOTAL_HEART_SHARDS
+        ? 'finale_reached'
+        : shards.length > 0
+        ? `shards_${shards.length}_of_${TOTAL_HEART_SHARDS}`
+        : outcome === 'force_quit'
+        ? 'cutscene_force_quit'
+        : outcome === 'completed'
+        ? 'cutscene_completed'
+        : inProgress
+        ? 'cutscene_started'
+        : 'idle');
+
+    await supabase.from('arg_progress').upsert(
+      {
+        device_id: deviceId,
+        device_name: deviceName,
+        call_sign: callSign,
+        user_email: userEmail,
+        stage,
+        outcome: outcome || (inProgress ? 'in_progress' : null),
+        shards,
+        shards_count: shards.length,
+        finale_reached: Boolean(assembled || shards.length >= TOTAL_HEART_SHARDS),
+        epoch: CURRENT_GASTER_EPOCH,
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'device_id' }
+    );
+  } catch (_) {
+    // Silent by design
+  }
+}
+
+export async function fetchAllArgProgress() {
+  const { data, error } = await supabase
+    .from('arg_progress')
+    .select('*')
+    .order('updated_at', { ascending: false })
+    .limit(200);
+  if (error) throw error;
+  return data || [];
+}
+
 export function markGasterCutsceneStarted() {
   try {
     localStorage.setItem(GASTER_KEYS.IN_PROGRESS, 'true');
+    reportArgProgress('cutscene_started');
   } catch (e) {}
 }
 
@@ -28,16 +121,10 @@ export function markGasterCutsceneCompleted() {
     localStorage.setItem(GASTER_KEYS.TRIGGERED, 'true');
     localStorage.setItem(GASTER_KEYS.OUTCOME, 'completed');
     emitUpdate();
+    reportArgProgress('cutscene_completed');
   } catch (e) {}
 }
 
-/**
- * Called once on app startup.
- * If the user force-quit (Alt+F4, Task Manager, etc.) during the Gaster cutscene,
- * IN_PROGRESS is still 'true'. We lock Gaster out permanently (until user data is wiped),
- * record outcome = 'force_quit', unlock the hidden heart shard ARG, and return true
- * so the floating warning notification is shown.
- */
 export function consumeForceQuitOnStartup() {
   try {
     if (localStorage.getItem(GASTER_KEYS.IN_PROGRESS) === 'true') {
@@ -45,6 +132,7 @@ export function consumeForceQuitOnStartup() {
       localStorage.setItem(GASTER_KEYS.TRIGGERED, 'true');
       localStorage.setItem(GASTER_KEYS.OUTCOME, 'force_quit');
       emitUpdate();
+      reportArgProgress('cutscene_force_quit');
       return true;
     }
   } catch (e) {}
@@ -55,7 +143,6 @@ export function getGasterOutcome() {
   try {
     const val = localStorage.getItem(GASTER_KEYS.OUTCOME);
     if (val === 'force_quit' || val === 'completed') return val;
-    // Backwards compatibility for saves that already finished Gaster before this update
     if (localStorage.getItem(GASTER_KEYS.TRIGGERED) === 'true') return 'completed';
   } catch (e) {}
   return null;
@@ -89,13 +176,16 @@ export function collectHeartShard(shardId) {
       localStorage.setItem(GASTER_KEYS.HEART_ASSEMBLED, outcome);
     }
     emitUpdate();
+    reportArgProgress(allCollected ? 'finale_reached' : `shards_${next.length}_of_${TOTAL_HEART_SHARDS}`);
   } catch (e) {}
   return { shards: next, allCollected, outcome };
 }
 
 export function clearAllGasterData() {
   try {
-    Object.values(GASTER_KEYS).forEach((key) => localStorage.removeItem(key));
+    Object.values(GASTER_KEYS).forEach((key) => {
+      if (key !== GASTER_KEYS.RESET_EPOCH) localStorage.removeItem(key);
+    });
     sessionStorage.removeItem('limbus_gaster_apology_pending');
     emitUpdate();
   } catch (e) {}
