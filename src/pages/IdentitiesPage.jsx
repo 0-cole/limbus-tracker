@@ -45,12 +45,13 @@ const META_TIER_STYLES = {
 
 function EffectMatchCardLine({ match }) {
   if (!match) return null;
-  const line = match.line || '';
+  const sourceLabel = match.source || (match.coinNum ? `${match.placeLabel} C${match.coinNum}` : match.placeLabel) || 'Effect';
+  const line = match.line || match.display || '';
   const bracketMatch = line.match(/^\s*(\[[^\]]+\])\s*(.*)$/);
   if (!bracketMatch) {
     return (
       <div className="mb-2 px-2 py-1 rounded bg-black/80 border border-amber-500/30 text-[10px] leading-snug text-gray-200">
-        <span className="font-black text-amber-400 mr-1.5">[{match.source}]</span>
+        <span className="font-black text-amber-400 mr-1.5">[{sourceLabel}]</span>
         <span className="line-clamp-2">{line}</span>
       </div>
     );
@@ -59,7 +60,7 @@ function EffectMatchCardLine({ match }) {
   const color = getBracketColor(rawTag);
   return (
     <div className="mb-2 px-2 py-1 rounded bg-black/80 border border-amber-500/30 text-[10px] leading-snug text-gray-200">
-      <span className="font-black text-amber-400 mr-1.5">[{match.source}]</span>
+      <span className="font-black text-amber-400 mr-1.5">[{sourceLabel}]</span>
       <span className="font-bold mr-1" style={{ color }}>{rawTag}</span>
       <span className="line-clamp-2">{rest}</span>
     </div>
@@ -316,14 +317,9 @@ export default function IdentitiesPage() {
   }, []);
 
   const effectMatchesMap = useMemo(() => {
-    const map = new Map();
     const q = effectQuery.trim();
-    if (!q || !identitiesData) return map;
-    for (const id of identitiesData) {
-      const matches = searchIdentityEffects(id, q, effectScope, includeVariants);
-      if (matches.length > 0) map.set(id.name, matches);
-    }
-    return map;
+    if (!q || !Array.isArray(identitiesData)) return new Map();
+    return searchIdentityEffects(identitiesData, q, effectScope, includeVariants);
   }, [identitiesData, effectQuery, effectScope, includeVariants]);
 
   const filteredIdentities = useMemo(() => {

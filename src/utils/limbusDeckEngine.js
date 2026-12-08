@@ -351,7 +351,8 @@ export const EFFECT_SCOPES = [
 
 export function searchIdentityEffects(identities, queryStr, scope = 'all', includeVariants = true) {
   const cleanQuery = (queryStr || '').trim().toLowerCase();
-  if (!cleanQuery) return new Map();
+  if (!cleanQuery || !identities) return new Map();
+  const list = Array.isArray(identities) ? identities : [identities];
 
   // Extract bracket tags like [on hit] and plain search words
   const bracketTerms = [];
@@ -364,7 +365,8 @@ export function searchIdentityEffects(identities, queryStr, scope = 'all', inclu
 
   const matchesByIdName = new Map();
 
-  for (const id of identities) {
+  for (const id of list) {
+    if (!id) continue;
     const matchedLines = [];
 
     const checkLine = (placeLabel, coinNum, prefix, text) => {
