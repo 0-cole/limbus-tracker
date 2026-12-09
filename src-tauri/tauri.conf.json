@@ -1,7 +1,7 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "Limbus Tracker",
-  "version": "1.0.121",
+  "version": "1.0.122",
   "identifier": "com.limbustracker.app",
   "build": {
     "frontendDist": "../dist",
@@ -42,6 +42,15 @@
     },
     "android": {
       "debugApplicationIdSuffix": ".debug"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "desktop": {
+        "schemes": [
+          "limbustracker"
+        ]
+      }
     }
   }
 }

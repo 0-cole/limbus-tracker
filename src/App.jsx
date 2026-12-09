@@ -26,7 +26,9 @@ import UpdateNotification from './components/UpdateNotification';
 import Season8NoticeModal from './components/Season8NoticeModal';
 import WalpurgisNotificationModal from './components/WalpurgisNotificationModal';
 import SyncConflictModal from './components/SyncConflictModal';
+import AuthModal from './components/AuthModal';
 import MephistophelesBorderTrack from './components/MephistophelesBorderTrack';
+import { syncEngine } from './services/syncEngine';
 import { useStore } from './stores/useStore';
 
 const KONAMI_SEQUENCE = [
@@ -170,6 +172,8 @@ export default function App() {
   const appSettings = useStore((s) => s.appSettings);
   const [showTrumpetAlert, setShowTrumpetAlert] = useState(false);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [recoveryModalOpen, setRecoveryModalOpen] = useState(false);
+  const [recoveryError, setRecoveryError] = useState('');
   const konamiIndexRef = useRef(0);
 
   // If this window was spawned as the transparent Gaster crack overlay
@@ -192,6 +196,49 @@ export default function App() {
   useEffect(() => {
     initStore();
   }, [initStore]);
+
+  useEffect(() => {
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (hashParams.get('type') === 'recovery') {
+      setRecoveryError('');
+      setRecoveryModalOpen(true);
+    }
+
+    const { data: authSub } = syncEngine.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        setRecoveryError('');
+        setRecoveryModalOpen(true);
+      }
+    });
+
+    window.electronAPI?.onAuthRecoveryCallback?.(async (payload) => {
+      try {
+        await syncEngine.consumeRecoveryCallback(payload);
+        setRecoveryError('');
+        setRecoveryModalOpen(true);
+      } catch (err) {
+        setRecoveryError(err?.message || 'Password recovery link was invalid or expired.');
+        setRecoveryModalOpen(true);
+      }
+    });
+
+    window.electronAPI?.takePendingAuthRecovery?.().then(async (pendingUrl) => {
+      if (!pendingUrl) return;
+      try {
+        await syncEngine.consumeRecoveryUrl(pendingUrl);
+        setRecoveryError('');
+        setRecoveryModalOpen(true);
+      } catch (err) {
+        setRecoveryError(err?.message || 'Password recovery link was invalid or expired.');
+        setRecoveryModalOpen(true);
+      }
+    });
+
+    return () => {
+      authSub?.subscription?.unsubscribe?.();
+      window.electronAPI?.removeAuthRecoveryCallback?.();
+    };
+  }, []);
 
   const activeMode = appSettings?.activeTheme === 'light' ? 'light' : 'dark';
 
@@ -235,6 +282,15 @@ export default function App() {
       <Season8NoticeModal />
       <WalpurgisNotificationModal />
       <SyncConflictModal />
+      <AuthModal
+        isOpen={recoveryModalOpen}
+        initialMode={recoveryError ? 'forgot' : 'reset'}
+        initialError={recoveryError}
+        onClose={() => {
+          setRecoveryModalOpen(false);
+          setRecoveryError('');
+        }}
+      />
       <GasterHeartArgLayer />
       <GlobalQolControls />
       <LiveActivityMonitor />

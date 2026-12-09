@@ -12,6 +12,7 @@ export function initTauriBridge() {
   if (!window.__TAURI_INTERNALS__) return; // Plain browser fallback
 
   let unlistenProgress = null;
+  let unlistenAuthRecovery = null;
 
   window.electronAPI = {
     loadData: () => invoke('load_data'),
@@ -48,6 +49,25 @@ export function initTauriBridge() {
     dropArgFile: () => invoke('drop_arg_file'),
     openDocumentsFolder: () => invoke('open_documents_folder'),
     crashApp: () => invoke('crash_app'),
+    startAuthRecoveryListener: () => invoke('start_auth_recovery_listener'),
+    takePendingAuthRecovery: () => invoke('take_pending_auth_recovery'),
+    onAuthRecoveryCallback: (cb) => {
+      if (unlistenAuthRecovery) {
+        unlistenAuthRecovery();
+        unlistenAuthRecovery = null;
+      }
+      listen('auth-recovery-callback', (event) => {
+        if (typeof cb === 'function') cb(event.payload);
+      }).then((fn) => {
+        unlistenAuthRecovery = fn;
+      });
+    },
+    removeAuthRecoveryCallback: () => {
+      if (unlistenAuthRecovery) {
+        unlistenAuthRecovery();
+        unlistenAuthRecovery = null;
+      }
+    },
     showNotification: async ({ title, body } = {}) => {
       try {
         if (typeof Notification !== 'undefined') {

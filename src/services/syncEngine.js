@@ -165,13 +165,13 @@ export const syncEngine = {
   },
 
   signUp: async (email, password) => {
-    const { data, error } = await supabase.auth.signUp({ email, password });
+    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
     if (error) throw error;
     return data;
   },
 
   signIn: async (email, password) => {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    const { data, error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
     if (error) throw error;
     if (data?.user) ensureRealtimeChannel(data.user.id);
     return data;
@@ -189,11 +189,93 @@ export const syncEngine = {
   },
 
   resetPasswordForEmail: async (email) => {
-    const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin,
+    try {
+      await window.electronAPI?.startAuthRecoveryListener?.();
+    } catch (_) {
+      // Non-fatal if localhost:3000 is already occupied; paste-link fallback still works.
+    }
+    const isDesktopShell = typeof window !== 'undefined' && (
+      Boolean(window.__TAURI_INTERNALS__ || window.electronAPI)
+      || window.location.protocol === 'file:'
+      || window.location.hostname === 'tauri.localhost'
+    );
+    const redirectTo = isDesktopShell ? 'limbustracker://auth-callback' : window.location.origin;
+    const { data, error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+      redirectTo,
     });
     if (error) throw error;
     return data;
+  },
+
+  consumeRecoveryCallback: async ({ url = '', hash = '', search = '' } = {}) => {
+    if (url) {
+      return syncEngine.consumeRecoveryUrl(url);
+    }
+    const hashParams = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+    const searchParams = new URLSearchParams(String(search || '').replace(/^\?/, ''));
+
+    const errDesc =
+      hashParams.get('error_description')
+      || searchParams.get('error_description')
+      || hashParams.get('error')
+      || searchParams.get('error');
+    if (errDesc) {
+      throw new Error(errDesc.replace(/\+/g, ' '));
+    }
+
+    const accessToken = hashParams.get('access_token') || searchParams.get('access_token');
+    const refreshToken = hashParams.get('refresh_token') || searchParams.get('refresh_token');
+    if (accessToken && refreshToken) {
+      const { data, error } = await supabase.auth.setSession({
+        access_token: accessToken,
+        refresh_token: refreshToken,
+      });
+      if (error) throw error;
+      if (data?.user) ensureRealtimeChannel(data.user.id);
+      return data;
+    }
+
+    const code = searchParams.get('code') || hashParams.get('code');
+    if (code) {
+      const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+      if (error) throw error;
+      if (data?.user) ensureRealtimeChannel(data.user.id);
+      return data;
+    }
+
+    const tokenHash = searchParams.get('token_hash') || hashParams.get('token_hash');
+    const type = searchParams.get('type') || hashParams.get('type') || 'recovery';
+    if (tokenHash) {
+      const { data, error } = await supabase.auth.verifyOtp({
+        token_hash: tokenHash,
+        type,
+      });
+      if (error) throw error;
+      if (data?.user) ensureRealtimeChannel(data.user.id);
+      return data;
+    }
+
+    throw new Error('No recovery token found in URL. Copy the entire URL from your browser address bar (including #access_token=...).');
+  },
+
+  consumeRecoveryUrl: async (rawUrl) => {
+    const trimmed = String(rawUrl || '').trim();
+    if (!trimmed) {
+      throw new Error('Please paste the recovery URL from your browser.');
+    }
+    let hash = '';
+    let search = '';
+    if (trimmed.startsWith('#')) {
+      hash = trimmed;
+    } else if (trimmed.startsWith('?')) {
+      search = trimmed;
+    } else {
+      const normalized = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;
+      const parsed = new URL(normalized);
+      hash = parsed.hash;
+      search = parsed.search;
+    }
+    return syncEngine.consumeRecoveryCallback({ hash, search });
   },
 
   updatePassword: async (newPassword) => {
