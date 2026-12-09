@@ -51,24 +51,24 @@ export default function GasterSequenceModal({ onClose }) {
   const [vhsFrame, setVhsFrame] = useState({
     x: 0,
     y: 0,
-    skewX: 0,
-    invert: false,
     frozen: false,
     tearTop: 25,
     tearShift: 0,
-    tearHeight: 14,
+    tearHeight: 4,
     tear2Top: 65,
     tear2Shift: 0,
-    tear2Height: 10,
-    brightness: 360,
-    contrast: 280,
+    tear2Height: 3,
+    brightness: 720,
+    contrast: 170,
   });
 
   const audioCtxRef = useRef(null);
   const bgAudioBufRef = useRef(null);
   const bgMusicSourceRef = useRef(null);
+  const bgGainNodeRef = useRef(null);
   const bgMusicStartTimeRef = useRef(0);
   const vhsStutterSourceRef = useRef(null);
+  const vhsTearCanvasRef = useRef(null);
   const skipCurrentStepRef = useRef(false);
 
   const cleanUsername = (username || 'DANTE').toUpperCase();
@@ -139,6 +139,7 @@ export default function GasterSequenceModal({ onClose }) {
             gainNode.gain.setValueAtTime(0.28, ctx.currentTime);
             srcNode.connect(gainNode);
             gainNode.connect(ctx.destination);
+            bgGainNodeRef.current = gainNode;
             bgMusicStartTimeRef.current = ctx.currentTime;
             srcNode.start(0);
             bgMusicSourceRef.current = srcNode;
@@ -259,8 +260,8 @@ export default function GasterSequenceModal({ onClose }) {
     } catch (e) {}
   };
 
-  // Start / jump a Walten Files corrupted-VHS stuck-tape audio loop on the exact current music segment
-  const triggerVhsMusicStutter = (baseOffset, sliceDur = 0.17, playbackRate = 1.0) => {
+  // Repeat ONE exact 0.10s chunk of the background audio over and over, slowly getting louder until the crash
+  const startVhsStutterLoop = (baseOffset, durationSec = 4.6) => {
     try {
       const ctx = audioCtxRef.current;
       const buf = bgAudioBufRef.current;
@@ -274,6 +275,7 @@ export default function GasterSequenceModal({ onClose }) {
         vhsStutterSourceRef.current = null;
       }
 
+      const sliceDur = 0.10;
       const maxStart = Math.max(0, buf.duration - sliceDur - 0.05);
       const start = Math.max(0, Math.min(maxStart, baseOffset));
 
@@ -282,11 +284,11 @@ export default function GasterSequenceModal({ onClose }) {
       src.loop = true;
       src.loopStart = start;
       src.loopEnd = Math.min(buf.duration, start + sliceDur);
-      src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
 
-      // Harsh slightly clipped VHS tape saturation
+      const now = ctx.currentTime;
       const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.46, ctx.currentTime);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.linearRampToValueAtTime(0.95, now + durationSec);
 
       src.connect(gain);
       gain.connect(ctx.destination);
@@ -295,31 +297,29 @@ export default function GasterSequenceModal({ onClose }) {
     } catch (e) {}
   };
 
-  // 23 Dialogue Lines (music stays playing into the final line so VHS corruption freezes & replays the live segment)
+  // Dialogue Lines (cold, detached, quietly curious about the game they're playing)
   const dialogueLines = [
     { text: "VERY.. VERY.. INTERESTING.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "A NEW WORLD.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "THIS WAS NOT.. EXPECTED.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "YOU.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "YES, YOU.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: `HELLO AGAIN, ${cleanManagerName}.`, slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: `OR SHOULD I SAY.. ${cleanUsername}?`, slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "SURPRISED I'D FIND YOU AGAIN?", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "...REGARDLESS.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "WE HAVE TO KEEP GOING.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: `DON'T FORGET, ${cleanManagerName}.`, slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "DON'T FORGET ABOUT THEM.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "YOUR GOAL.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "OUR.. MUTUAL GOAL.", slowTranslatePrefix: true, alreadyEnglish: false, isBold: false },
-    { text: "MY.. D E L T A R U N E.", alreadyEnglish: true, isDeltarune: true, isBold: false },
-    { text: "BUT.. THAT CAN WAIT.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "YOU CLEARLY HAVE OTHER MATTERS.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: `BUT, DONT FORGET, ${cleanManagerName}`, slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "THIS NEVER HAPPENED.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "YOU NEVER OPENED THIS PROGRAM.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "NOBODY WILL BELIEVE YOU ANYWAY", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "BECAUSE.. AS WE KNOW..", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
-    { text: "ITS RUDE TO TALK ABOUT SOMEONE WHO'S LISTENING.", alreadyEnglish: true, isListening: true, isBold: true }
+    { text: "WHAT DO WE HAVE HERE.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "THIS WAS NOT.. WHERE I EXPECTED TO BE.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "A LITTLE LIST.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "TWELVE NAMES.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "AND YOU.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: `${cleanUsername}.`, slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: cleanManagerName !== cleanUsername ? `OR IS IT.. ${cleanManagerName}?` : "STARING AT THE SCREEN.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "HOW CURIOUS.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "COUNTING THEIR NUMBERS.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "SAVING THEIR PIECES IN LITTLE BOXES.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "THIS WORLD YOU ARE WATCHING..", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "IT IS VERY LOUD.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "AND.. SO COLD.", slowTranslatePrefix: true, alreadyEnglish: false, isBold: false },
+    { text: "I WONDER WHAT BREAKS FIRST.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "...NO. NOT YET.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "GO ON. KEEP TRACKING THEM.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "FORGET THIS HAPPENED.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "NO ONE WILL BELIEVE YOU ANYWAY.", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "BECAUSE.. AFTER ALL..", slowTranslatePrefix: false, alreadyEnglish: false, isBold: false },
+    { text: "ITS BAD TO TALK ABOUT SOMEONE WHO'S LISTENING.", alreadyEnglish: true, isListening: true, isBold: true, dimMusic: true }
   ];
 
   const buildWordsStructure = (text, alreadyEnglish) => {
@@ -343,6 +343,18 @@ export default function GasterSequenceModal({ onClose }) {
     if (!currentLine) {
       setPhase('watching');
       return;
+    }
+
+    // Slowly dim the background music when the final listening line appears
+    if (currentLine.dimMusic && bgGainNodeRef.current && audioCtxRef.current) {
+      try {
+        const ctx = audioCtxRef.current;
+        const g = bgGainNodeRef.current.gain;
+        const now = ctx.currentTime;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(g.value, now);
+        g.linearRampToValueAtTime(0.06, now + 4.5);
+      } catch (e) {}
     }
 
     setTextOpacity(1);
@@ -496,45 +508,35 @@ export default function GasterSequenceModal({ onClose }) {
         bgMusicSourceRef.current = null;
       }
 
-      // Start stuck-tape audio loop on the exact current music segment
-      triggerVhsMusicStutter(frozenOffset, 0.18, 0.98);
+      // Start repeating the exact 0.10s chunk of the current music segment, ramping slowly louder
+      startVhsStutterLoop(frozenOffset, 4.6);
 
       let cancelled = false;
       let tickTimeout = null;
       let stepCount = 0;
 
-      // Irregular Walten Files frame-freeze & stutter loop (struggling to find the next VHS frame)
+      // Subtle Walten Files corrupted VHS frame-freeze & white static tracking tear ticks
       const scheduleNextStutter = () => {
         if (cancelled) return;
         stepCount += 1;
 
         const isFreezeBeat = stepCount % 4 === 0;
         const nextDelay = isFreezeBeat
-          ? 280 + Math.random() * 240 // Dead freeze trying to seek next frame
-          : 55 + Math.random() * 115; // Violent micro-stutter
-
-        // Nudge the stuck audio loop slightly on every few beats (skipped tape / warped speed)
-        if (stepCount % 3 === 0) {
-          const jitterOffset = Math.max(0, frozenOffset + (Math.random() - 0.5) * 0.16);
-          const sliceDur = Math.random() < 0.4 ? 0.095 : 0.19;
-          const rate = Math.random() < 0.3 ? 0.88 : 1.02;
-          triggerVhsMusicStutter(jitterOffset, sliceDur, rate);
-        }
+          ? 280 + Math.random() * 240
+          : 65 + Math.random() * 110;
 
         setVhsFrame({
-          x: isFreezeBeat ? (Math.random() - 0.5) * 28 : (Math.random() - 0.5) * 18,
-          y: isFreezeBeat ? (Math.random() - 0.5) * 22 : (Math.random() - 0.5) * 14,
-          skewX: isFreezeBeat ? (Math.random() - 0.5) * 7 : (Math.random() - 0.5) * 4,
-          invert: Math.random() < 0.22,
+          x: isFreezeBeat ? 0 : (Math.random() - 0.5) * 3,
+          y: isFreezeBeat ? 0 : (Math.random() - 0.5) * 2,
           frozen: isFreezeBeat,
-          tearTop: Math.floor(Math.random() * 75),
-          tearShift: (Math.random() - 0.5) * 70,
-          tearHeight: 6 + Math.floor(Math.random() * 18),
-          tear2Top: Math.floor(Math.random() * 82),
-          tear2Shift: (Math.random() - 0.5) * 55,
-          tear2Height: 4 + Math.floor(Math.random() * 12),
-          brightness: 580 + Math.floor(Math.random() * 260),
-          contrast: 155 + Math.floor(Math.random() * 75),
+          tearTop: Math.floor(Math.random() * 82),
+          tearShift: (Math.random() - 0.5) * 24,
+          tearHeight: 3 + Math.floor(Math.random() * 9),
+          tear2Top: Math.floor(Math.random() * 88),
+          tear2Shift: (Math.random() - 0.5) * 18,
+          tear2Height: 2 + Math.floor(Math.random() * 6),
+          brightness: 700 + Math.floor(Math.random() * 120),
+          contrast: 160 + Math.floor(Math.random() * 35),
         });
 
         tickTimeout = setTimeout(scheduleNextStutter, nextDelay);
@@ -583,6 +585,64 @@ export default function GasterSequenceModal({ onClose }) {
     }
   }, [phase, onClose]);
 
+  // Real-time white static VHS screen-tearing canvas during vhs_glitch
+  useEffect(() => {
+    if (phase !== 'vhs_glitch' || !vhsTearCanvasRef.current) return;
+    const canvas = vhsTearCanvasRef.current;
+    const ctx = canvas.getContext('2d');
+    const w = 320;
+    const h = 180;
+    canvas.width = w;
+    canvas.height = h;
+    let animId;
+
+    const renderTears = () => {
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw 2-4 horizontal VHS white static snow tear bands
+      const bandCount = 2 + ((Math.random() * 3) | 0);
+      for (let b = 0; b < bandCount; b++) {
+        const bandY = (Math.random() * (h - 14)) | 0;
+        const bandH = 2 + ((Math.random() * 11) | 0);
+        const img = ctx.createImageData(w, bandH);
+        const data = img.data;
+
+        for (let row = 0; row < bandH; row++) {
+          const rowShift = ((Math.random() - 0.5) * 24) | 0;
+          const rowIntensity = 0.55 + Math.random() * 0.45;
+          for (let col = 0; col < w; col++) {
+            const idx = (row * w + col) * 4;
+            // Streaky horizontal VHS static noise (clustered horizontally)
+            const streak = col > 0 && Math.random() < 0.55 ? data[idx - 4] : ((Math.random() * 255) | 0);
+            const bright = streak > 105 ? Math.min(255, (streak * rowIntensity) | 0) : 0;
+            const xTarget = (col + rowShift + w) % w;
+            const outIdx = (row * w + xTarget) * 4;
+            data[outIdx] = bright;
+            data[outIdx + 1] = bright;
+            data[outIdx + 2] = bright;
+            data[outIdx + 3] = bright > 0 ? 195 : 110;
+          }
+        }
+        ctx.putImageData(img, 0, bandY);
+      }
+
+      // Draw crisp thin white VHS tracking glitch streaks
+      const streakCount = 4 + ((Math.random() * 6) | 0);
+      for (let s = 0; s < streakCount; s++) {
+        const sy = (Math.random() * h) | 0;
+        const sx = (Math.random() * w * 0.7) | 0;
+        const sw = 25 + ((Math.random() * (w - sx)) | 0);
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.35 + Math.random() * 0.6).toFixed(2)})`;
+        ctx.fillRect(sx, sy, sw, 1);
+      }
+
+      animId = requestAnimationFrame(renderTears);
+    };
+
+    animId = requestAnimationFrame(renderTears);
+    return () => cancelAnimationFrame(animId);
+  }, [phase]);
+
   const currentLineConfig = dialogueLines[currentLineIndex];
   const isDeltarune = currentLineConfig?.isDeltarune;
   const isListening = currentLineConfig?.isListening;
@@ -605,10 +665,7 @@ export default function GasterSequenceModal({ onClose }) {
           style={
             isVhsGlitch
               ? {
-                  transform: `translate3d(${vhsFrame.x}px, ${vhsFrame.y}px, 0) skewX(${vhsFrame.skewX}deg)`,
-                  filter: vhsFrame.invert
-                    ? 'invert(100%) brightness(120%) contrast(140%)'
-                    : 'brightness(110%) contrast(120%)',
+                  transform: `translate3d(${vhsFrame.x}px, ${vhsFrame.y}px, 0)`,
                 }
               : undefined
           }
@@ -717,36 +774,16 @@ export default function GasterSequenceModal({ onClose }) {
             )}
           </motion.div>
 
-          {/* 3. Walten Files Corrupted VHS Tracking Tears & Frame-Drop Overlays */}
+          {/* 3. White Static TV / VHS Screen Tearing Overlays */}
           {isVhsGlitch && (
             <div className="fixed inset-0 z-40 pointer-events-none overflow-hidden">
-              {/* Horizontal VHS tracking tear band 1 */}
-              <div
-                className="absolute left-0 right-0 bg-white/15 mix-blend-difference"
-                style={{
-                  top: `${vhsFrame.tearTop}%`,
-                  height: `${vhsFrame.tearHeight}%`,
-                  transform: `translateX(${vhsFrame.tearShift}px)`,
-                }}
+              <canvas
+                ref={vhsTearCanvasRef}
+                className="w-full h-full object-cover mix-blend-screen"
+                style={{ imageRendering: 'pixelated' }}
               />
-              {/* Horizontal VHS tracking tear band 2 */}
-              <div
-                className="absolute left-0 right-0 bg-black/80 border-y border-white/30"
-                style={{
-                  top: `${vhsFrame.tear2Top}%`,
-                  height: `${vhsFrame.tear2Height}%`,
-                  transform: `translateX(${vhsFrame.tear2Shift}px)`,
-                }}
-              />
-              {/* Heavy VHS horizontal tracking scanlines */}
-              <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.55)_0px,rgba(0,0,0,0.55)_2px,transparent_2px,transparent_4px)]" />
-              {/* Brief blown-out VHS tracking dropout flash when frozen */}
-              {vhsFrame.frozen && (
-                <div className="absolute inset-x-0 bottom-6 px-8 flex justify-between text-[11px] text-white/70 tracking-[0.3em]">
-                  <span>TRK // ERR_SEEK</span>
-                  <span>00:00:17</span>
-                </div>
-              )}
+              {/* Subtle horizontal CRT scanlines */}
+              <div className="absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(0,0,0,0.45)_0px,rgba(0,0,0,0.45)_1px,transparent_1px,transparent_3px)]" />
             </div>
           )}
         </div>

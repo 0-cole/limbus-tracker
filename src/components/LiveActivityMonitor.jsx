@@ -3,6 +3,7 @@ import {
   ensureGasterResetEpoch,
   reportArgProgress,
   fetchAllArgProgress,
+  clearAllGasterData,
   TOTAL_HEART_SHARDS,
 } from '../utils/gasterArgState.js';
 
@@ -103,6 +104,18 @@ function ActivityMonitorModal({ onClose }) {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                clearAllGasterData();
+                reportArgProgress('idle');
+                load(false);
+              }}
+              className="px-3 py-1 bg-black text-amber-300 border border-amber-500/60 text-[10px] tracking-[0.18em] cursor-pointer hover:border-amber-300"
+              title="Reset your own local cutscene & puzzle state without wiping your Limbus save"
+            >
+              [RESET MY STATE]
+            </button>
             <button
               type="button"
               onClick={() => load(false)}
