@@ -198,46 +198,15 @@ export default function App() {
   }, [initStore]);
 
   useEffect(() => {
-    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
-    if (hashParams.get('type') === 'recovery') {
-      setRecoveryError('');
-      setRecoveryModalOpen(true);
-    }
-
-    const { data: authSub } = syncEngine.onAuthStateChange((event) => {
-      if (event === 'PASSWORD_RECOVERY') {
-        setRecoveryError('');
+    syncEngine.initRecoveryListeners();
+    return syncEngine.onRecoveryStateChange((state) => {
+      if (!state?.active) return;
+      const existingModalOpen = Boolean(document.querySelector('[data-auth-modal="true"]'));
+      if (!existingModalOpen) {
+        setRecoveryError(state.error || '');
         setRecoveryModalOpen(true);
       }
     });
-
-    window.electronAPI?.onAuthRecoveryCallback?.(async (payload) => {
-      try {
-        await syncEngine.consumeRecoveryCallback(payload);
-        setRecoveryError('');
-        setRecoveryModalOpen(true);
-      } catch (err) {
-        setRecoveryError(err?.message || 'Password recovery link was invalid or expired.');
-        setRecoveryModalOpen(true);
-      }
-    });
-
-    window.electronAPI?.takePendingAuthRecovery?.().then(async (pendingUrl) => {
-      if (!pendingUrl) return;
-      try {
-        await syncEngine.consumeRecoveryUrl(pendingUrl);
-        setRecoveryError('');
-        setRecoveryModalOpen(true);
-      } catch (err) {
-        setRecoveryError(err?.message || 'Password recovery link was invalid or expired.');
-        setRecoveryModalOpen(true);
-      }
-    });
-
-    return () => {
-      authSub?.subscription?.unsubscribe?.();
-      window.electronAPI?.removeAuthRecoveryCallback?.();
-    };
   }, []);
 
   const activeMode = appSettings?.activeTheme === 'light' ? 'light' : 'dark';
@@ -282,15 +251,6 @@ export default function App() {
       <Season8NoticeModal />
       <WalpurgisNotificationModal />
       <SyncConflictModal />
-      <AuthModal
-        isOpen={recoveryModalOpen}
-        initialMode={recoveryError ? 'forgot' : 'reset'}
-        initialError={recoveryError}
-        onClose={() => {
-          setRecoveryModalOpen(false);
-          setRecoveryError('');
-        }}
-      />
       <GasterHeartArgLayer />
       <GlobalQolControls />
       <LiveActivityMonitor />
@@ -336,6 +296,16 @@ export default function App() {
           </main>
         </div>
       </div>
+      <AuthModal
+        isOpen={recoveryModalOpen}
+        initialMode={recoveryError ? 'forgot' : 'reset'}
+        initialError={recoveryError}
+        onClose={() => {
+          setRecoveryModalOpen(false);
+          setRecoveryError('');
+          syncEngine.clearRecoveryState();
+        }}
+      />
     </>
   );
 }

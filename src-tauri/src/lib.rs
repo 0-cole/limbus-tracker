@@ -8,7 +8,7 @@ use tauri_plugin_deep_link::DeepLinkExt;
 static GASTER_LOCK_ACTIVE: AtomicBool = AtomicBool::new(false);
 static GASTER_WATCHDOG_RUNNING: AtomicBool = AtomicBool::new(false);
 static RECOVERY_LISTENER_ACTIVE: AtomicBool = AtomicBool::new(false);
-static PENDING_AUTH_RECOVERY_URL: Mutex<Option<String>> = Mutex::new(None);
+static PENDING_AUTH_RECOVERY_PAYLOAD: Mutex<Option<serde_json::Value>> = Mutex::new(None);
 
 fn extract_deep_link_url<'a, I>(args: I) -> Option<String>
 where
@@ -20,11 +20,11 @@ where
     .map(|s| s.to_string())
 }
 
-fn dispatch_auth_recovery_url(app: &AppHandle, url: String) {
-  if let Ok(mut pending) = PENDING_AUTH_RECOVERY_URL.lock() {
-    *pending = Some(url.clone());
+fn dispatch_auth_recovery_payload(app: &AppHandle, payload: serde_json::Value) {
+  if let Ok(mut pending) = PENDING_AUTH_RECOVERY_PAYLOAD.lock() {
+    *pending = Some(payload.clone());
   }
-  let _ = app.emit("auth-recovery-callback", serde_json::json!({ "url": url }));
+  let _ = app.emit("auth-recovery-callback", payload);
   if let Some(win) = app.get_webview_window("main") {
     let _ = win.unminimize();
     let _ = win.show();
@@ -472,12 +472,7 @@ fn start_auth_recovery_listener(app: AppHandle) -> Result<bool, String> {
 
             let body_str = String::from_utf8_lossy(&body_bytes);
             if let Ok(payload) = serde_json::from_str::<serde_json::Value>(&body_str) {
-              let _ = app_handle.emit("auth-recovery-callback", payload);
-              if let Some(win) = app_handle.get_webview_window("main") {
-                let _ = win.unminimize();
-                let _ = win.show();
-                let _ = win.set_focus();
-              }
+              dispatch_auth_recovery_payload(&app_handle, payload);
             }
 
             let resp = "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 11\r\nConnection: close\r\n\r\n{\"ok\":true}";
@@ -506,8 +501,8 @@ fn start_auth_recovery_listener(app: AppHandle) -> Result<bool, String> {
 }
 
 #[tauri::command]
-fn take_pending_auth_recovery() -> Option<String> {
-  PENDING_AUTH_RECOVERY_URL
+fn take_pending_auth_recovery() -> Option<serde_json::Value> {
+  PENDING_AUTH_RECOVERY_PAYLOAD
     .lock()
     .ok()
     .and_then(|mut pending| pending.take())
@@ -535,7 +530,7 @@ pub fn run() {
   tauri::Builder::default()
     .plugin(tauri_plugin_single_instance::init(|app, argv, _cwd| {
       if let Some(url) = extract_deep_link_url(argv.iter().map(|s| s.as_str())) {
-        dispatch_auth_recovery_url(app, url);
+        dispatch_auth_recovery_payload(app, serde_json::json!({ "url": url }));
       } else if let Some(win) = app.get_webview_window("main") {
         let _ = win.unminimize();
         let _ = win.show();
@@ -589,15 +584,21 @@ pub fn run() {
 
       if let Ok(Some(urls)) = app.deep_link().get_current() {
         if let Some(url) = urls.into_iter().find(|u| u.scheme().eq_ignore_ascii_case("limbustracker")) {
-          if let Ok(mut pending) = PENDING_AUTH_RECOVERY_URL.lock() {
-            *pending = Some(url.to_string());
+          if let Ok(mut pending) = PENDING_AUTH_RECOVERY_PAYLOAD.lock() {
+            *pending = Some(serde_json::json!({ "url": url.to_string() }));
           }
         }
-      } else {
+      }
+
+      let has_pending = PENDING_AUTH_RECOVERY_PAYLOAD
+        .lock()
+        .map(|p| p.is_some())
+        .unwrap_or(false);
+      if !has_pending {
         let args: Vec<String> = std::env::args().collect();
         if let Some(url) = extract_deep_link_url(args.iter().map(|s| s.as_str())) {
-          if let Ok(mut pending) = PENDING_AUTH_RECOVERY_URL.lock() {
-            *pending = Some(url);
+          if let Ok(mut pending) = PENDING_AUTH_RECOVERY_PAYLOAD.lock() {
+            *pending = Some(serde_json::json!({ "url": url }));
           }
         }
       }
@@ -606,7 +607,7 @@ pub fn run() {
       app.deep_link().on_open_url(move |event| {
         for url in event.urls() {
           if url.scheme().eq_ignore_ascii_case("limbustracker") {
-            dispatch_auth_recovery_url(&app_handle, url.to_string());
+            dispatch_auth_recovery_payload(&app_handle, serde_json::json!({ "url": url.to_string() }));
             break;
           }
         }

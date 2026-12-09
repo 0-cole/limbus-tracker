@@ -31,6 +31,39 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'signin', ini
     }
   }, [isOpen, initialMode, initialError]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    if (mode === 'forgot') {
+      window.electronAPI?.startAuthRecoveryListener?.().catch(() => {});
+    }
+  }, [isOpen, mode]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let lastHandledNonce = 0;
+    return syncEngine.onRecoveryStateChange((state) => {
+      if (!state?.active || state.nonce === lastHandledNonce) return;
+      lastHandledNonce = state.nonce;
+      if (state.error) {
+        setMode('forgot');
+        setErrorMsg(state.error);
+        setSuccessMsg('');
+      } else {
+        setMode('reset');
+        setErrorMsg('');
+        setSuccessMsg('Recovery link verified! Enter your new password below.');
+        syncEngine.getUser().then((currentUser) => {
+          setUser(currentUser);
+        });
+      }
+    });
+  }, [isOpen]);
+
+  const handleClose = () => {
+    syncEngine.clearRecoveryState();
+    onClose();
+  };
+
   if (!isOpen) return null;
 
   const handleSignIn = async (e) => {
@@ -145,6 +178,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'signin', ini
       setNewPassword('');
       setConfirmNewPassword('');
       setMode('signin');
+      syncEngine.clearRecoveryState();
       setSuccessMsg('Password updated! Syncing your cloud save...');
       setIsSyncing(true);
       await syncEngine.pullSaveFromCloud(true);
@@ -204,7 +238,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'signin', ini
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+    <div data-auth-modal="true" className="fixed inset-0 z-[80] flex items-center justify-center bg-black/80 p-4">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 15 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -227,7 +261,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'signin', ini
             </div>
           </div>
           <button
-            onClick={onClose}
+            onClick={handleClose}
             className="text-neutral-400 hover:text-white p-1 rounded-lg hover:bg-white/5 transition-colors"
           >
             <X size={18} />
@@ -356,7 +390,7 @@ export default function AuthModal({ isOpen, onClose, initialMode = 'signin', ini
                 </button>
                 <button
                   type="button"
-                  onClick={onClose}
+                  onClick={handleClose}
                   className="text-xs text-neutral-400 hover:text-neutral-200 px-3 py-1.5 rounded-lg bg-neutral-800/80 hover:bg-neutral-800 transition-colors"
                 >
                   Close

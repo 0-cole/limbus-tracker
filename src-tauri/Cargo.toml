@@ -1,6 +1,6 @@
 [package]
 name = "limbus-tracker"
-version = "1.0.122"
+version = "1.0.123"
 description = "Limbus Company Companion App — High-Performance Tauri Edition"
 authors = ["you"]
 license = ""

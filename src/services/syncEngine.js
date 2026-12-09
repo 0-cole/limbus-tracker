@@ -47,7 +47,21 @@ let realtimeChannel = null;
 
 let syncListeners = new Set();
 let conflictListeners = new Set();
+let recoveryListeners = new Set();
 let currentSyncStatus = { status: 'idle', message: '', error: null, lastSyncedAt: null };
+let recoveryState = { active: false, error: '', nonce: 0 };
+let recoveryListenersInitialized = false;
+let lastRecoverySignature = '';
+let lastRecoveryAt = 0;
+
+function emitRecoveryState(active, error = '') {
+  recoveryState = {
+    active: !!active,
+    error: error || '',
+    nonce: Date.now() + Math.random(),
+  };
+  recoveryListeners.forEach((listener) => listener(recoveryState));
+}
 
 function emitStatus(status, message = '', error = null) {
   currentSyncStatus = {
@@ -98,6 +112,62 @@ function ensureRealtimeChannel(userId) {
 export const syncEngine = {
   getSyncStatus: () => currentSyncStatus,
   getActiveConflict: () => activeConflictState,
+  getRecoveryState: () => recoveryState,
+
+  onRecoveryStateChange: (callback) => {
+    recoveryListeners.add(callback);
+    callback(recoveryState);
+    return () => recoveryListeners.delete(callback);
+  },
+
+  clearRecoveryState: () => {
+    emitRecoveryState(false, '');
+  },
+
+  initRecoveryListeners: () => {
+    if (recoveryListenersInitialized || typeof window === 'undefined') return;
+    recoveryListenersInitialized = true;
+
+    const handleIncomingRecoveryPayload = async (payload) => {
+      if (!payload) return;
+      const normalized = typeof payload === 'string' ? { url: payload } : payload;
+      const sig = JSON.stringify(normalized);
+      const now = Date.now();
+      if (sig === lastRecoverySignature && now - lastRecoveryAt < 2500) {
+        return;
+      }
+      lastRecoverySignature = sig;
+      lastRecoveryAt = now;
+
+      try {
+        await syncEngine.consumeRecoveryCallback(normalized);
+        emitRecoveryState(true, '');
+      } catch (err) {
+        emitRecoveryState(true, err?.message || 'Password recovery link was invalid or expired.');
+      }
+    };
+
+    const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (hashParams.get('type') === 'recovery') {
+      emitRecoveryState(true, '');
+    }
+
+    supabase.auth.onAuthStateChange((event, session) => {
+      if (session?.user) {
+        ensureRealtimeChannel(session.user.id);
+      }
+      if (event === 'PASSWORD_RECOVERY') {
+        emitRecoveryState(true, '');
+      }
+    });
+
+    window.electronAPI?.onAuthRecoveryCallback?.(handleIncomingRecoveryPayload);
+    window.electronAPI?.takePendingAuthRecovery?.().then((pending) => {
+      if (pending) {
+        handleIncomingRecoveryPayload(pending);
+      }
+    }).catch(() => {});
+  },
 
   onConflictChange: (callback) => {
     conflictListeners.add(callback);
