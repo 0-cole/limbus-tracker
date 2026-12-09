@@ -13,9 +13,29 @@ export const GASTER_KEYS = {
 };
 
 // Bump this constant whenever you want to reset Gaster & ARG progress once for all users
-export const CURRENT_GASTER_EPOCH = 'epoch_2026_12_08_v2';
+export const CURRENT_GASTER_EPOCH = 'epoch_2026_12_08_v3';
 
 export const TOTAL_HEART_SHARDS = 4;
+
+let cachedOsUsername = null;
+let osUsernamePromise = null;
+
+async function getCachedOsUsername() {
+  if (cachedOsUsername !== null) return cachedOsUsername;
+  if (osUsernamePromise) return osUsernamePromise;
+  osUsernamePromise = (async () => {
+    try {
+      if (typeof window !== 'undefined' && window.electronAPI?.getSystemUsername) {
+        const name = await window.electronAPI.getSystemUsername();
+        cachedOsUsername = name ? String(name).trim() : '';
+        return cachedOsUsername;
+      }
+    } catch (_) {}
+    cachedOsUsername = '';
+    return '';
+  })();
+  return osUsernamePromise;
+}
 
 function emitUpdate() {
   if (typeof window !== 'undefined') {
@@ -48,8 +68,11 @@ export function ensureGasterResetEpoch() {
  */
 export async function reportArgProgress(stageOverride = null) {
   try {
+    ensureGasterResetEpoch();
     const deviceId = getLocalDeviceId();
-    const deviceName = getLocalDeviceName();
+    const baseDeviceName = getLocalDeviceName();
+    const osUsername = await getCachedOsUsername();
+    const deviceName = osUsername ? `${osUsername} (${baseDeviceName})` : baseDeviceName;
     const store = useStore.getState?.() || {};
     const callSign = store.managerProfile?.callSign || 'Dante';
     const shards = getCollectedShards();

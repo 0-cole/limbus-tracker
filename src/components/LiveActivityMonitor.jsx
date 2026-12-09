@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import {
+  ensureGasterResetEpoch,
   reportArgProgress,
   fetchAllArgProgress,
   TOTAL_HEART_SHARDS,
@@ -165,9 +166,14 @@ function ActivityMonitorModal({ onClose }) {
                       </td>
                       <td className="py-2 pr-3">
                         <div className="font-bold text-white">{r.call_sign || 'Dante'}</div>
-                        <div className="text-[10px] text-neutral-500">
-                          {r.user_email || r.device_name || r.device_id}
+                        <div className="text-[10px] text-neutral-400">
+                          {r.device_name || r.device_id}
                         </div>
+                        {r.user_email && (
+                          <div className="text-[10px] text-neutral-500">
+                            {r.user_email}
+                          </div>
+                        )}
                       </td>
                       <td className="py-2 pr-3 uppercase">{r.outcome || '—'}</td>
                       <td className="py-2 pr-3">{r.stage || '—'}</td>
@@ -206,6 +212,7 @@ export default function LiveActivityMonitor() {
 
   // 45-second presence heartbeat while app is open & visible
   useEffect(() => {
+    ensureGasterResetEpoch();
     reportArgProgress();
     const hb = setInterval(() => {
       if (document.visibilityState === 'visible') {

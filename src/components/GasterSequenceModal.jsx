@@ -65,7 +65,6 @@ export default function GasterSequenceModal({ onClose }) {
   });
 
   const audioCtxRef = useRef(null);
-  const clickBufferRef = useRef(null);
   const bgAudioBufRef = useRef(null);
   const bgMusicSourceRef = useRef(null);
   const bgMusicStartTimeRef = useRef(0);
@@ -86,14 +85,6 @@ export default function GasterSequenceModal({ onClose }) {
       if (AudioCtx && !audioCtxRef.current) {
         const ctx = new AudioCtx();
         audioCtxRef.current = ctx;
-
-        // Pre-create instant typewriter click buffer
-        const clickBuf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * 0.025), ctx.sampleRate);
-        const data = clickBuf.getChannelData(0);
-        for (let i = 0; i < data.length; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.005));
-        }
-        clickBufferRef.current = clickBuf;
 
         // Fetch and decode Flashback Excerpt for seamless loop + exact VHS segment stutter
         fetch(gasterFlashbackAudio)
@@ -226,42 +217,6 @@ export default function GasterSequenceModal({ onClose }) {
     }
     return () => { mounted = false; };
   }, []);
-
-  // Typewriter click
-  const playTypewriterClick = () => {
-    try {
-      const ctx = audioCtxRef.current;
-      if (!ctx || !clickBufferRef.current) return;
-      if (ctx.state === 'suspended') ctx.resume();
-      const source = ctx.createBufferSource();
-      source.buffer = clickBufferRef.current;
-      const gain = ctx.createGain();
-      gain.gain.setValueAtTime(0.045, ctx.currentTime);
-      source.connect(gain);
-      gain.connect(ctx.destination);
-      source.start();
-    } catch (e) {}
-  };
-
-  // Translation chirp sound
-  const playTranslateSound = () => {
-    try {
-      const ctx = audioCtxRef.current;
-      if (!ctx) return;
-      if (ctx.state === 'suspended') ctx.resume();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const now = ctx.currentTime;
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(1050 + Math.random() * 120, now);
-      gain.gain.setValueAtTime(0.025, now);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.028);
-    } catch (e) {}
-  };
 
   // Glass shatter + resonant sub thump when the screen cracks apart
   const playGlassShatter = () => {
@@ -406,7 +361,6 @@ export default function GasterSequenceModal({ onClose }) {
 
           revealedWords[w].chars.push({ ...wordsStruct[w].chars[c] });
           setRenderedWords(revealedWords.map((rw) => ({ chars: [...rw.chars] })));
-          playTypewriterClick();
 
           let delay = 70;
           if (wordsStruct[w].chars[c].orig === '.') {
@@ -440,7 +394,6 @@ export default function GasterSequenceModal({ onClose }) {
             revealedWords[w].chars[c].current = revealedWords[w].chars[c].orig;
             revealedWords[w].chars[c].isWingdings = false;
             setRenderedWords(revealedWords.map((rw) => ({ chars: [...rw.chars] })));
-            playTranslateSound();
 
             let translateDelay = 38;
             if (currentLine.slowTranslatePrefix && charGlobalIndex < 5) {

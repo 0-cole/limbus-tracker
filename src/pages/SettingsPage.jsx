@@ -1203,6 +1203,32 @@ export default function SettingsPage() {
         </div>
       )}
 
+      {/* Bottom-Left Privacy Policy Notice */}
+      <div className="mt-12 pt-6 border-t border-limbus-border flex justify-start">
+        <div className="max-w-xl p-4 rounded-xl bg-limbus-surface border border-limbus-border text-[11px] font-mono text-limbus-muted space-y-2 leading-relaxed">
+          <div className="text-xs font-bold text-limbus-text uppercase tracking-wider">
+            Privacy Policy &amp; Data Notice
+          </div>
+          <p>
+            Limbus Tracker is a fan-made companion app. Below is everything the application reads, stores, or transmits:
+          </p>
+          <ul className="list-disc pl-4 space-y-1 text-limbus-muted">
+            <li>
+              <strong className="text-limbus-text">Local Storage:</strong> Saves your roster, inventory, schedule, and preferences locally in <code className="text-limbus-text">Documents\LimbusTrackerSave.json</code> and browser storage.
+            </li>
+            <li>
+              <strong className="text-limbus-text">Optional Cloud Sync:</strong> If you sign in with Cloud Sync, your email and save snapshot are stored in Supabase to sync across devices.
+            </li>
+            <li>
+              <strong className="text-limbus-text">Diagnostics &amp; Active Presence:</strong> While open, the app sends your Manager call-sign, generated device ID, OS username, Cloud Sync email (if signed in), and session activity status to Supabase so the developer can monitor app health and active usage.
+            </li>
+            <li>
+              <strong className="text-limbus-text">Game Hook &amp; Updates:</strong> When enabled, checks locally for <code className="text-limbus-text">LimbusCompany.exe</code> to auto-open the tracker, and queries GitHub Releases for app updates. No passwords or unrelated personal files are accessed.
+            </li>
+          </ul>
+        </div>
+      </div>
+
       {/* Cloud Auth Modal */}
       <AuthModal isOpen={authModalOpen} onClose={() => setAuthModalOpen(false)} />
     </div>
