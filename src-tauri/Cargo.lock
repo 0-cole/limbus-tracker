@@ -2134,7 +2134,7 @@ dependencies = [
 
 [[package]]
 name = "limbus-tracker"
-version = "1.0.125"
+version = "1.0.126"
 dependencies = [
  "log",
  "serde",

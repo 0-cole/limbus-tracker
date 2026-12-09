@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import GasterSequenceModal from './GasterSequenceModal.jsx';
 import {
   ensureGasterResetEpoch,
   reportArgProgress,
@@ -45,7 +46,7 @@ function formatRelativeTime(iso) {
   return new Date(iso).toLocaleDateString();
 }
 
-function ActivityMonitorModal({ onClose }) {
+function ActivityMonitorModal({ onClose, onPreviewEnding }) {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -104,6 +105,14 @@ function ActivityMonitorModal({ onClose }) {
             </div>
           </div>
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onPreviewEnding}
+              className="px-3 py-1 bg-black text-emerald-300 border border-emerald-500/60 text-[10px] tracking-[0.18em] cursor-pointer hover:border-emerald-300"
+              title="Preview the ending sequence directly without crashing or altering your save"
+            >
+              [PREVIEW ENDING]
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -222,6 +231,7 @@ function ActivityMonitorModal({ onClose }) {
  */
 export default function LiveActivityMonitor() {
   const [showMonitor, setShowMonitor] = useState(false);
+  const [showEndingPreview, setShowEndingPreview] = useState(false);
 
   // 45-second presence heartbeat while app is open & visible
   useEffect(() => {
@@ -251,6 +261,23 @@ export default function LiveActivityMonitor() {
     };
   }, []);
 
-  if (!showMonitor) return null;
-  return <ActivityMonitorModal onClose={() => setShowMonitor(false)} />;
+  return (
+    <>
+      {showMonitor && (
+        <ActivityMonitorModal
+          onClose={() => setShowMonitor(false)}
+          onPreviewEnding={() => {
+            setShowMonitor(false);
+            setShowEndingPreview(true);
+          }}
+        />
+      )}
+      {showEndingPreview && (
+        <GasterSequenceModal
+          previewEnding={true}
+          onClose={() => setShowEndingPreview(false)}
+        />
+      )}
+    </>
+  );
 }

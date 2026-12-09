@@ -35,17 +35,17 @@ const FLAT_FONT_STYLE = {
   textShadow: 'none',
 };
 
-export default function GasterSequenceModal({ onClose }) {
+export default function GasterSequenceModal({ onClose, previewEnding = false }) {
   const managerProfile = useStore((s) => s.managerProfile);
   const cleanManagerName = (managerProfile?.callSign || 'Dante').toUpperCase();
   const [username, setUsername] = useState('DANTE');
   // 'intro' (5s) | 'text' | 'watching' | 'brighten' | 'vhs_glitch' | 'crack'
-  const [phase, setPhase] = useState('intro');
-  const [currentLineIndex, setCurrentLineIndex] = useState(0);
+  const [phase, setPhase] = useState(() => (previewEnding ? 'text' : 'intro'));
+  const [currentLineIndex, setCurrentLineIndex] = useState(() => (previewEnding ? 20 : 0));
   const [renderedWords, setRenderedWords] = useState([]);
   const [textOpacity, setTextOpacity] = useState(1);
   const [isWaitingForClick, setIsWaitingForClick] = useState(false);
-  const [showGreyGradient, setShowGreyGradient] = useState(false);
+  const [showGreyGradient, setShowGreyGradient] = useState(() => Boolean(previewEnding));
 
   // Walten Files corrupted VHS frame-freeze / tracking stutter state
   const [vhsFrame, setVhsFrame] = useState({
@@ -77,8 +77,10 @@ export default function GasterSequenceModal({ onClose }) {
   useEffect(() => {
     let isCancelled = false;
 
-    // Mark cutscene in-progress so an Alt+F4 / force-quit is detected on next launch
-    markGasterCutsceneStarted();
+    // Mark cutscene in-progress so an Alt+F4 / force-quit is detected on next launch (skipped in preview mode)
+    if (!previewEnding) {
+      markGasterCutsceneStarted();
+    }
 
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -177,18 +179,22 @@ export default function GasterSequenceModal({ onClose }) {
     document.addEventListener('fullscreenchange', handleFullscreenChange);
     window.addEventListener('keydown', handleKeyDown, true);
 
-    const gradTimer = setTimeout(() => {
-      setShowGreyGradient(true);
-    }, 600);
+    const gradTimer = previewEnding
+      ? null
+      : setTimeout(() => {
+          setShowGreyGradient(true);
+        }, 600);
 
-    const introTimer = setTimeout(() => {
-      setPhase('text');
-    }, 5000);
+    const introTimer = previewEnding
+      ? null
+      : setTimeout(() => {
+          setPhase('text');
+        }, 5000);
 
     return () => {
       isCancelled = true;
-      clearTimeout(gradTimer);
-      clearTimeout(introTimer);
+      if (gradTimer) clearTimeout(gradTimer);
+      if (introTimer) clearTimeout(introTimer);
       window.removeEventListener('blur', handleWindowBlur);
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       window.removeEventListener('keydown', handleKeyDown, true);
@@ -484,10 +490,10 @@ export default function GasterSequenceModal({ onClose }) {
     }
 
     if (phase === 'brighten') {
-      // Gaster gets extremely bright over 2.3s, then the whole app corrupts like a broken Walten Files VHS tape
+      // Gaster snaps up to max brightness fast (~0.45s), then VHS tearing begins immediately at peak
       const vhsTimer = setTimeout(() => {
         setPhase('vhs_glitch');
-      }, 2300);
+      }, 480);
       return () => clearTimeout(vhsTimer);
     }
 
@@ -563,27 +569,28 @@ export default function GasterSequenceModal({ onClose }) {
     }
 
     if (phase === 'crack') {
-      // Shatter audio immediately, mark completed (NO apology modal), break screen apart, and crash app
+      // Shatter audio immediately, mark completed (unless previewing), break screen apart, and crash app
       playGlassShatter();
-      markGasterCutsceneCompleted();
+      if (!previewEnding) {
+        markGasterCutsceneCompleted();
+      }
 
       const crashTimer = setTimeout(() => {
         if (window.electronAPI?.endGasterFullscreen) {
           window.electronAPI.endGasterFullscreen().catch(() => {});
         }
-        if (window.electronAPI?.crashApp) {
+        if (!previewEnding && window.electronAPI?.crashApp) {
           window.electronAPI.crashApp().catch(() => {
             if (onClose) onClose();
           });
         } else {
-          // Browser-only fallback if not inside Tauri/Electron
           if (onClose) onClose();
         }
       }, 1550);
 
       return () => clearTimeout(crashTimer);
     }
-  }, [phase, onClose]);
+  }, [phase, onClose, previewEnding]);
 
   // Real-time white static VHS screen-tearing canvas during vhs_glitch
   useEffect(() => {
@@ -686,11 +693,11 @@ export default function GasterSequenceModal({ onClose }) {
                 filter: isVhsGlitch
                   ? `grayscale(100%) brightness(${vhsFrame.brightness}%) contrast(${vhsFrame.contrast}%)`
                   : isBrightening
-                  ? 'grayscale(100%) brightness(750%) contrast(165%)'
+                  ? 'grayscale(100%) brightness(820%) contrast(175%)'
                   : 'grayscale(100%) brightness(110%) contrast(125%)',
               }}
               transition={{
-                duration: phase === 'brighten' ? 2.2 : 0.05,
+                duration: phase === 'brighten' ? 0.42 : 0.05,
                 ease: 'easeIn',
               }}
               className="h-full w-full object-contain select-none pointer-events-none border-0 outline-none"
