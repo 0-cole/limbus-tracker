@@ -533,8 +533,8 @@ export default function GasterSequenceModal({ onClose }) {
           tear2Top: Math.floor(Math.random() * 82),
           tear2Shift: (Math.random() - 0.5) * 55,
           tear2Height: 4 + Math.floor(Math.random() * 12),
-          brightness: 320 + Math.floor(Math.random() * 140),
-          contrast: 260 + Math.floor(Math.random() * 120),
+          brightness: 580 + Math.floor(Math.random() * 260),
+          contrast: 155 + Math.floor(Math.random() * 75),
         });
 
         tickTimeout = setTimeout(scheduleNextStutter, nextDelay);
@@ -607,8 +607,8 @@ export default function GasterSequenceModal({ onClose }) {
               ? {
                   transform: `translate3d(${vhsFrame.x}px, ${vhsFrame.y}px, 0) skewX(${vhsFrame.skewX}deg)`,
                   filter: vhsFrame.invert
-                    ? 'invert(100%) contrast(260%)'
-                    : 'contrast(185%)',
+                    ? 'invert(100%) brightness(120%) contrast(140%)'
+                    : 'brightness(110%) contrast(120%)',
                 }
               : undefined
           }
@@ -627,10 +627,10 @@ export default function GasterSequenceModal({ onClose }) {
               alt=""
               animate={{
                 filter: isVhsGlitch
-                  ? `grayscale(100%) contrast(${vhsFrame.contrast}%) brightness(${vhsFrame.brightness}%)`
+                  ? `grayscale(100%) brightness(${vhsFrame.brightness}%) contrast(${vhsFrame.contrast}%)`
                   : isBrightening
-                  ? 'grayscale(100%) contrast(280%) brightness(380%)'
-                  : 'contrast(135%) brightness(90%)',
+                  ? 'grayscale(100%) brightness(750%) contrast(165%)'
+                  : 'grayscale(100%) brightness(110%) contrast(125%)',
               }}
               transition={{
                 duration: phase === 'brighten' ? 2.2 : 0.05,
